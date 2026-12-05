@@ -105,7 +105,8 @@
     "yana_header": {
       "type": "yana-header",
       "settings": {
-        "menu": "main-menu"
+        "menu": "main-menu",
+        "logo_image": "shopify://shop_images/byYANA-logo-transparent.png"
       }
     }
   },

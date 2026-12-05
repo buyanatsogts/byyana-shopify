@@ -281,14 +281,142 @@
     },
     "yana_intro": {
       "type": "yana-intro",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "img_0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/007_p_DVvP8snDDLt.jpg"
+          }
+        },
+        "img_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/026_p_DNpxUZKs-Jl.jpg"
+          }
+        },
+        "img_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/011_p_DTOwXxFiKH.jpg"
+          }
+        },
+        "img_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/064_p_DDmQqAgIMJz.jpg"
+          }
+        },
+        "img_4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/063_p_DDmRpZtIA9d.jpg"
+          }
+        },
+        "img_5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/030_p_DNnD8cyIevJ.jpg"
+          }
+        },
+        "img_6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/071_p_DDZXZRRoyq3.jpg"
+          }
+        },
+        "img_7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/027_p_DNpxDVMsyq5.jpg"
+          }
+        },
+        "img_8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/088_p_C1HGd85IKLi.jpg"
+          }
+        },
+        "img_9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/066_p_DDja_AboT9s.jpg"
+          }
+        },
+        "img_10": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/101_p_Czfwz0utv1E.jpg"
+          }
+        },
+        "img_11": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/062_p_DDq-AuOoNQz.jpg"
+          }
+        },
+        "img_12": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/025_p_DNr77V8WEm3.jpg"
+          }
+        },
+        "img_13": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/044_p_DLRmNRDI_Ak.jpg"
+          }
+        },
+        "img_14": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/061_p_DDq-c_rI8-L.jpg"
+          }
+        },
+        "img_15": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/028_p_DNpwACbs0yk.jpg"
+          }
+        },
+        "img_16": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/041_p_DLXes09IUR3.jpg"
+          }
+        },
+        "img_17": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/047_p_DKz9nw0IlOJ.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "img_0",
+        "img_1",
+        "img_2",
+        "img_3",
+        "img_4",
+        "img_5",
+        "img_6",
+        "img_7",
+        "img_8",
+        "img_9",
+        "img_10",
+        "img_11",
+        "img_12",
+        "img_13",
+        "img_14",
+        "img_15",
+        "img_16",
+        "img_17"
+      ],
       "settings": {
-        "collection": "all",
         "next_url": "shopify://collections/all",
         "eyebrow": "by YANA",
         "title": "Fine Jewelry Studio",
-        "enter_label": "Enter"
+        "enter_label": "Enter",
+        "logo": "shopify://shop_images/byYANA-logo-transparent.png"
       }
     }
   },
