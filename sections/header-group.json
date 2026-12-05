@@ -106,7 +106,13 @@
       "type": "yana-header",
       "settings": {
         "menu": "main-menu",
-        "logo_image": "shopify://shop_images/byYANA-logo-transparent.png"
+        "logo_image": "shopify://shop_images/byYANA-logo-transparent.png",
+        "logo_width": 90,
+        "panel_menu": "shop-sidebar",
+        "silver_image": "shopify://shop_images/063_p_DDmRpZtIA9d.jpg",
+        "gold_image": "shopify://shop_images/011_p_DTOwXxFiKH.jpg",
+        "collections_image": "shopify://shop_images/026_p_DNpxUZKs-Jl.jpg",
+        "bespoke_image": "shopify://shop_images/044_p_DLRmNRDI_Ak.jpg"
       }
     }
   },

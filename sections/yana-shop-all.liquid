@@ -24,10 +24,11 @@
   }
   #YanaShop-{{ section.id }} * { box-sizing: border-box; }
   .yshop a { color: inherit; text-decoration: none; }
+  .yshop__main { min-width: 0; }
   .yshop__layout { display: grid; grid-template-columns: var(--side) 1fr; column-gap: var(--gap); align-items: start; }
   .yshop__side { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; scrollbar-width: none; padding-bottom: 20px; font-size: {{ section.settings.side_size }}px; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase; }
   .yshop__side::-webkit-scrollbar { display: none; }
-  .yshop__side summary { display: none; }
+  .yshop__side summary, .yshop__panelhead { display: none; }
   .yshop__side ul { list-style: none; margin: 0; padding: 0; }
   .yshop__group { margin-bottom: 12px; }
   .yshop__group > a, .yshop__group > span { display: block; padding: 3px 0; opacity: .8; }
@@ -36,6 +37,22 @@
   .yshop__group > ul ul { padding-left: 14px; }
   .yshop__side a:hover { opacity: 1; }
   .yshop__side .is-strong > a, .yshop__side .is-strong > span, .yshop__side a[aria-current] { font-weight: 600; opacity: 1; }
+  .yshop__tools { display: flex; align-items: baseline; gap: 18px; }
+  .yshop__sort select { -webkit-appearance: none; appearance: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: uppercase; padding: 0 16px 2px 0; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 5px top 55%, right 1px top 55%; background-size: 4px 4px; background-repeat: no-repeat; }
+  .yshop .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 749px) { .yshop__head { flex-wrap: wrap; gap: 8px; } }
+  .yrange { padding: 10px 0 0; text-transform: none; }
+  .yrange__track { position: relative; height: 18px; margin: 0 7px; }
+  .yrange__track::before, .yrange__fill { content: ''; position: absolute; top: 8px; height: 1px; background: currentColor; }
+  .yrange__track::before { left: 0; right: 0; opacity: .2; }
+  .yrange__fill { opacity: 1; }
+  .yrange input { position: absolute; left: -7px; right: -7px; width: calc(100% + 14px); top: 0; height: 18px; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+  .yrange input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 1px solid currentColor; cursor: grab; }
+  .yrange input::-moz-range-thumb { pointer-events: auto; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 1px solid currentColor; cursor: grab; }
+  .yrange input::-webkit-slider-runnable-track { background: none; }
+  .yrange input::-moz-range-track { background: none; }
+  .yrange input:focus-visible::-webkit-slider-thumb { outline: 2px solid currentColor; outline-offset: 2px; }
+  .yrange__vals { display: flex; justify-content: space-between; margin-top: 8px; letter-spacing: .06em; opacity: .8; }
   .yshop__head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 14px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
   .yshop__head h1 { margin: 0; font: inherit; font-weight: 600; }
   .yshop__count { opacity: .6; }
@@ -56,27 +73,78 @@
   .yshop__pages .current { font-weight: 600; }
   .yshop__pages a:hover { opacity: .6; }
 
+  .ycard__mat { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .06em; text-transform: none; opacity: .6; }
+  .ychips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .ychips a, .ychips button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid rgba(0,0,0,.16); border-radius: 999px; white-space: nowrap; }
+  .ychips a:hover, .ychips button:hover { border-color: currentColor; }
+  .ychips [aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .ychips[data-ychips] { display: none; }
+  .ychips__sep { width: 1px; background: rgba(0,0,0,.16); margin: 4px 4px; }
+  .ychips--active { margin-top: -12px; }
+  .ychips--active:empty { display: none; }
+  .ychips--active .ychips__clear { border: 0; text-decoration: underline; padding-left: 4px; }
+  .yshop__mlink { display: inline-block; margin-top: 6px; text-transform: none; letter-spacing: .04em; opacity: .6; text-decoration: underline !important; }
+  .yshop__sortgroup, .yshop__fab { display: none; }
   @media (max-width: 989px) {
     .yshop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 749px) {
     .yshop__layout { grid-template-columns: 1fr; row-gap: 16px; }
-    .yshop__side { position: static; max-height: none; border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); padding: 0; margin-bottom: 8px; }
+    .yshop__side { position: static; max-height: none; overflow: visible; border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); padding: 0; margin-bottom: 8px; }
     .yshop__side summary { display: flex; justify-content: space-between; padding: 14px 0; cursor: pointer; font-weight: 600; list-style: none; }
     .yshop__side summary::-webkit-details-marker { display: none; }
-    .yshop__side summary::after { content: '+'; font-weight: 400; }
-    .yshop__side[open] summary::after { content: '–'; }
-    .yshop__side > ul { padding-bottom: 16px; }
+    .yshop__side summary::after { content: '\2192'; font-weight: 400; }
+    /* Full-page category panel that slides in from the right */
+    .yshop__panelhead { position: fixed; top: 0; right: 0; left: 0; z-index: 1001; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 3.6vw, 52px); background: var(--bg); border-bottom: 1px solid rgba(0,0,0,.08); font-weight: 600; transform: translateX(100%); visibility: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s; }
+    .yshop__panelhead button { all: unset; cursor: pointer; font: inherit; font-weight: 400; letter-spacing: .07em; padding: 4px 0 4px 16px; }
+    .yshop__side > ul { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; background: var(--bg); padding: 76px clamp(16px, 3.6vw, 52px) 48px; font-size: 14px; line-height: 1.7; transform: translateX(100%); visibility: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s; }
+    .yshop__side.is-open > ul, .yshop__side.is-open .yshop__panelhead { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+    .yshop__side > ul .yshop__group { margin-bottom: 18px; }
+    html.yshop-lock, html.yshop-lock body { overflow: hidden; }
     .yshop__grid { gap: 32px 10px; }
+    .ychips[data-ychips] { display: flex; }
+    .ychips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: calc(-1 * clamp(16px, 3.6vw, 52px)); margin-right: calc(-1 * clamp(16px, 3.6vw, 52px)); padding: 0 clamp(16px, 3.6vw, 52px); }
+    .ychips::-webkit-scrollbar { display: none; }
+    .yshop__sortgroup { display: block; }
+    .yshop__sort { display: none; }
+    .yshop__fab { all: unset; display: block; position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 900; cursor: pointer; background: var(--ink); color: var(--bg); padding: 13px 22px; border-radius: 999px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+    html.yshop-lock .yshop__fab { display: none; }
+    .yshop { padding-bottom: 96px !important; }
     .ycard__info { flex-direction: column; gap: 2px; font-size: 12px; }
     .ycard__price { text-align: left; }
   }
 </style>
 
+{%- liquid
+  # Material context: a gold/silver tag on any category, or the Fine Gold / Silver collections themselves
+  assign cur_tag = current_tags | first | downcase
+  assign all_href = collection.url
+  assign gold_href = collection.url | append: '/gold'
+  assign silver_href = collection.url | append: '/silver'
+  assign gold_col = collections[section.settings.gold_collection]
+  assign silver_col = collections[section.settings.silver_collection]
+  if collection.handle == section.settings.gold_collection or collection.handle == section.settings.silver_collection
+    if collection.handle == section.settings.gold_collection
+      assign cur_tag = 'gold'
+    else
+      assign cur_tag = 'silver'
+    endif
+    assign all_href = routes.all_products_collection_url
+  endif
+  if all_href != collection.url or collection.handle == 'all'
+    if gold_col != blank
+      assign gold_href = gold_col.url
+    endif
+    if silver_col != blank
+      assign silver_href = silver_col.url
+    endif
+  endif
+-%}
 <div class="yshop" id="YanaShop-{{ section.id }}">
   <div class="yshop__layout">
     <details class="yshop__side" open data-yshop-side>
       <summary>{{ section.settings.sidebar_label }}</summary>
+      <div class="yshop__panelhead" aria-hidden="true"><span>{{ section.settings.sidebar_label }}</span><button type="button" data-yshop-close>Close &times;</button></div>
       <ul>
         {%- if section.settings.sidebar_menu != blank -%}
           {%- for group in section.settings.sidebar_menu.links -%}
@@ -116,6 +184,32 @@
             </ul>
           </li>
         {%- endif -%}
+        {%- if section.settings.show_price_filter -%}
+          {%- assign price_max = section.settings.price_max -%}
+          <li class="yshop__group yshop__price is-strong">
+            <span>{{ section.settings.price_label }}</span>
+            <div class="yrange" data-yrange data-max="{{ price_max }}">
+              <div class="yrange__track">
+                <div class="yrange__fill" data-fill></div>
+                <input type="range" min="0" max="100" step="1" value="0" data-lo aria-label="Minimum price">
+                <input type="range" min="0" max="100" step="1" value="100" data-hi aria-label="Maximum price">
+              </div>
+              <div class="yrange__vals"><span data-lo-out>€0</span><span data-hi-out>€{{ price_max }}</span></div>
+            </div>
+          </li>
+        {%- endif -%}
+        {%- if section.settings.show_sort -%}
+          {%- assign sort_now = collection.sort_by | default: collection.default_sort_by -%}
+          <li class="yshop__group yshop__sortgroup is-strong">
+            <span>{{ section.settings.sort_label }}</span>
+            <ul>
+              <li><a href="?sort_by={{ collection.default_sort_by }}" data-sort="{{ collection.default_sort_by }}"{% if sort_now == collection.default_sort_by %} aria-current="true"{% endif %}>{{ section.settings.sort_featured }}</a></li>
+              <li><a href="?sort_by=price-ascending" data-sort="price-ascending"{% if sort_now == 'price-ascending' %} aria-current="true"{% endif %}>{{ section.settings.sort_price_up }}</a></li>
+              <li><a href="?sort_by=price-descending" data-sort="price-descending"{% if sort_now == 'price-descending' %} aria-current="true"{% endif %}>{{ section.settings.sort_price_down }}</a></li>
+              <li><a href="?sort_by=created-descending" data-sort="created-descending"{% if sort_now == 'created-descending' %} aria-current="true"{% endif %}>{{ section.settings.sort_new }}</a></li>
+            </ul>
+          </li>
+        {%- endif -%}
       </ul>
     </details>
 
@@ -124,8 +218,35 @@
         {%- if section.settings.show_heading -%}
           <div class="yshop__head">
             <h1>{{ collection.title }}</h1>
-            <span class="yshop__count">{{ collection.products_count }} {{ section.settings.items_label }}</span>
+            <span class="yshop__tools">
+              <span class="yshop__count">{{ collection.products_count }} {{ section.settings.items_label }}</span>
+              {%- if section.settings.show_sort -%}
+                {%- assign sort_now = collection.sort_by | default: collection.default_sort_by -%}
+                <label class="yshop__sort">
+                  <span class="visually-hidden">{{ section.settings.sort_label }}</span>
+                  <select data-ysort aria-label="{{ section.settings.sort_label }}">
+                    <option value="{{ collection.default_sort_by }}"{% if sort_now == collection.default_sort_by %} selected{% endif %}>{{ section.settings.sort_featured }}</option>
+                    <option value="price-ascending"{% if sort_now == 'price-ascending' %} selected{% endif %}>{{ section.settings.sort_price_up }}</option>
+                    <option value="price-descending"{% if sort_now == 'price-descending' %} selected{% endif %}>{{ section.settings.sort_price_down }}</option>
+                    <option value="created-descending"{% if sort_now == 'created-descending' %} selected{% endif %}>{{ section.settings.sort_new }}</option>
+                    <option value="title-ascending"{% if sort_now == 'title-ascending' %} selected{% endif %}>{{ section.settings.sort_az }}</option>
+                  </select>
+                </label>
+              {%- endif -%}
+            </span>
           </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_chips -%}
+          <nav class="ychips" data-ychips aria-label="{{ section.settings.chips_label }}">
+            {%- if section.settings.sidebar_menu != blank -%}
+              {%- for g in section.settings.sidebar_menu.links -%}
+                {%- if g.handle == 'collections' or g.url == '#' -%}{%- continue -%}{%- endif -%}
+                <a href="{{ g.url }}"{% if g.active %} aria-current="page"{% endif %}>{{ g.title }}</a>
+              {%- endfor -%}
+            {%- endif -%}
+          </nav>
+          <div class="ychips ychips--active" data-yactive data-base="{{ all_href }}"></div>
         {%- endif -%}
 
         {%- if collection.products.size > 0 -%}
@@ -151,7 +272,42 @@
                   {%- endif -%}
                 </a>
                 <div class="ycard__info">
-                  <h3 class="ycard__title"><a href="{{ product.url | within: collection }}">{{ product.title }}</a></h3>
+                  <div>
+                    <h3 class="ycard__title"><a href="{{ product.url | within: collection }}">{{ product.title }}</a></h3>
+                    {%- if section.settings.show_material_line -%}
+                      {%- liquid
+                        assign mat = ''
+                        assign ptags = product.tags | join: ',' | downcase | split: ','
+                        if ptags contains 'gold'
+                          assign mat = section.settings.gold_line
+                        elsif ptags contains 'silver'
+                          assign mat = section.settings.silver_line
+                        endif
+                        assign hay = product.title | downcase
+                        assign stone = ''
+                        assign stone_list = section.settings.stones | split: ','
+                        for st in stone_list
+                          assign st_s = st | strip
+                          assign st_d = st_s | downcase
+                          if st_d != '' and hay contains st_d
+                            assign stone = st_s
+                            break
+                          endif
+                        endfor
+                        if stone == ''
+                          for st in stone_list
+                            assign st_s = st | strip
+                            assign st_d = st_s | downcase
+                            if st_d != '' and ptags contains st_d
+                              assign stone = st_s
+                              break
+                            endif
+                          endfor
+                        endif
+                      -%}
+                      {%- if mat != '' or stone != '' -%}<span class="ycard__mat">{{ mat }}{% if mat != '' and stone != '' %} · {% endif %}{{ stone }}</span>{%- endif -%}
+                    {%- endif -%}
+                  </div>
                   <span class="ycard__price">
                     {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
                     {%- if product.price_varies -%}{{ section.settings.from_label }} {% endif -%}
@@ -177,17 +333,115 @@
       {%- endpaginate -%}
     </div>
   </div>
+
+<button type="button" class="yshop__fab" data-yshop-fab>{{ section.settings.fab_label }}<span data-yfab-n></span></button>
 </div>
 
 <script>
 (function () {
-  // Sidebar is open on desktop, collapsed into a toggle on phones.
+  // Desktop: sidebar always visible. Phones: "Categories" opens a full-page panel from the right.
   var side = document.querySelector('#YanaShop-{{ section.id }} [data-yshop-side]');
   if (!side || !window.matchMedia) return;
   var mq = matchMedia('(max-width: 749px)');
-  function sync() { side.open = !mq.matches; }
+  var head = side.querySelector('.yshop__panelhead');
+  function setOpen(on) {
+    side.classList.toggle('is-open', on);
+    document.documentElement.classList.toggle('yshop-lock', on);
+    if (head) head.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+  function sync() { side.open = true; if (!mq.matches) setOpen(false); }
+  side.querySelector('summary').addEventListener('click', function (e) {
+    if (!mq.matches) return;
+    e.preventDefault(); setOpen(!side.classList.contains('is-open'));
+  });
+  var close = side.querySelector('[data-yshop-close]');
+  if (close) close.addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   sync();
   if (mq.addEventListener) mq.addEventListener('change', sync);
+  var wrap = document.getElementById('YanaShop-{{ section.id }}');
+  var fab = wrap.querySelector('[data-yshop-fab]');
+  if (fab) fab.addEventListener('click', function () { setOpen(true); });
+  side.querySelectorAll('[data-sort]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); var u = new URL(location.href); u.searchParams.set('sort_by', a.getAttribute('data-sort')); u.searchParams.delete('page'); location.href = u.toString(); });
+  });
+  // Price slider (a line with two handles) + keep the price range when switching categories
+  var q = new URLSearchParams(location.search);
+  var GTE = 'filter.v.price.gte', LTE = 'filter.v.price.lte';
+  var r = side.querySelector('[data-yrange]');
+  if (r) {
+    // Positions 0–100 on the line. The first 80% covers €0–400 (where most pieces are),
+    // the rest climbs to the most expensive piece, and the very end means "no limit".
+    var top = parseFloat(r.getAttribute('data-max')) || 25000, LOW = 400, KNEE = 80;
+    function price(pos) {
+      if (pos <= KNEE) return Math.round(pos / KNEE * LOW / 5) * 5;
+      if (pos >= 100) return top;
+      var v = LOW + Math.pow((pos - KNEE) / (100 - KNEE), 2) * (top - LOW);
+      return Math.round(v / (v < 2000 ? 50 : 500)) * (v < 2000 ? 50 : 500);
+    }
+    function eur(v) { return '€' + v.toLocaleString('de-DE'); }
+    function pos(val) { var best = 0; for (var i = 0; i <= 100; i++) if (Math.abs(price(i) - val) < Math.abs(price(best) - val)) best = i; return best; }
+    var lo = r.querySelector('[data-lo]'), hi = r.querySelector('[data-hi]'), fill = r.querySelector('[data-fill]');
+    var loOut = r.querySelector('[data-lo-out]'), hiOut = r.querySelector('[data-hi-out]');
+    if (q.get(GTE)) lo.value = pos(parseFloat(q.get(GTE)));
+    if (q.get(LTE)) hi.value = pos(parseFloat(q.get(LTE)));
+    function draw(e) {
+      var a = +lo.value, b = +hi.value;
+      if (a > b) { if (e && e.target === lo) lo.value = a = b; else hi.value = b = a; }
+      fill.style.left = a + '%'; fill.style.right = (100 - b) + '%';
+      loOut.textContent = eur(price(a));
+      hiOut.textContent = eur(price(b));
+    }
+    function apply() {
+      var u = new URL(location.href); u.searchParams.delete('page');
+      var a = price(+lo.value), b = price(+hi.value);
+      if (a > 0) u.searchParams.set(GTE, a); else u.searchParams.delete(GTE);
+      if (+hi.value < 100) u.searchParams.set(LTE, b); else u.searchParams.delete(LTE);
+      location.href = u.toString();
+    }
+    [lo, hi].forEach(function (i) { i.addEventListener('input', draw); i.addEventListener('change', apply); });
+    draw();
+  }
+  var sortSel = document.querySelector('#YanaShop-{{ section.id }} [data-ysort]');
+  if (sortSel) sortSel.addEventListener('change', function () {
+    var u = new URL(location.href); u.searchParams.set('sort_by', sortSel.value); u.searchParams.delete('page'); location.href = u.toString();
+  });
+  // Keep Gold/Silver when switching categories
+  var tag = {{ cur_tag | json }};
+  var chips = wrap.querySelector('[data-ychips]');
+  var scopes = [side].concat(chips ? [chips] : []);
+  function each(sel, fn) { scopes.forEach(function (sc) { sc.querySelectorAll(sel).forEach(fn); }); }
+  // Active filters as removable chips + count on the mobile button
+  var act = wrap.querySelector('[data-yactive]'), n = 0;
+  if (act) {
+    var base = act.getAttribute('data-base');
+    function chip(label, href) { var a = document.createElement('a'); a.href = href; a.textContent = label + ' \u00d7'; act.appendChild(a); n++; }
+    var keepQ = new URLSearchParams(location.search); keepQ.delete('page');
+    // the Silver / Gold chips above already show (and undo) the material, so it only counts here
+    if (tag === 'gold' || tag === 'silver') n++;
+    if (q.get(GTE) || q.get(LTE)) {
+      var noP = new URLSearchParams(keepQ); noP.delete(GTE); noP.delete(LTE);
+      var lbl = '\u20ac' + (+(q.get(GTE) || 0)).toLocaleString('de-DE') + '\u2013' + (q.get(LTE) ? '\u20ac' + (+q.get(LTE)).toLocaleString('de-DE') : '\u221e');
+      chip(lbl, location.pathname + (noP.toString() ? '?' + noP : ''));
+    }
+    if (act.children.length && n > 1) { var c = document.createElement('a'); c.className = 'ychips__clear'; c.href = base; c.textContent = {{ section.settings.clear_label | json }}; act.appendChild(c); }
+  }
+  var fabN = wrap.querySelector('[data-yfab-n]'); if (fabN && n) fabN.textContent = ' (' + n + ')';
+  if (tag === 'gold' || tag === 'silver') {
+    each('a[href^="/collections/"]:not([data-keep])').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.origin);
+      if (u.pathname.split('/').length === 3) a.setAttribute('href', u.pathname + '/' + tag + u.search);
+    });
+  }
+  if (q.get(GTE) || q.get(LTE) || q.get('sort_by')) {
+    each('a[href^="/collections"]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.origin);
+      if (q.get(GTE)) u.searchParams.set(GTE, q.get(GTE));
+      if (q.get(LTE)) u.searchParams.set(LTE, q.get(LTE));
+      if (q.get('sort_by')) u.searchParams.set('sort_by', q.get('sort_by'));
+      a.setAttribute('href', u.pathname + u.search);
+    });
+  }
 })();
 </script>
 
@@ -200,7 +454,37 @@
     { "type": "link_list", "id": "sidebar_menu", "label": "Sidebar menu", "info": "Top-level items become group titles (e.g. Earrings), nested items are listed under them. Leave empty to list all collections." },
     { "type": "text", "id": "sidebar_label", "label": "Mobile toggle label", "default": "Categories" },
     { "type": "text", "id": "all_label", "label": "\"All products\" label", "default": "All products" },
+    { "type": "checkbox", "id": "show_material", "label": "Show Silver / Gold chips above the grid", "info": "Uses the product tags gold and silver. On Fine Gold / Silver pages the categories stay in that metal.", "default": true },
+    { "type": "text", "id": "gold_collection", "label": "Gold collection handle", "default": "fine-gold" },
+    { "type": "text", "id": "silver_collection", "label": "Silver collection handle", "default": "silver" },
+    { "type": "text", "id": "material_label", "label": "Material title", "default": "Material" },
+    { "type": "text", "id": "material_all_label", "label": "\"All\" label", "default": "All" },
+    { "type": "text", "id": "gold_label", "label": "Gold label", "default": "Gold" },
+    { "type": "text", "id": "silver_label", "label": "Silver label", "default": "Silver" },
+    { "type": "checkbox", "id": "show_price_filter", "label": "Show price filter", "default": true },
+    { "type": "text", "id": "price_label", "label": "Price filter title", "default": "Price" },
+    { "type": "number", "id": "price_max", "label": "End of the price line (€)", "default": 25000 },
     { "type": "range", "id": "side_size", "label": "Sidebar text size", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 11 },
+    { "type": "page", "id": "materials_page", "label": "Materials page", "info": "Linked under the Gold / Silver filter." },
+    { "type": "text", "id": "materials_link_label", "label": "Materials link label", "default": "About our materials" },
+    { "type": "header", "content": "Quick filters" },
+    { "type": "checkbox", "id": "show_chips", "label": "Show category chips above the grid (phones only)", "default": true },
+    { "type": "text", "id": "chips_label", "label": "Chips label (for screen readers)", "default": "Quick filters" },
+    { "type": "text", "id": "clear_label", "label": "Clear all", "default": "Clear all" },
+    { "type": "text", "id": "fab_label", "label": "Mobile filter button", "default": "Filter & Sort" },
+    { "type": "header", "content": "Material line on products" },
+    { "type": "checkbox", "id": "show_material_line", "label": "Show material under the title", "default": true },
+    { "type": "text", "id": "silver_line", "label": "Silver pieces", "default": "Recycled silver" },
+    { "type": "text", "id": "gold_line", "label": "Gold pieces", "default": "Recycled gold" },
+    { "type": "textarea", "id": "stones", "label": "Stones to look for", "info": "Comma-separated. Found in the product title or tags.", "default": "Diamond, Lab-grown diamond, Peridot, Blue Topaz, Topaz, Amethyst, Garnet, Sapphire, Ruby, Emerald, Tourmaline, Moonstone, Pearl, Opal, Citrine, Aquamarine, Quartz, Onyx, Turquoise" },
+    { "type": "header", "content": "Sort" },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sort menu", "default": true },
+    { "type": "text", "id": "sort_label", "label": "Sort label", "default": "Sort" },
+    { "type": "text", "id": "sort_featured", "label": "Featured", "default": "Featured" },
+    { "type": "text", "id": "sort_price_up", "label": "Price low to high", "default": "Price: low to high" },
+    { "type": "text", "id": "sort_price_down", "label": "Price high to low", "default": "Price: high to low" },
+    { "type": "text", "id": "sort_new", "label": "Newest", "default": "Newest" },
+    { "type": "text", "id": "sort_az", "label": "A–Z", "default": "A–Z" },
     { "type": "header", "content": "Grid" },
     { "type": "checkbox", "id": "show_heading", "label": "Show collection title + count", "default": false },
     { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },

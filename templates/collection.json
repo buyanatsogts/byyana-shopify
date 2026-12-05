@@ -220,7 +220,8 @@
       "type": "yana-shop-all",
       "settings": {
         "show_heading": true,
-        "sidebar_menu": "shop-sidebar"
+        "sidebar_menu": "shop-sidebar",
+        "materials_page": "our-materials"
       }
     }
   },

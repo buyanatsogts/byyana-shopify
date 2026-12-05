@@ -1,0 +1,47 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "hero": {
+      "type": "yana-editorial-hero",
+      "settings": {
+        "show_nav": false,
+        "hide_theme_header": false,
+        "image_1": "shopify://shop_images/011_p_DTOwXxFiKH.jpg",
+        "image_2": "shopify://shop_images/007_p_DVvP8snDDLt.jpg",
+        "image_3": "shopify://shop_images/064_p_DDmQqAgIMJz.jpg",
+        "image_4": "shopify://shop_images/071_p_DDZXZRRoyq3.jpg",
+        "link": "shopify://collections/all"
+      }
+    },
+    "split": {
+      "type": "yana-editorial-split",
+      "settings": {
+        "thumb_1": "shopify://shop_images/063_p_DDmRpZtIA9d.jpg",
+        "thumb_2": "shopify://shop_images/028_p_DNpwACbs0yk.jpg",
+        "image": "shopify://shop_images/062_p_DDq-AuOoNQz.jpg",
+        "link": "shopify://collections/all"
+      }
+    },
+    "feature": {
+      "type": "yana-editorial-feature",
+      "settings": {
+        "image": "shopify://shop_images/044_p_DLRmNRDI_Ak.jpg",
+        "small_image": "shopify://shop_images/061_p_DDq-c_rI8-L.jpg",
+        "link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "split",
+    "feature"
+  ]
+}
+

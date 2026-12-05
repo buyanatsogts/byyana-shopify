@@ -37,11 +37,67 @@
   .yhead__nav a:hover, .yhead__nav a[aria-current] { opacity: 1; font-weight: 600; }
   .yhead__cart { font-weight: 600; opacity: 1 !important; }
 
+
+  /* Dropdown panels (desktop) */
+  .yhead { position: relative; }
+  .yhead__item { position: static; }
+  .yhead__item > a { display: inline-block; padding: 6px 0; }
+  .yhead__panel { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; background: var(--bg); border-top: 1px solid rgba(0,0,0,.08); border-bottom: 1px solid rgba(0,0,0,.08); padding: 28px clamp(16px, 3.6vw, 52px) 36px; display: grid; grid-template-columns: var(--side) 1fr 1fr minmax(180px, 22vw); column-gap: var(--gap); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .2s, transform .2s, visibility 0s linear .2s; text-transform: uppercase; letter-spacing: .08em; font-size: {{ section.settings.menu_size }}px; }
+  .yhead__item:hover > .yhead__panel, .yhead__item:focus-within > .yhead__panel, .yhead__item.is-open > .yhead__panel { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
+  .yhead__panel h3 { margin: 0 0 12px; font: inherit; font-weight: 600; }
+  .yhead__panel ul { list-style: none; margin: 0; padding: 0; }
+  .yhead__panel li a { display: block; padding: 3px 0; opacity: .75; white-space: normal; }
+  .yhead__panel li a:hover { opacity: 1; }
+  .yhead__panel .yhead__all { font-weight: 600; opacity: 1; margin-top: 10px; }
+  .yhead__nav { align-items: center; }
+  .yhead__pimg-wrap { justify-self: end; width: min(100%, 240px); }
+  .yhead__pimg { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #eee; }
+  .yhead__pimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yhead__pcap { display: block; margin-top: 8px; opacity: .8; }
+  .yhead__burger, .yhead__drawer { display: none; }
+
+  .yhead__menubtn { display: none; }
   @media (max-width: 749px) {
-    .yhead__bar { grid-template-columns: 1fr; row-gap: 16px; padding: 20px 0 16px; }
-    .yhead__nav { overflow-x: auto; justify-content: flex-start; gap: 22px; scrollbar-width: none; }
-    .yhead__nav::-webkit-scrollbar { display: none; }
-    .yhead__nav a { flex: none; }
+    .yhead__bar { grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 0; }
+    .yhead__logo { grid-column: 2; grid-row: 1; }
+    .yhead__logo img { width: {{ section.settings.logo_width | times: 0.8 | round }}px; }
+    .yhead__nav { display: none; }
+    .yhead__menubtn { all: unset; grid-column: 1; grid-row: 1; justify-self: start; display: flex; cursor: pointer; padding: 6px 6px 6px 0; }
+    .yhead__burger { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 18px; }
+    .yhead__icon { position: relative; display: flex; padding: 4px; }
+    .yhead__icon svg, .yhead__menubtn svg, .yhead__x svg { width: 22px; height: 22px; display: block; }
+    .yhead__badge { position: absolute; right: -4px; top: -3px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: 9px; line-height: 15px; text-align: center; }
+    .yhead__badge[data-zero] { display: none; }
+
+    /* Full-page menu, Mejuri-style */
+    .yhead__drawer { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 1002; background: var(--bg); overflow-y: auto; transform: translateX(-100%); visibility: hidden; transition: transform .4s cubic-bezier(.2,.7,.2,1), visibility 0s linear .4s; font-size: 17px; letter-spacing: .01em; }
+    .yhead__drawer.is-open { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+    .yhead__dbody { padding: 0 22px 36px; flex: 1 0 auto; }
+    .yhead__dtop { display: flex; justify-content: flex-end; align-items: center; padding: 22px 0 18px; }
+    .yhead__dtop.has-back { justify-content: space-between; }
+    .yhead__x, .yhead__back { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; }
+    .yhead__dsearch { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--ink); padding: 8px 0 12px; margin-bottom: 32px; }
+    .yhead__dsearch svg { width: 22px; height: 22px; flex: none; }
+    .yhead__dsearch input { all: unset; flex: 1; font-size: 16px; text-align: right; }
+    .yhead__dsearch input::placeholder { color: rgba(0,0,0,.5); }
+    .yhead__dmain { list-style: none; margin: 0 0 40px; padding: 0; }
+    .yhead__dmain a, .yhead__dmain button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 9px 0; }
+    .yhead__dmain button::after { content: ''; border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; opacity: .75; }
+    .yhead__dcols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .yhead__dcols h3 { margin: 0 0 12px; font: inherit; }
+    .yhead__dcols ul { list-style: none; margin: 0; padding: 0; }
+    .yhead__dcols a { display: block; padding: 7px 0; color: rgba(0,0,0,.55); }
+    .yhead__dfoot { background: #f6f6f6; padding: 22px 22px 40px; display: flex; flex-direction: column; gap: 4px; }
+    .yhead__dfoot a { padding: 7px 0; color: rgba(0,0,0,.55); }
+    .yhead__sub { position: fixed; inset: 0; z-index: 1003; background: var(--bg); overflow-y: auto; padding: 0 22px 40px; transform: translateX(100%); visibility: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s; }
+    .yhead__sub.is-open { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    .yhead__sub h2 { margin: 6px 0 20px; font: inherit; font-size: 22px; }
+    .yhead__sub ul { list-style: none; margin: 0; padding: 0; }
+    .yhead__sub li a { display: block; padding: 9px 0; }
+    .yhead__sub .yhead__all { font-weight: 600; margin-bottom: 8px; }
+    .yhead__sub .yhead__subdisc { margin-top: 28px; }
+    .yhead__sub .yhead__subdisc a { color: rgba(0,0,0,.55); }
+    html.yhead-lock, html.yhead-lock body { overflow: hidden; }
   }
 </style>
 
@@ -55,11 +111,90 @@
         {{ section.settings.logo_text | default: shop.name }}
       {%- endif -%}
     </a>
+    {%- liquid
+      assign src = section.settings.panel_menu
+      assign groups_html = ''
+      assign subs_html = ''
+      assign gold_url = ''
+      assign silver_url = ''
+    -%}
     <nav class="yhead__nav" aria-label="Main">
       {%- for link in section.settings.menu.links -%}
-        {%- comment -%} "by YANA" already leads home (the landing animation), so skip a Home link {%- endcomment -%}
         {%- if link.url == routes.root_url or link.type == 'frontpage_link' -%}{%- continue -%}{%- endif -%}
-        <a href="{{ link.url }}"{% if link.active or link.child_active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- liquid
+          assign tag = ''
+          if link.url contains '/collections/silver'
+            assign tag = 'silver'
+            assign silver_url = link.url
+            assign img = section.settings.silver_image
+            assign cap = section.settings.silver_caption
+          elsif link.url contains '/collections/fine-gold'
+            assign tag = 'gold'
+            assign gold_url = link.url
+            assign img = section.settings.gold_image
+            assign cap = section.settings.gold_caption
+          elsif link.handle == 'collections'
+            assign img = section.settings.collections_image
+            assign cap = ''
+          elsif link.url contains '/pages/bespoke'
+            assign img = section.settings.bespoke_image
+            assign cap = ''
+          else
+            assign img = blank
+          endif
+          assign sub = link.links
+          if tag == '' and sub.size == 0 and link.handle == 'collections' and src != blank
+            for g in src.links
+              if g.handle == 'collections'
+                assign sub = g.links
+              endif
+            endfor
+          endif
+          assign has_panel = false
+          if tag != '' or sub.size > 0
+            assign has_panel = true
+          endif
+        -%}
+        <div class="yhead__item">
+          <a href="{{ link.url }}"{% if link.active or link.child_active %} aria-current="page"{% endif %}{% if has_panel %} aria-haspopup="true"{% endif %}>{{ link.title }}</a>
+          {%- if has_panel -%}
+            {%- capture panel_links -%}
+              {%- if tag != '' and src != blank -%}
+                {%- for g in src.links -%}
+                  {%- if g.handle == 'all-products' or g.handle == 'collections' or g.url == '/collections/all' or g.url == '#' -%}{%- continue -%}{%- endif -%}
+                  <li><a href="{{ g.url }}/{{ tag }}">{{ g.title }}</a></li>
+                {%- endfor -%}
+              {%- else -%}
+                {%- for c in sub -%}<li><a href="{{ c.url }}">{{ c.title }}</a></li>{%- endfor -%}
+              {%- endif -%}
+              <li><a class="yhead__all" href="{{ link.url }}">{{ section.settings.shop_all_label }} {{ link.title }} &rarr;</a></li>
+            {%- endcapture -%}
+            {%- capture panel_discover -%}
+              {%- if tag == 'silver' -%}
+                <li><a href="{{ link.url }}?sort_by=created-descending">{{ section.settings.new_label }}</a></li>
+                <li><a href="{{ link.url }}?filter.v.price.lte=100">{{ section.settings.gifts_label }}</a></li>
+                <li><a href="/pages/our-materials">{{ section.settings.materials_label }}</a></li>
+              {%- elsif tag == 'gold' -%}
+                <li><a href="/pages/bespoke">{{ section.settings.bespoke_label }}</a></li>
+                <li><a href="/pages/our-materials">{{ section.settings.materials_label }}</a></li>
+              {%- endif -%}
+            {%- endcapture -%}
+            <div class="yhead__panel">
+              <h3>{{ link.title }}</h3>
+              <div><ul>{{ panel_links }}</ul></div>
+              <div>{%- if panel_discover != blank -%}<h3>{{ section.settings.discover_label }}</h3><ul>{{ panel_discover }}</ul>{%- endif -%}</div>
+              {%- if img != blank -%}
+                <a class="yhead__pimg-wrap" href="{{ link.url }}"><span class="yhead__pimg">{{ img | image_url: width: 600 | image_tag: loading: 'lazy', alt: link.title, widths: '300, 450, 600' }}</span>{%- if cap != blank -%}<span class="yhead__pcap">{{ cap }}</span>{%- endif -%}</a>
+              {%- endif -%}
+            </div>
+            {%- capture d -%}<li><button type="button" data-sub="{{ forloop.index }}">{{ link.title }}</button></li>{%- endcapture -%}
+            {%- capture sp -%}<div class="yhead__sub" data-subpanel="{{ forloop.index }}" aria-hidden="true"><div class="yhead__dtop has-back"><button type="button" class="yhead__back" data-sub-back>&larr; {{ section.settings.back_label }}</button><button type="button" class="yhead__x" data-yhead-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div><h2>{{ link.title }}</h2><ul>{{ panel_links }}</ul>{%- if panel_discover != blank -%}<ul class="yhead__subdisc">{{ panel_discover }}</ul>{%- endif -%}</div>{%- endcapture -%}
+            {%- assign subs_html = subs_html | append: sp -%}
+          {%- else -%}
+            {%- capture d -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endcapture -%}
+          {%- endif -%}
+          {%- assign groups_html = groups_html | append: d -%}
+        </div>
       {%- endfor -%}
       {%- if section.settings.show_search -%}
         <a href="{{ routes.search_url }}">{{ section.settings.search_label }}</a>
@@ -69,18 +204,78 @@
       {%- endif -%}
       <a class="yhead__cart" href="{{ routes.cart_url }}">{{ section.settings.cart_label }} (<span data-yhead-count>{{ cart.item_count }}</span>)</a>
     </nav>
+    <button type="button" class="yhead__menubtn" data-yhead-open aria-expanded="false" aria-label="{{ section.settings.menu_label }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg></button>
+    <div class="yhead__burger">
+      {%- if section.settings.show_search -%}<a class="yhead__icon" href="{{ routes.search_url }}" aria-label="{{ section.settings.search_label }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>{%- endif -%}
+      <a class="yhead__icon" href="{{ routes.cart_url }}" aria-label="{{ section.settings.cart_label }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4.5 8h15l-1 13h-13z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="yhead__badge" data-yhead-count{% if cart.item_count == 0 %} data-zero{% endif %}>{{ cart.item_count }}</span></a>
+    </div>
   </div>
+  <div class="yhead__drawer" data-yhead-drawer aria-hidden="true">
+    <div class="yhead__dbody">
+      <div class="yhead__dtop"><button type="button" class="yhead__x" data-yhead-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+      {%- if section.settings.show_search -%}
+        <form class="yhead__dsearch" action="{{ routes.search_url }}" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" name="q" placeholder="{{ section.settings.search_label }}" aria-label="{{ section.settings.search_label }}"></form>
+      {%- endif -%}
+      <ul class="yhead__dmain">{{ groups_html }}</ul>
+      <div class="yhead__dcols">
+        <div>
+          <h3>{{ section.settings.featured_label }}</h3>
+          <ul>
+            <li><a href="{{ routes.all_products_collection_url }}?sort_by=created-descending">{{ section.settings.new_label }}</a></li>
+            <li><a href="{{ routes.all_products_collection_url }}?filter.v.price.lte=100">{{ section.settings.gifts_label }}</a></li>
+            <li><a href="/pages/bespoke">{{ section.settings.bespoke_label }}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>{{ section.settings.materials_title }}</h3>
+          <ul>
+            {%- if gold_url != '' -%}<li><a href="{{ gold_url }}">{{ section.settings.gold_mat_label }}</a></li>{%- endif -%}
+            {%- if silver_url != '' -%}<li><a href="{{ silver_url }}">{{ section.settings.silver_mat_label }}</a></li>{%- endif -%}
+            <li><a href="/pages/our-materials">{{ section.settings.materials_label }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="yhead__dfoot">
+      {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">{{ section.settings.account_label }}</a>{%- endif -%}
+      <a href="/pages/contact">{{ section.settings.contact_label }}</a>
+      <a href="{{ routes.cart_url }}">{{ section.settings.cart_label }} (<span data-yhead-count>{{ cart.item_count }}</span>)</a>
+    </div>
+  </div>
+  {{ subs_html }}
 </header>
 
 <script>
 (function () {
   // Keep the cart count current when items are added without a page reload.
-  var el = document.querySelector('#YanaHeader-{{ section.id }} [data-yhead-count]');
-  if (!el || !window.fetch) return;
+  var root = document.getElementById('YanaHeader-{{ section.id }}');
+  var drawer = root.querySelector('[data-yhead-drawer]'), opener = root.querySelector('[data-yhead-open]');
+  function setMenu(on) {
+    drawer.classList.toggle('is-open', on); drawer.setAttribute('aria-hidden', on ? 'false' : 'true');
+    opener.setAttribute('aria-expanded', on ? 'true' : 'false');
+    document.documentElement.classList.toggle('yhead-lock', on);
+  }
+  opener.addEventListener('click', function () { setMenu(true); });
+  function closeSubs() { root.querySelectorAll('.yhead__sub.is-open').forEach(function (p) { p.classList.remove('is-open'); p.setAttribute('aria-hidden', 'true'); }); }
+  root.querySelectorAll('[data-yhead-close]').forEach(function (b) { b.addEventListener('click', function () { closeSubs(); setMenu(false); }); });
+  root.querySelectorAll('[data-sub]').forEach(function (b) {
+    b.addEventListener('click', function () { var p = root.querySelector('[data-subpanel="' + b.getAttribute('data-sub') + '"]'); if (p) { p.classList.add('is-open'); p.setAttribute('aria-hidden', 'false'); } });
+  });
+  root.querySelectorAll('[data-sub-back]').forEach(function (b) { b.addEventListener('click', closeSubs); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSubs(); setMenu(false); root.querySelectorAll('.yhead__item.is-open').forEach(function (i) { i.classList.remove('is-open'); }); } });
+  // Touch devices without hover: first tap opens the panel, second tap follows the link
+  root.querySelectorAll('.yhead__item > a[aria-haspopup]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (matchMedia('(hover: hover)').matches) return;
+      var it = a.parentNode; if (!it.classList.contains('is-open')) { e.preventDefault(); root.querySelectorAll('.yhead__item.is-open').forEach(function (i) { i.classList.remove('is-open'); }); it.classList.add('is-open'); }
+    });
+  });
+  var els = root.querySelectorAll('[data-yhead-count]');
+  if (!window.fetch) return;
   function refresh() {
     fetch('{{ routes.cart_url }}.js', { credentials: 'same-origin' })
       .then(function (r) { return r.json(); })
-      .then(function (c) { el.textContent = c.item_count; })
+      .then(function (c) { els.forEach(function (el) { el.textContent = c.item_count; if (el.classList.contains('yhead__badge')) { if (c.item_count) el.removeAttribute('data-zero'); else el.setAttribute('data-zero', ''); } }); })
       .catch(function () {});
   }
   ['cart:update', 'cart:updated', 'cart:change', 'cart:refresh'].forEach(function (n) { document.addEventListener(n, refresh); });
@@ -109,6 +304,27 @@
     { "type": "checkbox", "id": "show_account", "label": "Show account link", "default": false },
     { "type": "text", "id": "account_label", "label": "Account label", "default": "Account" },
     { "type": "text", "id": "cart_label", "label": "Cart label", "default": "Cart" },
+    { "type": "text", "id": "menu_label", "label": "Mobile menu label", "default": "Menu" },
+    { "type": "text", "id": "back_label", "label": "Mobile menu: Back", "default": "Back" },
+    { "type": "text", "id": "featured_label", "label": "Mobile menu: Featured title", "default": "Featured" },
+    { "type": "text", "id": "materials_title", "label": "Mobile menu: Materials title", "default": "Materials" },
+    { "type": "text", "id": "gold_mat_label", "label": "Mobile menu: gold link", "default": "Fine gold" },
+    { "type": "text", "id": "silver_mat_label", "label": "Mobile menu: silver link", "default": "Sterling silver" },
+    { "type": "text", "id": "contact_label", "label": "Mobile menu: Contact", "default": "Contact" },
+    { "type": "header", "content": "Dropdown panels" },
+    { "type": "link_list", "id": "panel_menu", "label": "Category menu", "info": "Silver and Fine Gold list these categories (filtered by material). Usually the Shop sidebar menu.", "default": "shop-sidebar" },
+    { "type": "image_picker", "id": "silver_image", "label": "Silver image" },
+    { "type": "text", "id": "silver_caption", "label": "Silver caption", "default": "Recycled sterling silver" },
+    { "type": "image_picker", "id": "gold_image", "label": "Fine Gold image" },
+    { "type": "text", "id": "gold_caption", "label": "Fine Gold caption", "default": "Recycled gold, made to order" },
+    { "type": "image_picker", "id": "collections_image", "label": "Collections image" },
+    { "type": "image_picker", "id": "bespoke_image", "label": "Bespoke image" },
+    { "type": "text", "id": "shop_all_label", "label": "\"Shop all\" label", "default": "Shop all" },
+    { "type": "text", "id": "discover_label", "label": "Discover title", "default": "Discover" },
+    { "type": "text", "id": "new_label", "label": "New in", "default": "New in" },
+    { "type": "text", "id": "gifts_label", "label": "Gifts", "default": "Gifts under €100" },
+    { "type": "text", "id": "bespoke_label", "label": "Bespoke", "default": "Engagement & bespoke" },
+    { "type": "text", "id": "materials_label", "label": "Materials", "default": "Our materials" },
     { "type": "range", "id": "menu_size", "label": "Menu text size", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 11 },
     { "type": "header", "content": "Style" },
     { "type": "checkbox", "id": "sticky", "label": "Stay at the top when scrolling", "default": false },
