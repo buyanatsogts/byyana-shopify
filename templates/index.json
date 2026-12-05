@@ -89,7 +89,8 @@
         "reflection_opacity": 75,
         "padding-block-start": 100,
         "padding-block-end": 72
-      }
+      },
+      "disabled": true
     },
     "product_list_fa6P9H": {
       "type": "product-list",
@@ -275,10 +276,24 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 48,
         "padding-block-end": 48
+      },
+      "disabled": true
+    },
+    "yana_intro": {
+      "type": "yana-intro",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "collection": "all",
+        "next_url": "shopify://collections/all",
+        "eyebrow": "by YANA",
+        "title": "Fine Jewelry Studio",
+        "enter_label": "Enter"
       }
     }
   },
   "order": [
+    "yana_intro",
     "hero_jVaWmY",
     "product_list_fa6P9H"
   ]

@@ -1,0 +1,151 @@
+{%- comment -%}
+  by YANA — Editorial split
+  Left: white panel with script title, stacked menu, two thumbnails, text and a dark button.
+  Right: one large image with a centered link.
+{%- endcomment -%}
+
+{%- # theme-check-disable RemoteAsset -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+{%- # theme-check-enable RemoteAsset -%}
+
+<style>
+  #YanaSplit-{{ section.id }} {
+    --ink: {{ section.settings.ink }};
+    --bg: {{ section.settings.bg }};
+    --btn: {{ section.settings.button }};
+    display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  }
+  #YanaSplit-{{ section.id }} * { box-sizing: border-box; }
+  .ys a { color: inherit; text-decoration: none; }
+  .ys__panel { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(18px, 2vw, 32px); gap: 32px; }
+  .ys__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .ys__title { margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(40px, 4.2vw, 76px); line-height: .9; }
+  .ys__menu { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+  .ys__menu a:hover { opacity: .55; }
+  .ys__thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1vw, 16px); width: 58%; }
+  .ys__thumb { display: block; position: relative; aspect-ratio: 5 / 6; overflow: hidden; background: #ecebe8; }
+  .ys__thumb img, .ys__thumb svg, .ys__hero-media img, .ys__hero-media svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ys__thumb img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .ys__thumb:hover img { transform: scale(1.05); }
+  .ys__text { margin: 0 0 18px; max-width: 38ch; font-size: clamp(12px, .95vw, 15px); line-height: 1.5; }
+  .ys__btn { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; background: var(--btn); color: #fff !important; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; transition: background .3s ease; }
+  .ys__btn:hover { background: #000; }
+  .ys__btn svg, .ys__label svg { width: 30px; height: 10px; transition: transform .35s ease; }
+  .ys__btn:hover svg { transform: translateX(5px); }
+  .ys__hero { position: relative; overflow: hidden; min-height: 60vh; background: #dcdcdc; }
+  .ys__hero-media { position: absolute; inset: 0; }
+  .ys__hero-media img { transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+  .ys__hero:hover .ys__hero-media img { transform: scale(1.03); }
+  .ys__cover { position: absolute; inset: 0; z-index: 1; }
+  .ys__label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; pointer-events: none; display: inline-flex; gap: 10px; align-items: center; color: {{ section.settings.overlay_text }}; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+  .ys__corner { position: absolute; top: clamp(18px, 2vw, 32px); right: clamp(18px, 2vw, 32px); z-index: 2; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; color: {{ section.settings.overlay_text }}; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+  .ys--bw img { filter: grayscale(1); }
+  .ys--flip .ys__panel { order: 2; }
+  [data-yr] { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--d, 0) * 120ms); }
+  [data-yr].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-yr] { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 749px) {
+    #YanaSplit-{{ section.id }} { grid-template-columns: 1fr; min-height: 0; }
+    .ys__hero { order: -1; min-height: 0; aspect-ratio: 4 / 5; }
+    .ys--flip .ys__panel { order: 0; }
+    .ys__thumbs { width: 80%; }
+  }
+</style>
+
+{%- capture arrow -%}<svg viewBox="0 0 30 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 5h29M24 1l5 4-5 4"/></svg>{%- endcapture -%}
+{%- assign link = section.settings.link | default: routes.all_products_collection_url -%}
+
+<section class="ys{% if section.settings.grayscale %} ys--bw{% endif %}{% if section.settings.flip %} ys--flip{% endif %}" id="YanaSplit-{{ section.id }}">
+  <div class="ys__panel">
+    <div class="ys__top" data-yr>
+      <h2 class="ys__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.menu != blank -%}
+        <nav class="ys__menu">
+          {%- for l in section.settings.menu.links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+
+    <div class="ys__thumbs">
+      {%- for i in (1..2) -%}
+        {%- assign key = 'thumb_' | append: i -%}
+        {%- assign img = section.settings[key] -%}
+        <a class="ys__thumb" href="{{ link }}" data-yr style="--d: {{ i }}">
+          {%- if img != blank -%}
+            {{ img | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 15vw, 40vw', widths: '300, 500, 800' }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+
+    <div class="ys__bottom" data-yr style="--d: 3">
+      {%- if section.settings.text != blank -%}<p class="ys__text">{{ section.settings.text }}</p>{%- endif -%}
+      <a class="ys__btn" href="{{ link }}"><span>{{ section.settings.button_label }}</span>{{ arrow }}</a>
+    </div>
+  </div>
+
+  <div class="ys__hero">
+    <div class="ys__hero-media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', widths: '600, 900, 1200, 1600, 2000' }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+    <a class="ys__cover" href="{{ link }}" aria-label="{{ section.settings.overlay_label | escape }}"></a>
+    {%- if section.settings.overlay_label != blank -%}<span class="ys__label">{{ section.settings.overlay_label }}</span>{%- endif -%}
+    {%- if section.settings.corner_menu != blank -%}
+      <nav class="ys__corner">
+        {%- for l in section.settings.corner_menu.links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('YanaSplit-{{ section.id }}');
+  if (!root) return;
+  var els = root.querySelectorAll('[data-yr]');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "by YANA · Editorial split",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Script title", "default": "Atelier" },
+    { "type": "link_list", "id": "menu", "label": "Menu (top of panel)" },
+    { "type": "image_picker", "id": "thumb_1", "label": "Thumbnail 1" },
+    { "type": "image_picker", "id": "thumb_2", "label": "Thumbnail 2" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Our studio collection, cast in small batches and finished by hand — pieces that feel effortless, weightless and completely your own." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "To the collection" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "header", "content": "Large image" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "overlay_label", "label": "Centered label", "default": "To the collection" },
+    { "type": "link_list", "id": "corner_menu", "label": "Corner menu (top right)" },
+    { "type": "checkbox", "id": "flip", "label": "Image on the left", "default": false },
+    { "type": "checkbox", "id": "grayscale", "label": "Black & white images", "default": false },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "ink", "label": "Text", "default": "#2b2a27" },
+    { "type": "color", "id": "bg", "label": "Panel background", "default": "#ffffff" },
+    { "type": "color", "id": "button", "label": "Button", "default": "#43423d" },
+    { "type": "color", "id": "overlay_text", "label": "Text on image", "default": "#ffffff" }
+  ],
+  "presets": [ { "name": "by YANA · Editorial split" } ]
+}
+{% endschema %}

@@ -1,0 +1,534 @@
+{%- comment -%}
+  by YANA — Intro lens
+  Full-screen animated lens gallery shown as the landing page.
+  Scrolling moves through the images; a click opens it and goes to Shop all.
+{%- endcomment -%}
+
+{%- # theme-check-disable RemoteAsset -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Gilda+Display&family=Pinyon+Script&display=swap" rel="stylesheet">
+{%- # theme-check-enable RemoteAsset -%}
+
+{%- liquid
+  assign urls = ''
+  for block in section.blocks
+    if block.settings.image != blank
+      assign u = block.settings.image | image_url: width: 900
+      assign urls = urls | append: u | append: '|'
+    endif
+  endfor
+  if section.settings.collection != blank
+    for product in section.settings.collection.products limit: 24
+      if product.featured_image
+        assign u = product.featured_image | image_url: width: 900
+        assign urls = urls | append: u | append: '|'
+      endif
+    endfor
+  endif
+  assign url_list = urls | split: '|'
+
+  # Logo: the uploaded image, or a placeholder box in the theme editor so you can see where it goes.
+  assign show_logo_ph = false
+  if section.settings.logo == blank and request.design_mode
+    assign show_logo_ph = true
+  endif
+  if section.settings.logo != blank
+    assign logo_h = section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round
+  else
+    assign logo_h = section.settings.logo_width | divided_by: 1.9 | round
+  endif
+-%}
+
+<style>
+  .yi-lock, .yi-lock body { overflow: hidden !important; }
+  .yi {
+    --yi-bg: {{ section.settings.bg }};
+    position: fixed; inset: 0; z-index: 2147483000;
+    background: var(--yi-bg);
+    isolation: isolate; overflow: hidden; cursor: pointer; touch-action: none; overscroll-behavior: none;
+    font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .yi[hidden] { display: none; }
+  .yi__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .yi__eyebrow, .yi__title, .yi__sub, .yi__enter {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    margin: 0; color: #fff; mix-blend-mode: difference; white-space: nowrap; pointer-events: none;
+  }
+  .yi__logo {
+    position: absolute; left: 50%; top: 9%; transform: translateX(-50%);
+    width: {{ section.settings.logo_width }}px; max-width: 40vw; height: auto; display: block;
+    pointer-events: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.18));
+  }
+  .yi--has-logo .yi__eyebrow { top: calc(9% + {{ logo_h }}px + 10px); }
+  .yi__logo--ph {
+    height: {{ logo_h }}px; box-sizing: border-box; filter: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    border: 1.5px dashed rgba(0,0,0,.45); border-radius: 10px; background: rgba(255,255,255,.75);
+    color: #333; font: 500 10px/1.2 'Inter Tight', Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; text-align: center;
+  }
+  .yi__logo--ph svg { width: 22px; height: 22px; opacity: .7; }
+  .yi__eyebrow {
+    top: 21%; font-family: 'Gilda Display', Georgia, serif; line-height: 1;
+    font-size: clamp({{ section.settings.eyebrow_size | times: 0.45 | round }}px, {{ section.settings.eyebrow_size | divided_by: 14.0 }}vw, {{ section.settings.eyebrow_size }}px);
+    letter-spacing: .01em;
+    /* same colour-inverting + glitch flicker as the title */
+    animation: yi-glitch 5.5s steps(1) infinite;
+  }
+  .yi__title {
+    top: 50%; transform: translate(-50%, -50%);
+    font-weight: 300; letter-spacing: -.035em; line-height: .9;
+    font-size: clamp(32px, 8.4vw, 150px);
+    animation: yi-glitch 5.5s steps(1) infinite;
+  }
+  .yi--script .yi__title { font-family: 'Pinyon Script', cursive; font-weight: 400; letter-spacing: 0; font-size: clamp(64px, 11vw, 200px); }
+  .yi__sub { top: 75%; font-size: clamp(13px, 1.2vw, 18px); font-weight: 500; letter-spacing: .28em; text-transform: uppercase; }
+  .yi__enter {
+    bottom: 28px; pointer-events: auto; cursor: pointer; background: none; border: 0; padding: 8px 4px;
+    display: inline-flex; align-items: center; gap: 12px;
+    font: 500 11px/1 'Inter Tight', Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase;
+  }
+  .yi__enter svg { width: 34px; height: 10px; transition: transform .4s ease; }
+  .yi__enter:hover svg, .yi__enter:focus-visible svg { transform: translateX(6px); }
+  .yi__enter:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+  .yi--opening { pointer-events: none; }
+  .yi--opening .yi__logo, .yi--opening .yi__eyebrow, .yi--opening .yi__sub, .yi--opening .yi__enter { opacity: 0; transition: opacity .5s ease; animation: none; }
+  .yi--opening .yi__title { transition: opacity .7s ease .1s, transform 1.1s cubic-bezier(.25,.1,.25,1); transform: translate(-50%, calc(-50% - 14px)); opacity: 0; animation: none; }
+  @keyframes yi-glitch {
+    0%, 86%, 100% { text-shadow: none; }
+    87% { text-shadow: -3px 0 rgba(255,0,60,.9), 3px 0 rgba(0,255,255,.9); }
+    89% { text-shadow: 2px 0 rgba(255,0,60,.9), -2px 0 rgba(0,255,255,.9); }
+    91% { text-shadow: none; }
+    93% { text-shadow: -1px 0 rgba(0,255,255,.8); }
+  }
+  @media (prefers-reduced-motion: reduce) { .yi__title, .yi__eyebrow { animation: none; } }
+</style>
+
+<div
+  class="yi{% if section.settings.title_style == 'script' %} yi--script{% endif %}{% if section.settings.logo != blank or show_logo_ph %} yi--has-logo{% endif %}"
+  id="YanaIntro-{{ section.id }}"
+  role="dialog"
+  aria-label="{{ section.settings.title | escape }}"
+  data-once="{{ section.settings.once_per_session }}"
+  data-design="{{ request.design_mode }}"
+  data-strength="{{ section.settings.strength | divided_by: 100.0 }}"
+  data-speed="{{ section.settings.speed }}"
+  data-grayscale="{{ section.settings.grayscale }}"
+  data-next="{{ section.settings.next_url }}"
+  data-logo-cutout="{{ section.settings.logo_cutout }}"
+>
+  <canvas class="yi__canvas" aria-hidden="true"></canvas>
+  {%- if section.settings.logo != blank -%}
+    {{ section.settings.logo | image_url: width: 600 | image_tag: class: 'yi__logo', alt: shop.name, loading: 'eager', widths: '200, 400, 600' }}
+  {%- elsif show_logo_ph -%}
+    <div class="yi__logo yi__logo--ph" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>
+      Add logo
+    </div>
+  {%- endif -%}
+  {%- if section.settings.eyebrow != blank -%}<p class="yi__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+  <h1 class="yi__title">{{ section.settings.title }}</h1>
+  {%- if section.settings.subtitle != blank -%}<p class="yi__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+  <button type="button" class="yi__enter">
+    {{ section.settings.enter_label }}
+    <svg viewBox="0 0 34 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h33M28 1l5 4-5 4"/></svg>
+  </button>
+  <script type="application/json" data-yi-images>{{ url_list | json }}</script>
+</div>
+
+{%- if section.settings.next_url != blank -%}
+  <link rel="prefetch" href="{{ section.settings.next_url }}">
+  {%- comment -%} Landing-only mode: nothing else on this page should show behind the intro. {%- endcomment -%}
+  <style>.shopify-section-group-header-group, .shopify-section-group-footer-group { visibility: hidden; }</style>
+{%- endif -%}
+
+<script>
+(function () {
+  var root = document.getElementById('YanaIntro-{{ section.id }}');
+  if (!root || root.__yi) return;
+  root.__yi = true;
+
+  var KEY = 'yanaIntroSeen';
+  var inEditor = root.dataset.design === 'true';
+  var once = root.dataset.once === 'true';
+  // When set, opening the intro takes the visitor to this page (e.g. Shop all) instead of revealing the page below.
+  var next = inEditor ? '' : (root.dataset.next || '');
+  try {
+    // ?intro=1 (used by the logo on the shop page) always plays the animation.
+    var forced = /[?&]intro=1/.test(location.search);
+    if (!inEditor && once && !forced && sessionStorage.getItem(KEY)) {
+      if (!next) { root.hidden = true; return; }
+    }
+  } catch (e) {}
+
+  var html = document.documentElement;
+  html.classList.add('yi-lock');
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var strength = parseFloat(root.dataset.strength) || 1;
+  var speed = (parseFloat(root.dataset.speed) || 40) * (reduce ? 0.2 : 1);
+  var gray = root.dataset.grayscale === 'true';
+  var bgHex = getComputedStyle(root).backgroundColor;
+
+  // ---------- images ----------
+  var urls = [];
+  try { urls = JSON.parse(root.querySelector('[data-yi-images]').textContent) || []; } catch (e) {}
+  urls = urls.filter(Boolean).map(function (u) { return u.indexOf('//') === 0 ? 'https:' + u : u; });
+  var imgs = urls.map(function (src) {
+    var im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.decoding = 'async';
+    im.src = src;
+    return im;
+  });
+  var PH = [['#d9d9dc', '#8e9096'], ['#2b2b2e', '#6f7075'], ['#e8e3dc', '#b9ad9d'], ['#c8ccd2', '#f4f4f5'], ['#7a1c22', '#c9868a'], ['#111', '#555']];
+
+  // ---------- canvases ----------
+  var view = root.querySelector('.yi__canvas');
+  var scene = document.createElement('canvas');
+  var sctx = scene.getContext('2d');
+  var gl = null, prog, tex, U = {};
+  var W = 0, H = 0, DPR = 1;
+
+  function useFlat() {
+    // No WebGL (or images without CORS): show the undistorted scene canvas instead.
+    gl = null;
+    scene.className = view.className;
+    if (view.parentNode) view.parentNode.replaceChild(scene, view);
+    view = scene;
+    resize();
+  }
+
+  function initGL() {
+    try { gl = view.getContext('webgl', { antialias: false, premultipliedAlpha: false }); } catch (e) { gl = null; }
+    if (!gl) return false;
+    var vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+    var fs = [
+      'precision mediump float;',
+      'uniform sampler2D t;uniform vec2 res;uniform float k;uniform float op;uniform vec3 bg;varying vec2 v;',
+      'vec3 samp(vec2 q){vec2 s=q*max(res.x,res.y)/res+.5;',
+      '  if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return bg;return texture2D(t,s).rgb;}',
+      'void main(){',
+      '  float m=max(res.x,res.y);vec2 p=(v-.5)*res/m;float r=length(p);',
+      '  float f=1.-(.9*k/(1.+.35*k))*r*r;float z=1.-.1*op;',
+      '  vec2 q=p*f*z;vec2 ca=p*.004*(1.-op)*r*r*4.;',
+      '  gl_FragColor=vec4(samp(q+ca).r,samp(q).g,samp(q-ca).b,1.);',
+      '}'
+    ].join('\n');
+    function sh(type, src) {
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    }
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+    } catch (e) { gl = null; return false; }
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    ['t', 'res', 'k', 'op', 'bg'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    var m = bgHex.match(/\d+/g) || [240, 240, 240];
+    gl.uniform3f(U.bg, m[0] / 255, m[1] / 255, m[2] / 255);
+    return true;
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = Math.round(root.clientWidth * DPR);
+    H = Math.round(root.clientHeight * DPR);
+    view.width = W; view.height = H;
+    scene.width = W; scene.height = H;
+    if (gl) gl.viewport(0, 0, W, H);
+  }
+
+  // ---------- scene ----------
+  var offs = [0, 0.5, 0.25], dirs = [-1, 1, -1], rates = [1, 0.8, 1.12];
+  var boost = 0;
+
+  function rr(x, y, w, h, r) {
+    sctx.beginPath();
+    if (sctx.roundRect) { sctx.roundRect(x, y, w, h, r); return; }
+    sctx.moveTo(x + r, y); sctx.arcTo(x + w, y, x + w, y + h, r); sctx.arcTo(x + w, y + h, x, y + h, r);
+    sctx.arcTo(x, y + h, x, y, r); sctx.arcTo(x, y, x + w, y, r); sctx.closePath();
+  }
+
+  function tile(idx, x, y, w, h) {
+    var rad = Math.min(w, h) * 0.13;
+    sctx.save();
+    rr(x, y, w, h, rad);
+    sctx.clip();
+    var n = imgs.length;
+    var im = n ? imgs[((idx % n) + n) % n] : null;
+    if (im && im.complete && im.naturalWidth) {
+      var s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+      var dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+      sctx.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    } else {
+      var c = PH[((idx % PH.length) + PH.length) % PH.length];
+      var g = sctx.createRadialGradient(x + w * .35, y + h * .3, w * .05, x + w * .5, y + h * .55, w * .8);
+      g.addColorStop(0, c[1]); g.addColorStop(1, c[0]);
+      sctx.fillStyle = g; sctx.fillRect(x, y, w, h);
+    }
+    sctx.restore();
+  }
+
+  // Which image goes on a tile: walk through the images with a step that never lands on the
+  // same image twice in a row within a column, and start each column at a different point.
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function pick(row, col) {
+    var n = imgs.length || PH.length;
+    var step = 1;
+    if (n > 3) { step = 3; while (gcd(step, n) !== 1) step++; }
+    return row * step + col * Math.max(1, Math.round(n / 3));
+  }
+
+  function drawScene() {
+    sctx.filter = gray ? 'grayscale(1)' : 'none';
+    sctx.fillStyle = bgHex;
+    sctx.fillRect(0, 0, W, H);
+    var portrait = H > W;
+    var gap = Math.max(W, H) * 0.02;
+    var span = W * (portrait ? 1.3 : 1.0);
+    var fr = portrait ? [0.36, 0.28, 0.36] : [0.375, 0.25, 0.375];
+    var inner = span - gap * 2;
+    var x = (W - span) / 2;
+    for (var i = 0; i < 3; i++) {
+      var cw = inner * fr[i];
+      var th = cw * (portrait ? (i === 1 ? 1.08 : 1.25) : (i === 1 ? 0.95 : 0.72));
+      var step = th + gap;
+      var off = offs[i] * step;
+      off = ((off % step) + step) % step;
+      var base = Math.floor(offs[i]);
+      for (var k = -1, y = off - step; y < H + step; k++, y += step) {
+        tile(pick(k - base, i), x, y, cw, th);
+      }
+      x += cw + gap;
+    }
+  }
+
+  // ---------- open ----------
+  var opening = false, openT = 0, openStart = 0, OPEN_MS = reduce ? 450 : 1300;
+  function open() {
+    if (opening) return;
+    opening = true;
+    openStart = performance.now();
+    root.classList.add('yi--opening');
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    if (!next) html.classList.remove('yi-lock');
+  }
+  function finish() {
+    if (next) { location.href = next; return; }
+    root.hidden = true;
+    root.classList.remove('yi--opening');
+    root.style.opacity = '';
+    document.dispatchEvent(new CustomEvent('yana:intro-closed'));
+  }
+
+  // ---------- loop ----------
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (root.hidden) return;
+    boost *= Math.pow(0.04, dt);
+    // the drift settles to a stop while the page opens
+    var calm = opening ? 1 - openT : 1;
+    for (var i = 0; i < 3; i++) offs[i] += dirs[i] * rates[i] * (speed / 1000 + boost) * dt * 6 * calm;
+    if (opening) {
+      openT = Math.min(1, (now - openStart) / OPEN_MS);
+      var e = 1 - Math.pow(1 - openT, 3);
+      // Fade the gallery out; with a redirect, fade only the canvas so the background colour stays while the next page loads.
+      (next ? view : root).style.opacity = String(openT < .3 ? 1 : 1 - (openT - .3) / .7);
+      openT = e;
+    }
+    drawScene();
+    if (gl) {
+      try {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
+      } catch (err) { useFlat(); }
+      if (gl) {
+        gl.uniform2f(U.res, W, H);
+        gl.uniform1f(U.k, strength * (1 - openT));
+        gl.uniform1f(U.op, reduce ? 0 : openT);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+    }
+    if (opening && now - openStart >= OPEN_MS) { finish(); return; }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- input ----------
+  var touchY = null, touchMoved = 0;
+  // Scrolling moves the columns through all the images (they keep drifting on their own too).
+  function scrollBy(px) {
+    var d = px / Math.max(200, H / DPR * 0.45);
+    for (var i = 0; i < 3; i++) offs[i] -= dirs[i] * rates[i] * d;
+  }
+  root.addEventListener('click', function (e) {
+    if (touchMoved > 10) { touchMoved = 0; return; }  // a swipe is not a click
+    open();
+  });
+  root.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    scrollBy(e.deltaY);
+  }, { passive: false });
+  root.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; touchMoved = 0; }, { passive: true });
+  root.addEventListener('touchmove', function (e) {
+    if (touchY == null) return;
+    var y = e.touches[0].clientY;
+    scrollBy(touchY - y);
+    touchMoved += Math.abs(touchY - y);
+    touchY = y;
+  }, { passive: true });
+  window.addEventListener('resize', resize);
+
+  // Theme editor: re-show the intro when its section is selected.
+  document.addEventListener('shopify:section:select', function (e) {
+    if (e.detail && e.detail.sectionId === '{{ section.id }}' && root.hidden) {
+      root.hidden = false; opening = false; openT = 0; root.style.opacity = '';
+      html.classList.add('yi-lock');
+      last = performance.now();
+      requestAnimationFrame(frame);
+    }
+  });
+
+  // Coming back with the browser's Back button: restart the intro instead of showing the faded end state.
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    opening = false; openT = 0; boost = 0;
+    root.hidden = false; root.classList.remove('yi--opening');
+    root.style.opacity = ''; view.style.opacity = '';
+    html.classList.add('yi-lock');
+    last = performance.now();
+    requestAnimationFrame(frame);
+  });
+
+  // ---------- logo ----------
+  // keep the brand name just under the logo, whatever the logo's final height is
+  function placeBrand() {
+    var lg = root.querySelector('.yi__logo'), br = root.querySelector('.yi__eyebrow');
+    if (lg && br && lg.offsetHeight) br.style.top = (lg.offsetTop + lg.offsetHeight + 10) + 'px';
+  }
+  window.addEventListener('resize', placeBrand);
+  var lg0 = root.querySelector('img.yi__logo');
+  if (lg0) { if (lg0.complete) placeBrand(); else lg0.addEventListener('load', placeBrand); }
+
+  // Cut out a plain white/light background: removes the background colour that touches the edges of the
+  // logo image (flood fill from the border), so shine and white details inside the logo stay.
+  // Logos that are already transparent are left alone.
+  (function cutoutLogo() {
+    var el = root.querySelector('img.yi__logo');
+    if (!el || root.dataset.logoCutout !== 'true') return;
+    var src = el.currentSrc || el.src;
+    var im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      try {
+        var w = im.naturalWidth, h = im.naturalHeight, sc = Math.min(1, 800 / Math.max(w, h));
+        w = Math.round(w * sc); h = Math.round(h * sc);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+        var d = x.getImageData(0, 0, w, h), p = d.data;
+        if (p[3] < 250 || p[(w * h - 1) * 4 + 3] < 250) return;          // already transparent
+        var br = p[0], bg = p[1], bb = p[2];                              // background = top-left colour
+        function dist(i) { return Math.max(Math.abs(p[i] - br), Math.abs(p[i + 1] - bg), Math.abs(p[i + 2] - bb)); }
+        var TOL = 18, EDGE = 40, seen = new Uint8Array(w * h), stack = [];
+        for (var i = 0; i < w; i++) { stack.push(i, (h - 1) * w + i); }
+        for (var j = 0; j < h; j++) { stack.push(j * w, j * w + w - 1); }
+        while (stack.length) {
+          var k = stack.pop();
+          if (seen[k]) continue;
+          var q = k * 4, dd = dist(q);
+          if (dd > EDGE) continue;
+          seen[k] = 1;
+          // fully remove background, soften the anti-aliased edge
+          p[q + 3] = dd <= TOL ? 0 : Math.round(255 * (dd - TOL) / (EDGE - TOL));
+          if (dd > TOL) continue;                                        // don't spread past the edge
+          var cx = k % w, cy = (k - cx) / w;
+          if (cx > 0) stack.push(k - 1);
+          if (cx < w - 1) stack.push(k + 1);
+          if (cy > 0) stack.push(k - w);
+          if (cy < h - 1) stack.push(k + w);
+        }
+        // trim the empty margin so "Logo width" sizes the logo itself
+        var x0 = w, y0 = h, x1 = -1, y1 = -1;
+        for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) {
+          if (p[(yy * w + xx) * 4 + 3] > 16) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+        }
+        x.putImageData(d, 0, 0);
+        if (x1 < 0) return;
+        var pad = 2, cw = x1 - x0 + 1 + pad * 2, ch = y1 - y0 + 1 + pad * 2;
+        var c2 = document.createElement('canvas'); c2.width = cw; c2.height = ch;
+        c2.getContext('2d').drawImage(c, x0 - pad, y0 - pad, cw, ch, 0, 0, cw, ch);
+        el.removeAttribute('srcset');
+        el.onload = placeBrand;
+        el.src = c2.toDataURL('image/png');
+      } catch (e) { /* image not readable (e.g. another domain): keep it as uploaded */ }
+    };
+    im.src = src;
+  })();
+
+  if (!initGL()) useFlat(); else resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "by YANA · Intro lens",
+  "tag": "section",
+  "class": "yana-intro-section",
+  "settings": [
+    { "type": "paragraph", "content": "Full-screen animated gallery that opens into the home page. Add images as blocks, or pick a collection to use its product photos." },
+    { "type": "image_picker", "id": "logo", "label": "Logo (above the brand name)", "info": "A PNG with a transparent background works best. Until you add one, a dashed box shows in the editor only." },
+    { "type": "checkbox", "id": "logo_cutout", "label": "Remove the logo's background", "info": "Cuts out a plain white or light background around the logo.", "default": true },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 40, "max": 240, "step": 10, "unit": "px", "default": 110 },
+    { "type": "text", "id": "eyebrow", "label": "Text under logo", "default": "by YANA" },
+    { "type": "range", "id": "eyebrow_size", "label": "Brand name size", "min": 20, "max": 120, "step": 2, "unit": "px", "default": 64 },
+    { "type": "text", "id": "title", "label": "Title", "default": "Fine Jewelry Studio" },
+    {
+      "type": "select", "id": "title_style", "label": "Title style", "default": "grotesk",
+      "options": [ { "value": "grotesk", "label": "Clean sans" }, { "value": "script", "label": "Script" } ]
+    },
+    { "type": "text", "id": "subtitle", "label": "Subtitle (bottom)", "info": "Leave empty to hide." },
+    { "type": "text", "id": "enter_label", "label": "Enter button", "default": "Enter" },
+    { "type": "collection", "id": "collection", "label": "Use product photos from collection" },
+    { "type": "checkbox", "id": "grayscale", "label": "Black & white images", "default": false },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#efefef" },
+    { "type": "range", "id": "strength", "label": "Lens strength", "min": 0, "max": 130, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "speed", "label": "Drift speed", "min": 0, "max": 100, "step": 5, "default": 40 },
+    { "type": "url", "id": "next_url", "label": "After opening, go to", "info": "Leave empty to reveal the rest of the home page instead.", "default": "/collections/all" },
+    { "type": "checkbox", "id": "once_per_session", "label": "Show only once per visit", "info": "Only used when \"After opening, go to\" is empty.", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [ { "type": "image_picker", "id": "image", "label": "Image" } ]
+    }
+  ],
+  "max_blocks": 30,
+  "presets": [
+    {
+      "name": "by YANA · Intro lens",
+      "blocks": [ { "type": "image" }, { "type": "image" }, { "type": "image" }, { "type": "image" }, { "type": "image" }, { "type": "image" } ]
+    }
+  ],
+  "enabled_on": { "templates": ["index"] }
+}
+{% endschema %}

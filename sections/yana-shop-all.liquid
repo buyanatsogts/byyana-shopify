@@ -1,0 +1,228 @@
+{%- comment -%}
+  by YANA — Shop all (collection page)
+  Category sidebar on the left, 3-column product grid. The logo and menu come from the
+  "by YANA · Header" section, so they are the same on every page.
+  Add to the Collection template (and hide the theme's own product grid section).
+{%- endcomment -%}
+
+{%- # theme-check-disable RemoteAsset -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+{%- # theme-check-enable RemoteAsset -%}
+
+<style>
+  #YanaShop-{{ section.id }} {
+    --ink: {{ section.settings.ink }};
+    --bg: {{ section.settings.bg }};
+    --tile: {{ section.settings.tile_bg }};
+    --side: clamp(220px, 22vw, 320px);
+    --gap: clamp(12px, 1.4vw, 20px);
+    background: var(--bg); color: var(--ink);
+    font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    padding: 8px clamp(16px, 3.6vw, 52px) 64px;
+  }
+  #YanaShop-{{ section.id }} * { box-sizing: border-box; }
+  .yshop a { color: inherit; text-decoration: none; }
+  .yshop__layout { display: grid; grid-template-columns: var(--side) 1fr; column-gap: var(--gap); align-items: start; }
+  .yshop__side { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; scrollbar-width: none; padding-bottom: 20px; font-size: {{ section.settings.side_size }}px; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase; }
+  .yshop__side::-webkit-scrollbar { display: none; }
+  .yshop__side summary { display: none; }
+  .yshop__side ul { list-style: none; margin: 0; padding: 0; }
+  .yshop__group { margin-bottom: 12px; }
+  .yshop__group > a, .yshop__group > span { display: block; padding: 3px 0; opacity: .8; }
+  .yshop__group > ul { padding: 3px 0 2px 22px; }
+  .yshop__group > ul a { display: block; padding: 1px 0; opacity: .75; }
+  .yshop__group > ul ul { padding-left: 14px; }
+  .yshop__side a:hover { opacity: 1; }
+  .yshop__side .is-strong > a, .yshop__side .is-strong > span, .yshop__side a[aria-current] { font-weight: 600; opacity: 1; }
+  .yshop__head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 14px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .yshop__head h1 { margin: 0; font: inherit; font-weight: 600; }
+  .yshop__count { opacity: .6; }
+  .yshop__grid { display: grid; grid-template-columns: repeat({{ section.settings.columns }}, minmax(0, 1fr)); gap: 44px var(--gap); list-style: none; margin: 0; padding: 0; }
+  .ycard__media { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--tile); }
+  .ycard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{ section.settings.image_fit }}; transition: opacity .6s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .ycard__media svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ycard__media .ycard__alt { opacity: 0; }
+  .ycard:hover .ycard__media .ycard__alt { opacity: 1; }
+  .ycard:hover .ycard__media img { transform: scale(1.03); }
+  .ycard__badge { position: absolute; left: 10px; top: 10px; z-index: 1; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; background: var(--bg); padding: 4px 7px; }
+  .ycard__info { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  .ycard__title { margin: 0; font: inherit; }
+  .ycard__price { white-space: nowrap; text-align: right; }
+  .ycard__price s { opacity: .45; margin-right: 6px; }
+  .yshop__empty { padding: 60px 0; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .6; }
+  .yshop__pages { display: flex; justify-content: center; gap: 18px; margin-top: 56px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .yshop__pages .current { font-weight: 600; }
+  .yshop__pages a:hover { opacity: .6; }
+
+  @media (max-width: 989px) {
+    .yshop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 749px) {
+    .yshop__layout { grid-template-columns: 1fr; row-gap: 16px; }
+    .yshop__side { position: static; max-height: none; border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); padding: 0; margin-bottom: 8px; }
+    .yshop__side summary { display: flex; justify-content: space-between; padding: 14px 0; cursor: pointer; font-weight: 600; list-style: none; }
+    .yshop__side summary::-webkit-details-marker { display: none; }
+    .yshop__side summary::after { content: '+'; font-weight: 400; }
+    .yshop__side[open] summary::after { content: '–'; }
+    .yshop__side > ul { padding-bottom: 16px; }
+    .yshop__grid { gap: 32px 10px; }
+    .ycard__info { flex-direction: column; gap: 2px; font-size: 12px; }
+    .ycard__price { text-align: left; }
+  }
+</style>
+
+<div class="yshop" id="YanaShop-{{ section.id }}">
+  <div class="yshop__layout">
+    <details class="yshop__side" open data-yshop-side>
+      <summary>{{ section.settings.sidebar_label }}</summary>
+      <ul>
+        {%- if section.settings.sidebar_menu != blank -%}
+          {%- for group in section.settings.sidebar_menu.links -%}
+            <li class="yshop__group{% if group.active or group.child_active %} is-strong{% endif %}">
+              {%- if group.links.size > 0 and group.url == '#' -%}
+                <span>{{ group.title }}</span>
+              {%- else -%}
+                <a href="{{ group.url }}"{% if group.active %} aria-current="page"{% endif %}>{{ group.title }}</a>
+              {%- endif -%}
+              {%- if group.links.size > 0 -%}
+                <ul>
+                  {%- for sub in group.links -%}
+                    <li>
+                      <a href="{{ sub.url }}"{% if sub.active %} aria-current="page"{% endif %}>{{ sub.title }}</a>
+                      {%- if sub.links.size > 0 -%}
+                        <ul>
+                          {%- for leaf in sub.links -%}
+                            <li><a href="{{ leaf.url }}"{% if leaf.active %} aria-current="page"{% endif %}>{{ leaf.title }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li class="yshop__group is-strong">
+            <a href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>{{ section.settings.all_label }}</a>
+            <ul>
+              {%- for c in collections -%}
+                {%- unless c.handle == 'all' or c.handle == 'frontpage' -%}
+                  <li><a href="{{ c.url }}"{% if c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title }}</a></li>
+                {%- endunless -%}
+              {%- endfor -%}
+            </ul>
+          </li>
+        {%- endif -%}
+      </ul>
+    </details>
+
+    <div class="yshop__main">
+      {%- paginate collection.products by section.settings.per_page -%}
+        {%- if section.settings.show_heading -%}
+          <div class="yshop__head">
+            <h1>{{ collection.title }}</h1>
+            <span class="yshop__count">{{ collection.products_count }} {{ section.settings.items_label }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if collection.products.size > 0 -%}
+          <ul class="yshop__grid">
+            {%- for product in collection.products -%}
+              <li class="ycard">
+                <a class="ycard__media" href="{{ product.url | within: collection }}">
+                  {%- unless product.available -%}<span class="ycard__badge">{{ section.settings.sold_out_label }}</span>{%- endunless -%}
+                  {%- if product.featured_media -%}
+                    {%- liquid
+                      if forloop.index <= 6
+                        assign loading = 'eager'
+                      else
+                        assign loading = 'lazy'
+                      endif
+                    -%}
+                    {{ product.featured_media | image_url: width: 1000 | image_tag: loading: loading, alt: product.title, sizes: '(min-width: 990px) 24vw, 50vw', widths: '360, 540, 720, 1000' }}
+                    {%- if section.settings.hover_image and product.media.size > 1 -%}
+                      {{ product.media[1] | image_url: width: 1000 | image_tag: loading: 'lazy', alt: '', class: 'ycard__alt', sizes: '(min-width: 990px) 24vw, 50vw', widths: '360, 540, 720, 1000' }}
+                    {%- endif -%}
+                  {%- else -%}
+                    {{ 'product-apparel-1' | placeholder_svg_tag }}
+                  {%- endif -%}
+                </a>
+                <div class="ycard__info">
+                  <h3 class="ycard__title"><a href="{{ product.url | within: collection }}">{{ product.title }}</a></h3>
+                  <span class="ycard__price">
+                    {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+                    {%- if product.price_varies -%}{{ section.settings.from_label }} {% endif -%}
+                    {{ product.price | money }}
+                  </span>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <p class="yshop__empty">{{ section.settings.empty_label }}</p>
+        {%- endif -%}
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="yshop__pages" aria-label="Pagination">
+            {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">&larr; {{ section.settings.prev_label }}</a>{%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- else -%}<span class="{% if part.title == paginate.current_page %}current{% endif %}">{{ part.title }}</span>{%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ section.settings.next_label }} &rarr;</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Sidebar is open on desktop, collapsed into a toggle on phones.
+  var side = document.querySelector('#YanaShop-{{ section.id }} [data-yshop-side]');
+  if (!side || !window.matchMedia) return;
+  var mq = matchMedia('(max-width: 749px)');
+  function sync() { side.open = !mq.matches; }
+  sync();
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "by YANA · Shop all grid",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Sidebar" },
+    { "type": "link_list", "id": "sidebar_menu", "label": "Sidebar menu", "info": "Top-level items become group titles (e.g. Earrings), nested items are listed under them. Leave empty to list all collections." },
+    { "type": "text", "id": "sidebar_label", "label": "Mobile toggle label", "default": "Categories" },
+    { "type": "text", "id": "all_label", "label": "\"All products\" label", "default": "All products" },
+    { "type": "range", "id": "side_size", "label": "Sidebar text size", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 11 },
+    { "type": "header", "content": "Grid" },
+    { "type": "checkbox", "id": "show_heading", "label": "Show collection title + count", "default": false },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 48, "step": 3, "default": 24 },
+    {
+      "type": "select", "id": "image_fit", "label": "Image fit", "default": "cover",
+      "options": [ { "value": "cover", "label": "Fill tile" }, { "value": "contain", "label": "Show whole image" } ]
+    },
+    { "type": "checkbox", "id": "hover_image", "label": "Show second image on hover", "default": true },
+    { "type": "header", "content": "Labels" },
+    { "type": "text", "id": "items_label", "label": "Items", "default": "pieces" },
+    { "type": "text", "id": "from_label", "label": "Price from", "default": "from" },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out", "default": "Sold out" },
+    { "type": "text", "id": "empty_label", "label": "Empty collection", "default": "No pieces here yet." },
+    { "type": "text", "id": "prev_label", "label": "Previous", "default": "Prev" },
+    { "type": "text", "id": "next_label", "label": "Next", "default": "Next" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "ink", "label": "Text", "default": "#1c1c1c" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "tile_bg", "label": "Image tile", "default": "#e9ecef" }
+  ],
+  "presets": [ { "name": "by YANA · Shop all grid" } ],
+  "enabled_on": { "templates": ["collection"] }
+}
+{% endschema %}

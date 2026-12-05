@@ -90,7 +90,8 @@
         "gradient_direction": "to top",
         "padding-block-start": 48,
         "padding-block-end": 48
-      }
+      },
+      "disabled": true
     },
     "main": {
       "type": "main-collection",
@@ -212,10 +213,18 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 32
+      },
+      "disabled": true
+    },
+    "yana_shop_all": {
+      "type": "yana-shop-all",
+      "settings": {
+        "show_heading": true
       }
     }
   },
   "order": [
+    "yana_shop_all",
     "section",
     "main"
   ]
