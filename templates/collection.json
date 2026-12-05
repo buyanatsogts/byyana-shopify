@@ -219,7 +219,8 @@
     "yana_shop_all": {
       "type": "yana-shop-all",
       "settings": {
-        "show_heading": true
+        "show_heading": true,
+        "sidebar_menu": "shop-sidebar"
       }
     }
   },
