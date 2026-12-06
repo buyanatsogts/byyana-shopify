@@ -45,42 +45,52 @@
   /* Details, pinned to the bottom of the screen */
   .yp__info { position: sticky; top: var(--stick); max-height: calc(100svh - var(--stick) * 2); overflow-y: auto; scrollbar-width: none; min-height: calc(100svh - var(--top) - 16px); display: flex; flex-direction: column; justify-content: flex-start; padding-bottom: 8px; font-size: 12px; }
   .yp__info::-webkit-scrollbar { display: none; }
-  .yp__info .yp__head { margin-top: auto; }
+  .yp__info > .yp__flag:not(:empty), .yp__info > .yp__flag:empty + .yp__head { margin-top: auto; }
+  .yp, .yp * { font-weight: 400 !important; }
+  .yp__flag { margin: 0 0 6px; font-size: 12px; letter-spacing: .03em; text-transform: uppercase; min-height: 1em; }
+  .yp__flag:empty { display: none; }
   .yp__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-  .yp__title { margin: 0; font: inherit; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
-  .yp__fav { all: unset; cursor: pointer; display: flex; width: 22px; height: 22px; margin-top: -3px; flex: none; }
+  .yp__title { margin: 0; font: inherit; font-size: 16px; line-height: 1.25; letter-spacing: .01em; text-transform: uppercase; }
+  .yp__fav { all: unset; cursor: pointer; display: flex; width: 22px; height: 22px; flex: none; }
   .yp__fav svg { width: 20px; height: 20px; }
   .yp__fav.is-on svg { fill: currentColor; }
-  .yp__price { margin: 8px 0 0; font-size: 13px; letter-spacing: .04em; }
+  .yp__price { margin: 6px 0 0; font-size: 16px; letter-spacing: .01em; }
   .yp__price s { opacity: .45; margin-right: 8px; }
-  .yp__desc { margin-top: 22px; font-size: 13px; line-height: 1.2; opacity: .82; }
-  .yp__desc p { margin: 0 0 12px; line-height: 1.2; }
-  .yp__desc > :last-child { margin-bottom: 0; }
-  .yp__sku { margin-top: 10px; font-size: 12px; opacity: .55; font-weight: 400; }
-  .yp__opts { margin-top: 18px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 0; }
+  .yp__rule { margin-top: 28px; border-top: 1px solid var(--ink); }
+  .yp__meta { margin: 26px 0 0; font-size: 12px; letter-spacing: .03em; text-transform: uppercase; }
+  .yp__meta:empty { display: none; }
+  .yp__opts { margin-top: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 0; }
   .yp__opt + .yp__opt { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
-  .yp__optname { display: block; padding: 4px 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; font-weight: 400; }
-  .yp__val { all: unset; cursor: pointer; display: flex; justify-content: space-between; width: 100%; padding: 4px 0; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; font-weight: 400; }
+  .yp__optname { display: block; padding: 4px 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
+  .yp__val { all: unset; cursor: pointer; display: flex; justify-content: space-between; width: 100%; padding: 4px 0; font-size: 12px; letter-spacing: .03em; text-transform: uppercase; }
   .yp__val:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .yp__val[aria-checked="true"] { font-weight: 700; }
+  .yp__val[aria-checked="true"] { text-decoration: underline; text-underline-offset: 3px; }
   .yp__val[aria-checked="true"]::after { content: '\2014'; }
   .yp__val.is-out { opacity: .4; text-decoration: line-through; }
-  .yp__rule { margin-top: 18px; border-top: 1px solid var(--ink); }
-  .yp__links { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; font-weight: 400; }
-  .yp__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .yp__add { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; margin-top: 18px; padding: 15px 12px; border: 1px solid var(--ink); text-align: center; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 400; transition: background .2s, color .2s; }
+  .yp__form { margin-top: 26px; }
+  .yp__buy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+  .yp__buy:not(:has(.yp__wallet)) { grid-template-columns: 1fr; }
+  .yp__add { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px; border: 1px solid var(--ink); text-align: center; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; transition: background .2s, color .2s; }
   .yp__add:hover:not([disabled]) { background: var(--ink); color: var(--bg); }
   .yp__add[disabled] { cursor: default; opacity: .45; }
-  .yp__msg { min-height: 0; margin-top: 8px; font-size: 12px; font-weight: 400; }
+  .yp__wallet { min-width: 0; --shopify-accelerated-checkout-button-block-size: 48px; --shopify-accelerated-checkout-button-border-radius: 0px; --shopify-accelerated-checkout-button-box-shadow: none; }
+  .yp__wallet .shopify-payment-button__more-options { display: none !important; }
+  .yp__wallet .shopify-payment-button__button { min-height: 48px; border-radius: 0 !important; }
+  .yp__wallet .shopify-payment-button__button--unbranded { background: transparent; color: var(--ink); border: 1px solid var(--ink); font-size: 14px; text-transform: uppercase; }
+  .yp__msg { margin: 8px 0 0; font-size: 12px; }
+  .yp__msg:empty { display: none; }
   .yp__msg a { text-decoration: underline !important; text-underline-offset: 3px; }
-  .yp__more { margin-top: 18px; }
-  .yp__more details { border-top: 1px solid var(--line); }
-  .yp__more summary { list-style: none; cursor: pointer; padding: 9px 0; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; font-weight: 400; display: flex; justify-content: space-between; }
+  .yp__desc { margin-top: 26px; font-size: 14px; line-height: 1.4; }
+  .yp__desc p { margin: 0 0 14px; line-height: 1.4; }
+  .yp__desc > :last-child { margin-bottom: 0; }
+  .yp__note a { text-decoration: underline !important; text-underline-offset: 3px; }
+  .yp__more { margin-top: 34px; display: flex; flex-direction: column; }
+  .yp__more summary, .yp__row { list-style: none; cursor: pointer; display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; }
   .yp__more summary::-webkit-details-marker { display: none; }
-  .yp__more summary::after { content: '+'; }
-  .yp__more details[open] summary::after { content: '\2212'; }
-  .yp__more .yp__body { padding: 0 0 12px; font-size: 13px; line-height: 1.2; opacity: .82; }
-  .yp__more .yp__body p { margin: 0 0 10px; line-height: 1.2; }
+  .yp__more summary:hover, .yp__row:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .yp__more .yp__body { padding: 4px 0 12px; font-size: 14px; line-height: 1.4; }
+  .yp__more .yp__body p { margin: 0 0 10px; line-height: 1.4; }
+  .yp__more .yp__body a { text-decoration: underline !important; text-underline-offset: 3px; }
   .yp__count { display: none; }
 
   @media (max-width: 989px) {
@@ -120,6 +130,22 @@
 
     <div class="yp__info">
       <p class="yp__count" data-yp-count>1 / {{ pics.size | at_least: 1 }}</p>
+      {%- liquid
+        assign ptags = product.tags | join: ',' | downcase
+        assign mat = ''
+        if ptags contains 'gold'
+          assign mat = section.settings.gold_word
+        elsif ptags contains 'silver'
+          assign mat = section.settings.silver_word
+        endif
+        assign flag = ''
+        if current.available == false
+          assign flag = section.settings.sold_out_label
+        elsif current.inventory_management == 'shopify' and current.inventory_quantity > 0 and current.inventory_quantity <= 2
+          assign flag = section.settings.few_left_label
+        endif
+      -%}
+      <p class="yp__flag" data-yp-flag>{{ flag }}</p>
       <div class="yp__head">
         <h1 class="yp__title">{{ product.title }}</h1>
         <button type="button" class="yp__fav" data-yfav="{{ product.handle }}" aria-pressed="false" aria-label="{{ section.settings.fav_aria }}: {{ product.title | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>
@@ -128,11 +154,13 @@
         {%- if current.compare_at_price > current.price -%}<s>{{ current.compare_at_price | money }}</s>{%- endif -%}
         {{ current.price | money }}
       </p>
+      <div class="yp__rule"></div>
 
-      {%- if product.description != blank -%}
-        <div class="yp__desc">{{ product.description }}</div>
-      {%- endif -%}
-      {%- if section.settings.show_sku -%}<p class="yp__sku" data-yp-sku>{{ current.sku }}</p>{%- endif -%}
+      <p class="yp__meta">
+        {%- if mat != '' -%}<span>{{ mat }}</span>{%- endif -%}
+        {%- if mat != '' and section.settings.show_sku and current.sku != blank %} | {% endif -%}
+        {%- if section.settings.show_sku -%}<span data-yp-sku>{{ current.sku }}</span>{%- endif -%}
+      </p>
 
       {%- if opts_real -%}
         <div class="yp__opts" data-yp-opts>
@@ -145,30 +173,30 @@
             </div>
           {%- endfor -%}
         </div>
-      {%- else -%}
-        <div class="yp__rule"></div>
       {%- endif -%}
 
-      {%- if section.settings.size_guide_url != blank -%}
-        <div class="yp__links"><a href="{{ section.settings.size_guide_url }}">{{ section.settings.size_guide_label }}</a></div>
-      {%- endif -%}
-
-      <form action="{{ routes.cart_add_url }}" method="post" data-yp-form>
+      {%- form 'product', product, class: 'yp__form', data-yp-form: '' -%}
         <input type="hidden" name="id" value="{{ current.id }}" data-yp-id>
-        <button type="submit" class="yp__add" data-yp-add{% unless current.available %} disabled{% endunless %}>
-          {%- if current.available -%}{{ section.settings.add_label }}{%- else -%}{{ section.settings.sold_out_label }}{%- endif -%}
-        </button>
+        <div class="yp__buy">
+          <button type="submit" name="add" class="yp__add" data-yp-add{% unless current.available %} disabled{% endunless %}>
+            {%- if current.available -%}{{ section.settings.add_label }}{%- else -%}{{ section.settings.sold_out_label }}{%- endif -%}
+          </button>
+          {%- if section.settings.show_wallet -%}<div class="yp__wallet">{{ form | payment_button }}</div>{%- endif -%}
+        </div>
         <p class="yp__msg" data-yp-msg role="status"></p>
-      </form>
+      {%- endform -%}
 
-      <div class="yp__links">
-        {%- if section.settings.link1_label != blank -%}<a href="{{ section.settings.link1_url | default: '/pages/bespoke' }}">{{ section.settings.link1_label }}</a>{%- endif -%}
-      </div>
+      {%- if product.description != blank -%}
+        <div class="yp__desc">{{ product.description }}</div>
+      {%- endif -%}
+      {%- if section.settings.note != blank -%}<div class="yp__desc yp__note">{{ section.settings.note }}</div>{%- endif -%}
 
       <div class="yp__more">
         {%- if section.settings.care_text != blank -%}
           <details><summary>{{ section.settings.care_title }}</summary><div class="yp__body">{{ section.settings.care_text }}</div></details>
         {%- endif -%}
+        {%- if section.settings.size_guide_url != blank -%}<a class="yp__row" href="{{ section.settings.size_guide_url }}">{{ section.settings.size_guide_label }}</a>{%- endif -%}
+        {%- if section.settings.link1_label != blank -%}<a class="yp__row" href="{{ section.settings.link1_url | default: '/pages/bespoke' }}">{{ section.settings.link1_label }}</a>{%- endif -%}
         <details>
           <summary>{{ section.settings.delivery_title }}</summary>
           <div class="yp__body">
@@ -246,6 +274,7 @@
     if (!v) { addBtn.disabled = true; addBtn.textContent = OUT; return; }
     idInput.value = v.id;
     addBtn.disabled = !v.available; addBtn.textContent = v.available ? ADD : OUT;
+    var fl = root.querySelector('[data-yp-flag]'); if (fl) fl.textContent = v.available ? '' : OUT;
     priceEl.innerHTML = (v.compare_at_price > v.price ? '<s>' + money(v.compare_at_price) + '</s>' : '') + money(v.price);
     if (skuEl) skuEl.textContent = v.sku || '';
     if (v.featured_media && v.featured_media.id) goTo(v.featured_media.id);
@@ -292,7 +321,12 @@
     { "type": "checkbox", "id": "show_sku", "label": "Show SKU", "default": true },
     { "type": "text", "id": "photos_label", "label": "Photos label", "default": "Photo" },
     { "type": "text", "id": "fav_aria", "label": "Favourite label", "default": "Add to favourites" },
-    { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add to bag" },
+    { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add" },
+    { "type": "checkbox", "id": "show_wallet", "label": "Show Apple Pay / express checkout button", "default": true },
+    { "type": "text", "id": "few_left_label", "label": "Low stock label", "default": "Few items left" },
+    { "type": "text", "id": "silver_word", "label": "Silver label", "default": "Silver" },
+    { "type": "text", "id": "gold_word", "label": "Gold label", "default": "Gold" },
+    { "type": "richtext", "id": "note", "label": "Note under the description" },
     { "type": "text", "id": "added_label", "label": "Added label", "default": "Added" },
     { "type": "text", "id": "view_bag_label", "label": "View bag label", "default": "View bag" },
     { "type": "text", "id": "sold_out_label", "label": "Sold out label", "default": "Sold out" },
