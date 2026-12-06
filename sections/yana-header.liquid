@@ -43,13 +43,15 @@
   .yhead__item { position: static; }
   .yhead__item > a { display: inline-block; padding: 6px 0; }
   .yhead__panel { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; background: var(--bg); border-top: 1px solid rgba(0,0,0,.08); border-bottom: 1px solid rgba(0,0,0,.08); padding: 28px clamp(16px, 3.6vw, 52px) 36px; display: grid; grid-template-columns: var(--side) 1fr 1fr minmax(180px, 22vw); column-gap: var(--gap); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .2s, transform .2s, visibility 0s linear .2s; text-transform: uppercase; letter-spacing: .08em; font-size: {{ section.settings.menu_size }}px; }
-  .yhead__item:hover > .yhead__panel, .yhead__item:focus-within > .yhead__panel, .yhead__item.is-open > .yhead__panel { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
+  .yhead__item:focus-within > .yhead__panel, .yhead__item.is-open > .yhead__panel { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
   .yhead__panel h3 { margin: 0 0 12px; font: inherit; font-weight: 600; }
   .yhead__panel ul { list-style: none; margin: 0; padding: 0; }
   .yhead__panel li a { display: block; padding: 3px 0; opacity: .75; white-space: normal; }
   .yhead__panel li a:hover { opacity: 1; }
   .yhead__panel .yhead__all { font-weight: 600; opacity: 1; margin-top: 10px; }
   .yhead__nav { align-items: center; }
+  /* moving between menu items swaps panels instantly, without fading */
+  .yhead.has-open .yhead__panel { transition: none; }
   .yhead__pimg-wrap { justify-self: end; width: min(100%, 240px); }
   .yhead__pimg { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #eee; }
   .yhead__pimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -290,6 +292,22 @@
   });
   root.querySelectorAll('[data-sub-back]').forEach(function (b) { b.addEventListener('click', closeSubs); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSubs(); setMenu(false); root.querySelectorAll('.yhead__item.is-open').forEach(function (i) { i.classList.remove('is-open'); }); } });
+  // Desktop hover: open on the menu word, stay open while the mouse is anywhere over the header or panel,
+  // close a moment after the mouse leaves (no flicker when crossing the gap between word and panel).
+  var items = root.querySelectorAll('.yhead__item'), closeT;
+  function openItem(it) {
+    clearTimeout(closeT);
+    items.forEach(function (i) { if (i !== it) i.classList.remove('is-open'); });
+    if (it && it.querySelector('.yhead__panel')) { it.classList.add('is-open'); root.classList.add('has-open'); }
+    else { root.classList.remove('has-open'); }
+  }
+  function closeAll() { items.forEach(function (i) { i.classList.remove('is-open'); }); root.classList.remove('has-open'); }
+  if (matchMedia('(hover: hover)').matches) {
+    items.forEach(function (it) { it.querySelector('a').addEventListener('mouseenter', function () { openItem(it); }); });
+    root.querySelectorAll('.yhead__nav > a, .yhead__logo').forEach(function (a) { a.addEventListener('mouseenter', function () { openItem(null); }); });
+    root.addEventListener('mouseleave', function () { clearTimeout(closeT); closeT = setTimeout(closeAll, 180); });
+    root.addEventListener('mouseenter', function () { clearTimeout(closeT); });
+  }
   // Touch devices without hover: first tap opens the panel, second tap follows the link
   root.querySelectorAll('.yhead__item > a[aria-haspopup]').forEach(function (a) {
     a.addEventListener('click', function (e) {
