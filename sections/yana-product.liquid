@@ -91,7 +91,8 @@
   .yp__val.is-out { opacity: .4; text-decoration: line-through; }
   .yp__form { margin-top: 26px; }
   .yp__buy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
-  .yp__buy:not(:has(.yp__wallet)) { grid-template-columns: 1fr; }
+  .yp__buy:not(:has(.yp__wallet, .yp__buynow:not([hidden]))) { grid-template-columns: 1fr; }
+  .yp__buynow[hidden] { display: none; }
   .yp__add { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 12px; border: 1px solid var(--ink); text-align: center; font-size: 12px; letter-spacing: .02em; text-transform: uppercase; transition: background .2s, color .2s; }
   .yp__add:hover:not([disabled]) { background: var(--ink); color: var(--bg); }
   .yp__add[disabled] { cursor: default; opacity: .45; }
@@ -211,6 +212,7 @@
             {%- if current.available -%}{{ section.settings.add_label }}{%- else -%}{{ section.settings.sold_out_label }}{%- endif -%}
           </button>
           {%- if section.settings.show_wallet -%}<div class="yp__wallet">{{ form | payment_button }}</div>{%- endif -%}
+          {%- if section.settings.show_buy_now -%}<a class="yp__add yp__buynow" href="/cart/{{ current.id }}:1" data-yp-buynow hidden{% unless current.available %} style="visibility:hidden"{% endunless %}>{{ section.settings.buy_now_label }}</a>{%- endif -%}
         </div>
         <p class="yp__msg" data-yp-msg role="status"></p>
       {%- endform -%}
@@ -303,6 +305,7 @@
     if (!v) { addBtn.disabled = true; addBtn.textContent = OUT; return; }
     idInput.value = v.id;
     addBtn.disabled = !v.available; addBtn.textContent = v.available ? ADD : OUT;
+    var bn = root.querySelector('[data-yp-buynow]'); if (bn) { bn.href = '/cart/' + v.id + ':1'; bn.style.visibility = v.available ? '' : 'hidden'; }
     var fl = root.querySelector('[data-yp-flag]'); if (fl) fl.textContent = v.available ? '' : OUT;
     priceEl.innerHTML = (v.compare_at_price > v.price ? '<s>' + money(v.compare_at_price) + '</s>' : '') + money(v.price);
     if (skuEl) skuEl.textContent = v.sku || '';
@@ -339,6 +342,11 @@
     var apple = false; try { apple = !!(window.ApplePaySession && ApplePaySession.canMakePayments()); } catch (e) {}
     if (!apple) wallet.remove();
   }
+  // Elsewhere: our own Buy now button, same style as Add, straight to checkout.
+  var buyNow = root.querySelector('[data-yp-buynow]');
+  if (buyNow) {
+    if (root.querySelector('.yp__wallet')) buyNow.remove(); else buyNow.hidden = false;
+  }
   document.dispatchEvent(new CustomEvent('yfav:paint'));
 })();
 </script>
@@ -360,6 +368,8 @@
     { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add" },
     { "type": "checkbox", "id": "show_wallet", "label": "Show Apple Pay / express checkout button", "default": true },
     { "type": "checkbox", "id": "apple_pay_only", "label": "Only show it where Apple Pay is available", "info": "Off: other devices get Shop Pay or Google Pay instead.", "default": true },
+    { "type": "checkbox", "id": "show_buy_now", "label": "Show 'Buy now' where Apple Pay isn't available", "default": true },
+    { "type": "text", "id": "buy_now_label", "label": "Buy now label", "default": "Buy now" },
     { "type": "text", "id": "few_left_label", "label": "Low stock label", "default": "Few items left" },
     { "type": "text", "id": "silver_word", "label": "Silver label", "default": "Silver" },
     { "type": "text", "id": "gold_word", "label": "Gold label", "default": "Gold" },
