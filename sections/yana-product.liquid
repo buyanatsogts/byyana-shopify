@@ -19,6 +19,7 @@
     --bg: {{ section.settings.bg }};
     --line: rgba(0,0,0,.14);
     --top: {{ section.settings.top_offset }}px;
+    --stick: 16px;
     --pad: clamp(16px, 2.2vw, 32px);
     background: var(--bg); color: var(--ink);
     padding: 0 var(--pad) 72px;
@@ -29,20 +30,20 @@
 
   /* Photos */
   .yp__gallery { display: flex; flex-direction: column; gap: 0; }
-  .yp__shot { position: relative; height: calc(100svh - var(--top)); min-height: 520px; background: var(--yana-photo-bg, #F7F7F7); scroll-margin-top: var(--top); }
+  .yp__shot { position: relative; height: calc(100svh - var(--top)); min-height: 520px; background: var(--yana-photo-bg, #F7F7F7); scroll-margin-top: var(--stick); }
   .yp__shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{ section.settings.image_fit }}; mix-blend-mode: multiply; }
   .yp__shot + .yp__shot { margin-top: 4px; }
 
   /* Scroll line + thumbnails */
-  .yp__rail { position: sticky; top: var(--top); height: calc(100svh - var(--top) - 24px); background: var(--line); }
+  .yp__rail { position: sticky; top: var(--stick); height: calc(100svh - var(--stick) * 2); background: var(--line); }
   .yp__rail span { position: absolute; left: 0; width: 1px; top: 0; height: 20%; background: var(--ink); transition: top .08s linear; }
-  .yp__thumbs { position: sticky; top: var(--top); display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .yp__thumbs { position: sticky; top: var(--stick); display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .yp__thumbs button { all: unset; cursor: pointer; display: block; width: 40px; aspect-ratio: 3 / 4; background: var(--yana-photo-bg, #F7F7F7); opacity: .45; transition: opacity .2s; }
   .yp__thumbs button.is-on, .yp__thumbs button:hover { opacity: 1; }
   .yp__thumbs img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; display: block; }
 
   /* Details, pinned to the bottom of the screen */
-  .yp__info { position: sticky; top: var(--top); min-height: calc(100svh - var(--top) - 24px); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 8px; font-size: 12px; }
+  .yp__info { position: sticky; top: var(--stick); min-height: calc(100svh - var(--top) - 16px); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 8px; font-size: 12px; }
   .yp__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
   .yp__title { margin: 0; font: inherit; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
   .yp__fav { all: unset; cursor: pointer; display: flex; width: 22px; height: 22px; margin-top: -3px; flex: none; }
