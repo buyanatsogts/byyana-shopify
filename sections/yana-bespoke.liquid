@@ -125,27 +125,38 @@
   .ybr__bar .ybr__sel { font-size: 14px; }
   .ybr__bar .ybr__sel strong { font-weight: 500; margin-left: 6px; }
 
-  /* step 2 */
-  .ybr__filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 36px; padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
-  .ybr__flabel { display: block; font-size: 12px; opacity: .6; margin-bottom: 10px; }
-  .ybr__shapes { display: flex; gap: 8px; flex-wrap: wrap; }
-  .ybr__shapebtn { width: 64px; text-align: center; padding: 0 0 7px; font-size: 11px; border-radius: 0; overflow: hidden; }
-  .ybr__shapebtn img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 6px; }
-  .ybr__typesel { display: flex; gap: 0; border: 1px solid var(--line); }
-  .ybr__typesel button { all: unset; cursor: pointer; padding: 11px 16px; font-size: 13px; border-right: 1px solid var(--line); }
-  .ybr__typesel button:last-child { border-right: 0; }
-  .ybr__typesel button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .ybr__typeinfo { font-size: 13px; line-height: 1.5; opacity: .7; max-width: 60ch; margin: -10px 0 24px; }
+  /* step 2 — like a diamond inventory */
+  .ybr__dhero { text-align: center; margin: 6px 0 30px; }
+  .ybr__dcut { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 4px; }
+  .ybr__dtitle { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: .06em; text-transform: uppercase; font-weight: 400; margin: 0 0 12px; }
+  .ybr__appt { all: unset; cursor: pointer; font-size: 14px; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .ybr__fbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 26px; }
+  .ybr__fbar > * { padding: 0 22px; border-left: 1px solid var(--line); }
+  .ybr__fbar > :first-child { padding-left: 0; border-left: 0; }
+  .ybr__flabel { display: block; font-size: 12px; opacity: .6; margin-bottom: 8px; }
+  .ybr__flabel b { font-weight: 500; opacity: 1; color: var(--ink); margin-left: 4px; }
+  .ybr__shapes { display: flex; gap: 4px; flex-wrap: wrap; }
+  .ybr__shapebtn { all: unset; cursor: pointer; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+  .ybr__shapebtn svg { width: 22px; height: 22px; }
+  .ybr__shapebtn:hover { background: var(--soft); }
+  .ybr__shapebtn[aria-pressed="true"] { background: var(--soft); box-shadow: inset 0 0 0 1px var(--ink); }
+  .ybr__fsel select { -webkit-appearance: none; appearance: none; border: 0; background: transparent; font: inherit; font-size: 14px; color: inherit; padding: 4px 18px 4px 0; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 5px top 55%, right 1px top 55%; background-size: 4px 4px; background-repeat: no-repeat; }
+  .ybr__typeinfo { font-size: 13px; line-height: 1.5; opacity: .7; max-width: 70ch; margin: -6px 0 22px; }
   .ybr__stones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
-  .ybr__stone { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; }
-  .ybr__stone .ybr__img { display: block; aspect-ratio: 1; background: #111; overflow: hidden; }
-  .ybr__stone .ybr__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ybr__stone .ybr__st { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 14px 14px 4px; font-size: 14px; }
-  .ybr__stone .ybr__st strong { font-weight: 500; }
-  .ybr__stone .ybr__meta { padding: 8px 14px 14px; font-size: 12px; opacity: .6; border-bottom: 1px solid var(--line); }
-  .ybr__stone .ybr__add { all: unset; box-sizing: border-box; cursor: pointer; margin: 14px; padding: 11px; text-align: center; border: 1px solid var(--ink); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; transition: background .2s, color .2s; }
+  .ybr__stone { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; transition: border-color .2s; }
+  .ybr__stone:hover { border-color: rgba(0,0,0,.35); }
+  .ybr__stone .ybr__img { display: block; aspect-ratio: 1; background: #edf0f3; overflow: hidden; }
+  .ybr__stone .ybr__img img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .ybr__stone:hover .ybr__img img { transform: scale(1.05); }
+  .ybr__stone .ybr__st { padding: 14px 14px 12px; border-bottom: 1px solid var(--line); }
+  .ybr__stone .ybr__st span { display: block; font-size: 14px; }
+  .ybr__stone .ybr__st strong { display: block; font-weight: 500; font-size: 14px; margin-top: 2px; }
+  .ybr__stone .ybr__meta { display: flex; gap: 14px; flex-wrap: wrap; padding: 12px 14px; font-size: 12.5px; }
+  .ybr__stone .ybr__meta span { opacity: .55; margin-right: 4px; }
+  .ybr__stone .ybr__add { all: unset; box-sizing: border-box; cursor: pointer; margin: 0 14px 14px; padding: 11px; text-align: center; border: 1px solid var(--ink); font-size: 13px; transition: background .2s, color .2s; }
   .ybr__stone .ybr__add:hover, .ybr__stone[aria-current="true"] .ybr__add { background: var(--ink); color: var(--bg); }
   .ybr__stone[aria-current="true"] { border-color: var(--ink); }
+  .ybr__empty { grid-column: 1 / -1; padding: 40px 0; text-align: center; opacity: .6; }
 
   /* step 3 */
   .ybr__review { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
@@ -153,7 +164,8 @@
   .ybr__gallery .ybr__img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--soft); }
   .ybr__gallery .ybr__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ybr__gallery .ybr__img--main { grid-column: 1 / -1; }
-  .ybr__gallery .ybr__img--stone { background: #111; }
+  .ybr__gallery .ybr__img--stone { background: #edf0f3; }
+  .ybr__gallery .ybr__img--stone img { object-fit: contain; }
   .ybr__gallery .ybr__note { grid-column: 1 / -1; font-size: 11.5px; opacity: .55; margin: 2px 0 0; }
   .ybr__name { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); margin: 0 0 14px; line-height: 1.1; }
   .ybr__lines { list-style: none; margin: 0 0 18px; padding: 0; font-size: 14px; display: grid; gap: 8px; }
@@ -194,11 +206,8 @@
     .ybs__two { grid-template-columns: 1fr; }
     .ybr__steps { gap: 14px; font-size: 11px; letter-spacing: .08em; }
     .ybr__steps button span { display: none; }
-    .ybr__shapes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    .ybr__shapebtn { flex: none; width: 58px; }
-    .ybr__typesel { width: 100%; }
-    .ybr__typesel button { flex: 1; text-align: center; padding: 11px 6px; font-size: 12px; }
-    .ybr__filters > div { width: 100%; }
+    .ybr__fbar > * { padding: 0 14px 0 0; border-left: 0; }
+    .ybr__fshape { width: 100%; }
     .ybr__bar .ybs__btn { width: 100%; }
   }
 </style>
@@ -349,15 +358,20 @@
 
     {%- comment -%} Step 2 — Diamond {%- endcomment -%}
     <div data-ystep="2" hidden>
-      <div class="ybr__filters">
-        <div>
-          <span class="ybr__flabel">{{ section.settings.pick_shape }}: <b data-yshapename></b></span>
+      <div class="ybr__dhero">
+        <p class="ybr__dcut" data-ydcut></p>
+        <h3 class="ybr__dtitle" data-ydtitle></h3>
+        <button type="button" class="ybr__appt" data-yappt>{{ section.settings.appt_label }}</button>
+      </div>
+      <div class="ybr__fbar">
+        <div class="ybr__fshape">
+          <span class="ybr__flabel">{{ section.settings.pick_shape }} <b data-yshapename></b></span>
           <div class="ybr__shapes" data-yshapes></div>
         </div>
-        <div>
-          <span class="ybr__flabel">{{ section.settings.pick_type }}</span>
-          <div class="ybr__typesel" data-ytypes></div>
-        </div>
+        <label class="ybr__fsel"><span class="ybr__flabel">{{ section.settings.pick_type }}</span><select data-ytypesel></select></label>
+        <label class="ybr__fsel"><span class="ybr__flabel">{{ section.settings.f_carat }}</span><select data-yfcarat><option value="">{{ section.settings.f_all }}</option><option value="0-1">&lt; 1</option><option value="1-2">1 – 2</option><option value="2-99">2+</option></select></label>
+        <label class="ybr__fsel"><span class="ybr__flabel">{{ section.settings.f_price }}</span><select data-yfprice><option value="">{{ section.settings.f_all }}</option><option value="0-100000">&lt; €1.000</option><option value="100000-300000">€1.000 – 3.000</option><option value="300000-99999999">€3.000+</option></select></label>
+        <label class="ybr__fsel"><span class="ybr__flabel">{{ section.settings.f_sort }}</span><select data-yfsort><option value="ca">{{ section.settings.sort_carat_up }}</option><option value="cd">{{ section.settings.sort_carat_down }}</option><option value="pa">{{ section.settings.sort_price_up }}</option><option value="pd">{{ section.settings.sort_price_down }}</option></select></label>
       </div>
       <p class="ybr__typeinfo" data-ytypeinfo></p>
       <div class="ybr__stones" data-ystones></div>
@@ -432,7 +446,7 @@
       {
         "setting": [{%- for v in setting_p.variants -%}{"id": {{ v.id }}, "style": {{ v.option1 | json }}, "metal": {{ v.option2 | json }}, "price": {{ v.price }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
         "stone": [{%- for v in stone_p.variants -%}{"id": {{ v.id }}, "type": {{ v.option1 | json }}, "carat": {{ v.option2 | json }}, "price": {{ v.price }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
-        "shapes": [{%- for sh in shape_list -%}{%- assign shs = sh | strip -%}{"name": {{ shs | json }}, "img": {{ 'yana-stone-' | append: shs | handleize | append: '.jpg' | asset_url | json }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+        "shapes": [{%- for sh in shape_list -%}{%- assign shs = sh | strip -%}{"name": {{ shs | json }}, "img": {{ 'yana-stone-' | append: shs | handleize | append: '.png' | asset_url | json }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
         "own": {{ section.settings.own_label | json }},
         "ownInfo": {{ section.settings.own_info | json }},
         "labInfo": {{ section.settings.lab_info | json }},
@@ -442,6 +456,9 @@
         "addRing": {{ section.settings.add_to_ring | json }},
         "selected": {{ section.settings.selected_label | json }},
         "grading": {{ section.settings.grading_note | json }},
+        "typeWord": {{ section.settings.type_word | json }},
+        "cutWord": {{ section.settings.cut_word | json }},
+        "noMatch": {{ section.settings.no_match | json }},
         "copied": {{ section.settings.share_copied | json }},
         "t": { "setting": {{ section.settings.s1 | json }}, "metal": {{ section.settings.pick_metal | json }}, "stone": {{ section.settings.s2 | json }}, "size": {{ section.settings.size_label | json }}, "engraving": {{ section.settings.engrave_label | json }}, "pickSize": {{ section.settings.size_error | json }}, "addErr": {{ section.settings.add_error | json }} }
       }
@@ -508,33 +525,50 @@
     metalsEl.appendChild(bt);
   });
 
-  // Step 2 — shape, type, stone cards
+  // Step 2 — shape icons, filters, stone cards (like a diamond inventory)
+  var ICON = { round: '<circle cx="12" cy="12" r="8.5"/>', oval: '<ellipse cx="12" cy="12" rx="6" ry="9"/>', pear: '<path d="M12 3c3.4 4.3 6 8 6 11.2a6 6 0 0 1-12 0C6 11 8.6 7.3 12 3z"/>', emerald: '<path d="M8.5 3h7l2.5 2.5v13L15.5 21h-7L6 18.5v-13z"/><path d="M9.5 6h5v12h-5z"/>', princess: '<rect x="4" y="4" width="16" height="16"/><path d="M4 4l16 16M20 4L4 20"/>', radiant: '<path d="M7 3h10l2 2v14l-2 2H7l-2-2V5z"/>', cushion: '<rect x="4" y="4" width="16" height="16" rx="5"/>', marquise: '<path d="M12 2c3.6 3.4 5.4 6.7 5.4 10S15.6 18.6 12 22c-3.6-3.4-5.4-6.7-5.4-10S8.4 5.4 12 2z"/>', heart: '<path d="M12 20s-7-4.6-7-10a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2c0 5.4-7 10-7 10z"/>' };
+  function icon(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">' + (ICON[n.toLowerCase()] || ICON.round) + '</svg>'; }
   var shapesEl = b.querySelector('[data-yshapes]');
   D.shapes.forEach(function (s) {
-    var bt = el('button', 'ybs__opt ybr__shapebtn'); bt.type = 'button'; bt.setAttribute('data-yshape', s.name); bt.setAttribute('aria-pressed', 'false'); bt.title = s.name;
-    var im = el('img'); im.src = s.img; im.alt = ''; im.loading = 'lazy'; bt.appendChild(im); bt.appendChild(document.createTextNode(s.name));
+    var bt = el('button', 'ybr__shapebtn'); bt.type = 'button'; bt.setAttribute('data-yshape', s.name); bt.setAttribute('aria-pressed', 'false'); bt.title = s.name; bt.setAttribute('aria-label', s.name);
+    bt.innerHTML = icon(s.name);
     bt.addEventListener('click', function () { S.shape = s.name; render(); });
     shapesEl.appendChild(bt);
   });
-  var typesEl = b.querySelector('[data-ytypes]');
-  uniq(D.stone.map(function (v) { return v.type; })).concat([OWN]).forEach(function (t) {
-    var bt = el('button', null, t === OWN ? D.own : t); bt.type = 'button'; bt.setAttribute('data-ytype', t); bt.setAttribute('aria-pressed', 'false');
-    bt.addEventListener('click', function () { S.type = t; render(); });
-    typesEl.appendChild(bt);
-  });
+  var typeSel = b.querySelector('[data-ytypesel]');
+  uniq(D.stone.map(function (v) { return v.type; })).concat([OWN]).forEach(function (t) { var o = el('option', null, t === OWN ? D.own : t); o.value = t; typeSel.appendChild(o); });
+  typeSel.addEventListener('change', function () { S.type = typeSel.value; render(); });
   if (!S.type) S.type = D.stone.length ? D.stone[0].type : OWN;
+  var F = { carat: '', price: '', sort: 'ca' };
+  [['[data-yfcarat]', 'carat'], ['[data-yfprice]', 'price'], ['[data-yfsort]', 'sort']].forEach(function (p) { b.querySelector(p[0]).addEventListener('change', function (e) { F[p[1]] = e.target.value; render(); }); });
+  b.querySelector('[data-yappt]').addEventListener('click', function () { var r = b.querySelector('[data-yreq]'); if (settingV()) { go(3); setTimeout(function () { r.click(); }, 50); } else { go(1); } });
   var stonesEl = b.querySelector('[data-ystones]');
+  function ct(v) { return parseFloat(v.carat); }
   function drawStones() {
     stonesEl.innerHTML = '';
-    var list = S.type === OWN ? [{ own: true }] : D.stone.filter(function (v) { return v.type === S.type; });
+    var list;
+    if (S.type === OWN) list = [{ own: true }];
+    else {
+      list = D.stone.filter(function (v) { return v.type === S.type; }).filter(function (v) {
+        if (F.carat) { var r = F.carat.split('-'); if (ct(v) < +r[0] || ct(v) >= +r[1]) return false; }
+        if (F.price) { var q = F.price.split('-'); if (v.price < +q[0] || v.price >= +q[1]) return false; }
+        return true;
+      });
+      list.sort(function (x, y) { return F.sort === 'cd' ? ct(y) - ct(x) : F.sort === 'pa' ? x.price - y.price : F.sort === 'pd' ? y.price - x.price : ct(x) - ct(y); });
+    }
+    if (!list.length) { stonesEl.appendChild(el('p', 'ybr__empty', D.noMatch)); return; }
     list.forEach(function (v) {
-      var card = el('div', 'ybr__stone'); var on = v.own ? S.type === OWN && stoneDone() && S._ownPicked : S.carat === v.carat;
+      var card = el('div', 'ybr__stone'); var on = !v.own && S.carat === v.carat;
       if (on) card.setAttribute('aria-current', 'true');
-      var imw = el('span', 'ybr__img'); var im = el('img'); im.src = shapeImg(S.shape); im.alt = S.shape; im.loading = 'lazy'; imw.appendChild(im); card.appendChild(imw);
-      var st = el('div', 'ybr__st'); st.appendChild(el('span', null, v.own ? D.own : S.shape + ' ' + v.carat.replace(' ct', '') + ' ' + D.carat)); st.appendChild(el('strong', null, v.own ? '—' : eur(v.price))); card.appendChild(st);
-      card.appendChild(el('div', 'ybr__meta', v.own ? D.ownInfo : S.type + ' · ' + D.grading));
+      var imw = el('span', 'ybr__img'); var im = el('img'); im.src = shapeImg(S.shape); im.alt = S.shape + ' diamond'; im.loading = 'lazy'; imw.appendChild(im); card.appendChild(imw);
+      var st = el('div', 'ybr__st'); st.appendChild(el('span', null, v.own ? D.own : S.shape + ' ' + v.carat.replace(' ct', '') + ' ' + D.carat)); st.appendChild(el('strong', null, v.own ? '' : eur(v.price))); card.appendChild(st);
+      var meta = el('div', 'ybr__meta');
+      if (v.own) meta.appendChild(el('div', null, D.ownInfo));
+      else { var m1 = el('div'); m1.appendChild(el('span', null, D.typeWord)); m1.appendChild(document.createTextNode(/lab/i.test(S.type) ? 'Lab-grown' : 'Natural')); meta.appendChild(m1);
+             var m2 = el('div'); m2.appendChild(el('span', null, D.cutWord)); m2.appendChild(document.createTextNode(D.grading)); meta.appendChild(m2); }
+      card.appendChild(meta);
       var add = el('button', 'ybr__add', on ? D.selected : D.addRing); add.type = 'button';
-      add.addEventListener('click', function () { if (v.own) { S._ownPicked = true; } else { S.carat = v.carat; } go(3); });
+      add.addEventListener('click', function () { if (!v.own) S.carat = v.carat; go(3); });
       card.appendChild(add); stonesEl.appendChild(card);
     });
   }
@@ -576,7 +610,9 @@
     // step 2
     b.querySelectorAll('[data-yshape]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-yshape') === S.shape ? 'true' : 'false'); });
     b.querySelector('[data-yshapename]').textContent = S.shape;
-    b.querySelectorAll('[data-ytype]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-ytype') === S.type ? 'true' : 'false'); });
+    typeSel.value = S.type;
+    b.querySelector('[data-ydcut]').textContent = S.shape + ' cut';
+    b.querySelector('[data-ydtitle]').textContent = S.type === OWN ? D.own : S.type;
     b.querySelector('[data-ytypeinfo]').textContent = S.type === OWN ? '' : /lab/i.test(S.type || '') ? D.labInfo : D.natInfo;
     drawStones();
     // step 3
@@ -739,10 +775,22 @@
     { "type": "text", "id": "request_label", "label": "Request button", "default": "Request + book a consultation" },
     { "type": "text", "id": "request_title", "label": "Request form title", "default": "We send you a confirmation and suggest consultation times." },
     { "type": "textarea", "id": "ring_thanks", "label": "Request thank-you", "default": "Thank you, we received your ring. We will be in touch within two working days to book your consultation." },
+    { "type": "text", "id": "appt_label", "label": "Appointment link", "default": "Book a consultation" },
+    { "type": "text", "id": "f_carat", "label": "Filter: carat", "default": "Carat" },
+    { "type": "text", "id": "f_price", "label": "Filter: price", "default": "Price" },
+    { "type": "text", "id": "f_sort", "label": "Filter: sort", "default": "Sorting by" },
+    { "type": "text", "id": "f_all", "label": "Filter: all", "default": "All" },
+    { "type": "text", "id": "sort_carat_up", "label": "Sort carat up", "default": "Carat: low to high" },
+    { "type": "text", "id": "sort_carat_down", "label": "Sort carat down", "default": "Carat: high to low" },
+    { "type": "text", "id": "sort_price_up", "label": "Sort price up", "default": "Price: low to high" },
+    { "type": "text", "id": "sort_price_down", "label": "Sort price down", "default": "Price: high to low" },
+    { "type": "text", "id": "type_word", "label": "Type word", "default": "Type" },
+    { "type": "text", "id": "cut_word", "label": "Grade word", "default": "Grade" },
+    { "type": "text", "id": "no_match", "label": "No stones message", "default": "No stones match these filters." },
     { "type": "text", "id": "carat_word", "label": "Carat word", "default": "Carat" },
     { "type": "text", "id": "add_to_ring", "label": "Add to ring", "default": "Add to ring" },
     { "type": "text", "id": "selected_label", "label": "Selected", "default": "Selected ✓" },
-    { "type": "text", "id": "grading_note", "label": "Grading note on stone cards", "default": "Colour & clarity chosen with you" },
+    { "type": "text", "id": "grading_note", "label": "Grading note on stone cards", "default": "Chosen with you" },
     { "type": "text", "id": "review_eyebrow", "label": "Review small title", "default": "Your ring" },
     { "type": "text", "id": "change_label", "label": "Change link", "default": "Change" },
     { "type": "text", "id": "share_label", "label": "Share link", "default": "Share this design" },
