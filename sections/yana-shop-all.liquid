@@ -110,8 +110,8 @@
   }
   @media (max-width: 749px) {
     .yshop__layout { grid-template-columns: 1fr; row-gap: 16px; }
-    .yshop__side { position: static; max-height: none; overflow: visible; border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); padding: 0; margin-bottom: 8px; }
-    .yshop__side summary { display: flex; justify-content: space-between; padding: 14px 0; cursor: pointer; font-weight: 600; list-style: none; }
+    .yshop__side { position: static; max-height: none; overflow: visible; padding: 0; margin: 0; }
+    .yshop__side summary { display: none; }  /* the floating Filter & Sort button opens the panel */
     .yshop__side summary::-webkit-details-marker { display: none; }
     .yshop__side summary::after { content: '\2192'; font-weight: 400; }
     /* Full-page category panel that slides in from the right */
@@ -527,7 +527,7 @@
   "settings": [
     { "type": "header", "content": "Sidebar" },
     { "type": "link_list", "id": "sidebar_menu", "label": "Sidebar menu", "info": "Top-level items become group titles (e.g. Earrings), nested items are listed under them. Leave empty to list all collections." },
-    { "type": "text", "id": "sidebar_label", "label": "Mobile toggle label", "default": "Categories" },
+    { "type": "text", "id": "sidebar_label", "label": "Mobile panel title", "default": "Filter & Sort" },
     { "type": "text", "id": "all_label", "label": "\"All products\" label", "default": "All products" },
     { "type": "checkbox", "id": "show_material", "label": "Show Silver / Gold chips above the grid", "info": "Uses the product tags gold and silver. On Fine Gold / Silver pages the categories stay in that metal.", "default": true },
     { "type": "text", "id": "gold_collection", "label": "Gold collection handle", "default": "fine-gold" },
