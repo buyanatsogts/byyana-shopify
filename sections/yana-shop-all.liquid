@@ -423,6 +423,18 @@
                     assign slide = true
                   endif
                   assign lead_last = false
+                  assign lead_rules = section.settings.lead_images | default: 'ezra-earcuffs-peridot:3' | remove: ' ' | split: ','
+                  for rule in lead_rules
+                    assign rparts = rule | split: ':'
+                    if yed and rparts[0] == product.handle and pics.size > 1
+                      assign rn = rparts[1] | plus: 0 | minus: 1
+                      if rn > 0 and rn < pics.size
+                        assign lead_last = true
+                        assign lead_pic = pics[rn]
+                        assign slide_rest = section.settings.card_slider_max | minus: 1
+                      endif
+                    endif
+                  endfor
                   assign img_sizes = '(min-width: 990px) 24vw, 50vw'
                   if forloop.index <= 6
                     assign loading = 'eager'
@@ -674,6 +686,7 @@
     { "type": "checkbox", "id": "show_material", "label": "Show Silver / Gold chips above the grid", "info": "Uses the product tags gold and silver. On Fine Gold / Silver pages the categories stay in that metal.", "default": true },
     { "type": "text", "id": "gold_collection", "label": "Gold collection handle", "default": "fine-gold" },
     { "type": "text", "id": "silver_collection", "label": "Silver collection handle", "default": "silver" },
+    { "type": "text", "id": "lead_images", "label": "Start these products on another photo", "info": "handle:photo number, comma-separated. Example: ezra-earcuffs-peridot:3", "default": "ezra-earcuffs-peridot:3" },
     { "type": "text", "id": "silver_first", "label": "Silver: show these first", "info": "Product handles, comma-separated", "default": "by-yana-chain-bracelet, bloomers-pendant, bloomers-cascade-necklace" },
     { "type": "text", "id": "silver_last_type", "label": "Silver: product type to show last", "default": "Pendant" },
     { "type": "text", "id": "material_label", "label": "Material title", "default": "Material" },
