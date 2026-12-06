@@ -151,7 +151,9 @@
     .yshop--ed .yshop__grid > .ycard:nth-child(8n+8) { grid-column: 4; }
   }
   .yshop--ed .ycard__mat { display: none; }
-  .yshop--ed .ycard__info { font-size: 12px; letter-spacing: .05em; padding-top: 8px; }
+  .yshop--ed .ycard__info { flex-wrap: wrap; gap: 2px 12px; font-size: 11px; letter-spacing: .05em; padding-top: 8px; }
+  .yshop--ed .ycard__info > :first-child { flex: 1 1 150px; min-width: 0; }
+  .yshop--ed .ycard__price { margin-left: auto; }
   @media (max-width: 989px) {
     .yshop--ed .yshop__grid > .ycard:nth-child(8n+2) { grid-column: 1 / -1; }
   }
