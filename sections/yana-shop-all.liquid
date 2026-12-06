@@ -182,7 +182,8 @@
 -%}
 {%- liquid
   assign yed = false
-  assign ed_list = section.settings.editorial_handles | remove: ' ' | split: ','
+  assign ed_src = section.settings.editorial_handles | default: 'all'
+  assign ed_list = ed_src | remove: ' ' | split: ','
   if ed_list contains collection.handle
     assign yed = true
   endif
