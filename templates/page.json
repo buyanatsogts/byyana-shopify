@@ -56,48 +56,68 @@
     "yana_bespoke": {
       "type": "yana-bespoke",
       "blocks": {
-        "set_solitaire": {
+        "set_sol": {
           "type": "setting",
           "settings": {
-            "style": "Classic Solitaire",
-            "label": "Classic Solitaire",
-            "asset": "yana-setting-solitaire.jpg",
-            "description": "A single stone on a slim band. Timeless."
+            "style": "Solitaire",
+            "label": "Solitaire",
+            "model": "solitaire",
+            "description": "The pure classic: one stone on a slim band, held by delicate claws."
           }
         },
-        "set_pave": {
+        "set_hha": {
           "type": "setting",
           "settings": {
-            "style": "Pavé",
-            "label": "Pavé",
-            "asset": "yana-setting-pave.jpg",
-            "description": "Small diamonds set along the band."
+            "style": "Hidden Halo",
+            "label": "Hidden Halo",
+            "model": "hidden-halo",
+            "description": "A secret row of diamonds tucked under the stone, only seen from the side."
           }
         },
-        "set_halo": {
+        "set_bez": {
           "type": "setting",
           "settings": {
-            "style": "Halo",
-            "label": "Halo",
-            "asset": "yana-setting-halo.jpg",
-            "description": "A ring of small stones around the centre stone."
+            "style": "Bezel",
+            "label": "Bezel",
+            "model": "bezel",
+            "description": "A smooth rim of gold wraps the stone. Modern, secure and easy to wear."
           }
         },
-        "set_bridal": {
+        "set_ew": {
           "type": "setting",
           "settings": {
-            "style": "Bridal Set",
-            "label": "Bridal Set",
-            "asset": "yana-setting-bridal.jpg",
-            "description": "Solitaire with a matching pavé wedding band."
+            "style": "East-West",
+            "label": "East-West",
+            "model": "east-west",
+            "description": "The stone set sideways on a softly sweeping band."
+          }
+        },
+        "set_mul": {
+          "type": "setting",
+          "settings": {
+            "style": "Multi-Stone",
+            "label": "Multi-Stone",
+            "model": "multi-stone",
+            "description": "Your centre stone flanked by two pear-shaped diamonds."
+          }
+        },
+        "set_tem": {
+          "type": "setting",
+          "settings": {
+            "style": "Toi et Moi",
+            "label": "Toi et Moi",
+            "model": "toi-et-moi",
+            "description": "Two stones side by side: you and me."
           }
         }
       },
       "block_order": [
-        "set_solitaire",
-        "set_pave",
-        "set_halo",
-        "set_bridal"
+        "set_sol",
+        "set_hha",
+        "set_bez",
+        "set_ew",
+        "set_mul",
+        "set_tem"
       ],
       "settings": {
         "page_handle": "bespoke",
