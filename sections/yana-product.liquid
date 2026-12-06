@@ -75,6 +75,7 @@
   .yp__add[disabled] { cursor: default; opacity: .45; }
   .yp__wallet { min-width: 0; --shopify-accelerated-checkout-button-block-size: 48px; --shopify-accelerated-checkout-button-border-radius: 0px; --shopify-accelerated-checkout-button-box-shadow: none; }
   .yp__wallet .shopify-payment-button__more-options { display: none !important; }
+  .yp__wallet, .yp__wallet * { border-radius: 0 !important; }
   .yp__wallet .shopify-payment-button__button { min-height: 48px; border-radius: 0 !important; }
   .yp__wallet .shopify-payment-button__button--unbranded { background: transparent; color: var(--ink); border: 1px solid var(--ink); font-size: 14px; text-transform: uppercase; }
   .yp__msg { margin: 8px 0 0; font-size: 12px; }
@@ -304,6 +305,12 @@
       })
       .catch(function (err) { msg.textContent = (err && (err.description || err.message)) || 'Something went wrong. Please try again.'; addBtn.disabled = false; });
   });
+  // Second button: Apple Pay only. Where Apple Pay isn't possible, Add takes the full width.
+  var wallet = root.querySelector('.yp__wallet');
+  if (wallet && {{ section.settings.apple_pay_only | json }}) {
+    var apple = false; try { apple = !!(window.ApplePaySession && ApplePaySession.canMakePayments()); } catch (e) {}
+    if (!apple) wallet.remove();
+  }
   document.dispatchEvent(new CustomEvent('yfav:paint'));
 })();
 </script>
@@ -323,6 +330,7 @@
     { "type": "text", "id": "fav_aria", "label": "Favourite label", "default": "Add to favourites" },
     { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add" },
     { "type": "checkbox", "id": "show_wallet", "label": "Show Apple Pay / express checkout button", "default": true },
+    { "type": "checkbox", "id": "apple_pay_only", "label": "Only show it where Apple Pay is available", "info": "Off: other devices get Shop Pay or Google Pay instead.", "default": true },
     { "type": "text", "id": "few_left_label", "label": "Low stock label", "default": "Few items left" },
     { "type": "text", "id": "silver_word", "label": "Silver label", "default": "Silver" },
     { "type": "text", "id": "gold_word", "label": "Gold label", "default": "Gold" },
