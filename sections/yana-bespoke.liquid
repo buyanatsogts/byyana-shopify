@@ -109,7 +109,7 @@
 
   /* 3D stage: ring viewer left, choices right (steps 1 + 3) */
   .ybr__body.is-stage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
-  .ybr__viewer { position: sticky; top: 16px; background: #f3f3f1; aspect-ratio: 1 / .9; overflow: hidden; }
+  .ybr__viewer { position: sticky; top: 16px; background: #f3f3f1; height: min(calc(100vh - 32px), 640px); min-height: 420px; overflow: hidden; }
   .ybr__viewer[hidden] { display: none; }
   .ybr__canvas { position: absolute; inset: 0; }
   .ybr__canvas canvas { opacity: 0; transition: opacity .5s; }
@@ -235,7 +235,7 @@
 
   @media (max-width: 989px) {
     .ybs__custom, .ybr__review, .ybr__body.is-stage { grid-template-columns: 1fr; }
-    .ybr__viewer { position: relative; top: 0; aspect-ratio: 1 / .85; }
+    .ybr__viewer { position: relative; top: 0; height: auto; min-height: 0; aspect-ratio: 1 / .85; }
     .ybr__settings, .ybr__stones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ybr__gallery { position: static; }
   }
