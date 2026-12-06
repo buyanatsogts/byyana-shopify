@@ -133,6 +133,26 @@
     .ycard__info { flex-direction: column; gap: 2px; font-size: 12px; }
     .ycard__price { text-align: left; }
   }
+
+  /* Editorial asymmetric grid (e.g. Shop all, reached from ENTER) */
+  @media (min-width: 990px) {
+    .yshop--ed .yshop__layout { grid-template-columns: 1fr; }
+    .yshop--ed .yshop__side { display: none; }
+    .yshop--ed .yshop__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 56px 14px; align-items: start; }
+    .yshop--ed .yshop__grid > .ycard:nth-child(8n+1) { grid-column: 1; }
+    .yshop--ed .yshop__grid > .ycard:nth-child(8n+2) { grid-column: 3 / span 2; }
+    .yshop--ed .yshop__grid > .ycard:nth-child(8n+3) { grid-column: 2; }
+    .yshop--ed .yshop__grid > .ycard:nth-child(8n+4) { grid-column: 3; }
+    .yshop--ed .yshop__grid > .ycard:nth-child(8n+5) { grid-column: 1; }
+    .yshop--ed .yshop__grid > .ycard:nth-child(8n+6) { grid-column: 2; }
+    .yshop--ed .yshop__grid > .ycard:nth-child(8n+7) { grid-column: 3; }
+    .yshop--ed .yshop__grid > .ycard:nth-child(8n+8) { grid-column: 4; }
+  }
+  .yshop--ed .ycard__mat { display: none; }
+  .yshop--ed .ycard__info { font-size: 12px; letter-spacing: .05em; padding-top: 8px; }
+  @media (max-width: 989px) {
+    .yshop--ed .yshop__grid > .ycard:nth-child(8n+2) { grid-column: 1 / -1; }
+  }
 </style>
 
 {%- liquid
@@ -160,7 +180,14 @@
     endif
   endif
 -%}
-<div class="yshop" id="YanaShop-{{ section.id }}">
+{%- liquid
+  assign yed = false
+  assign ed_list = section.settings.editorial_handles | remove: ' ' | split: ','
+  if ed_list contains collection.handle
+    assign yed = true
+  endif
+-%}
+<div class="yshop{% if yed %} yshop--ed{% endif %}" id="YanaShop-{{ section.id }}">
   <div class="yshop__layout">
     <details class="yshop__side" open data-yshop-side>
       <summary>{{ section.settings.sidebar_label }}</summary>
@@ -562,6 +589,7 @@
     { "type": "text", "id": "sort_az", "label": "A–Z", "default": "A–Z" },
     { "type": "header", "content": "Grid" },
     { "type": "checkbox", "id": "show_heading", "label": "Show collection title + count", "default": false },
+    { "type": "text", "id": "editorial_handles", "label": "Editorial grid on these collections", "info": "Comma-separated collection handles. These get the asymmetric 4-column layout without the sidebar.", "default": "all" },
     { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 48, "step": 3, "default": 24 },
     {
