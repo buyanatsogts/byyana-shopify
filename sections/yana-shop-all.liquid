@@ -77,6 +77,12 @@
   .ycard__dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); opacity: .2; transition: opacity .2s; }
   .ycard__dots span.is-on { opacity: .75; }
   @media (hover: none) { .ycard__arrow { display: none; } }
+  .ycard { position: relative; }
+  .ycard__fav { all: unset; position: absolute; top: 8px; right: 8px; z-index: 3; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); }
+  .ycard__fav svg { width: 20px; height: 20px; transition: transform .2s; }
+  .ycard__fav:hover svg { transform: scale(1.1); }
+  .ycard__fav.is-on svg { fill: currentColor; }
+  .ycard__fav:focus-visible { outline: 1px solid currentColor; border-radius: 50%; }
   .ycard__badge { position: absolute; left: 10px; top: 10px; z-index: 1; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; background: var(--bg); padding: 4px 7px; }
   .ycard__info { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
   .ycard__title { margin: 0; font: inherit; }
@@ -279,6 +285,7 @@
           <ul class="yshop__grid">
             {%- for product in collection.products -%}
               <li class="ycard">
+                {%- if section.settings.show_fav -%}<button type="button" class="ycard__fav" data-yfav="{{ product.handle }}" aria-pressed="false" aria-label="{{ section.settings.fav_aria }}: {{ product.title | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>{%- endif -%}
                 {%- liquid
                   assign pics = product.media | where: 'media_type', 'image'
                   assign slide = false
@@ -463,6 +470,7 @@
   });
   // Keep Gold/Silver when switching categories
   var tag = {{ cur_tag | json }};
+  document.dispatchEvent(new CustomEvent('yfav:paint'));
   // Swipe / arrows through product photos right in the grid
   wrap.querySelectorAll('[data-yslides]').forEach(function (box) {
     var t = box.querySelector('[data-ytrack]'), dots = box.querySelectorAll('.ycard__dots span');
@@ -560,6 +568,8 @@
       "type": "select", "id": "image_fit", "label": "Image fit", "default": "cover",
       "options": [ { "value": "cover", "label": "Fill tile" }, { "value": "contain", "label": "Show whole image" } ]
     },
+    { "type": "checkbox", "id": "show_fav", "label": "Show favorites heart", "default": true },
+    { "type": "text", "id": "fav_aria", "label": "Heart label (screen readers)", "default": "Save to favorites" },
     { "type": "checkbox", "id": "card_slider", "label": "Swipe through photos in the grid", "info": "Arrows on hover (desktop), swipe on phones. Replaces the hover image.", "default": true },
     { "type": "range", "id": "card_slider_max", "label": "Photos per product in the grid", "min": 2, "max": 8, "step": 1, "default": 5 },
     { "type": "checkbox", "id": "hover_image", "label": "Show second image on hover", "default": true },

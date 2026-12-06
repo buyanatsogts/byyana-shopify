@@ -58,6 +58,24 @@
   .yhead__pcap { display: block; margin-top: 8px; opacity: .8; }
   .yhead__burger, .yhead__drawer { display: none; }
 
+  /* Favorites (saved on this device) */
+  .yfav { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1004; width: min(420px, 100%); background: var(--bg); color: var(--ink); overflow-y: auto; padding: 0 26px 40px; transform: translateX(100%); visibility: hidden; transition: transform .4s cubic-bezier(.2,.7,.2,1), visibility 0s linear .4s; font-size: 14px; }
+  .yfav.is-open { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.2,.7,.2,1); box-shadow: -10px 0 40px rgba(0,0,0,.08); }
+  .yfav__veil { position: fixed; inset: 0; z-index: 1003; background: rgba(0,0,0,.18); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s linear .3s; }
+  .yfav.is-open + .yfav__veil { opacity: 1; visibility: visible; transition: opacity .3s; }
+  .yfav__top { position: sticky; top: 0; background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 22px 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .yfav .yhead__x svg { width: 22px; height: 22px; }
+  .yfav__list { list-style: none; margin: 0; padding: 0; }
+  .yfav__item { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid rgba(0,0,0,.08); }
+  .yfav__img { display: block; aspect-ratio: 3 / 4; background: #eee; overflow: hidden; }
+  .yfav__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yfav__name { display: block; margin-bottom: 4px; }
+  .yfav__price { opacity: .65; }
+  .yfav__rm { all: unset; cursor: pointer; opacity: .5; font-size: 18px; line-height: 1; padding: 2px 4px; }
+  .yfav__rm:hover { opacity: 1; }
+  .yfav__empty { opacity: .6; padding: 20px 0; margin: 0; }
+  .yfav__more { display: inline-block; margin-top: 20px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+  html.yfav-lock, html.yfav-lock body { overflow: hidden; }
   .yhead__menubtn, .yhead__sub { display: none; }
   @media (max-width: 749px) {
     .yhead__bar { grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 0; }
@@ -231,10 +249,12 @@
       {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
         <a href="{{ routes.account_url }}">{{ section.settings.account_label }}</a>
       {%- endif -%}
+      <a href="#" data-yfav-open>{{ section.settings.fav_label }} (<span data-yfav-count>0</span>)</a>
       <a class="yhead__cart" href="{{ routes.cart_url }}">{{ section.settings.cart_label }} (<span data-yhead-count>{{ cart.item_count }}</span>)</a>
     </nav>
     <button type="button" class="yhead__menubtn" data-yhead-open aria-expanded="false" aria-label="{{ section.settings.menu_label }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg></button>
     <div class="yhead__burger">
+      <a class="yhead__icon" href="#" data-yfav-open aria-label="{{ section.settings.fav_label }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span class="yhead__badge" data-yfav-count data-zero>0</span></a>
       {%- if section.settings.show_search -%}<a class="yhead__icon" href="{{ routes.search_url }}" aria-label="{{ section.settings.search_label }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>{%- endif -%}
       <a class="yhead__icon" href="{{ routes.cart_url }}" aria-label="{{ section.settings.cart_label }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4.5 8h15l-1 13h-13z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="yhead__badge" data-yhead-count{% if cart.item_count == 0 %} data-zero{% endif %}>{{ cart.item_count }}</span></a>
     </div>
@@ -266,12 +286,20 @@
       </div>
     </div>
     <div class="yhead__dfoot">
+      <a href="#" data-yfav-open>{{ section.settings.fav_label }} (<span data-yfav-count>0</span>)</a>
       {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">{{ section.settings.account_label }}</a>{%- endif -%}
       <a href="/pages/contact">{{ section.settings.contact_label }}</a>
       <a href="{{ routes.cart_url }}">{{ section.settings.cart_label }} (<span data-yhead-count>{{ cart.item_count }}</span>)</a>
     </div>
   </div>
   {{ subs_html }}
+  <div class="yfav" data-yfav-panel aria-hidden="true" role="dialog" aria-label="{{ section.settings.fav_label }}">
+    <div class="yfav__top"><span>{{ section.settings.fav_label }}</span><button type="button" class="yhead__x" data-yfav-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+    <ul class="yfav__list" data-yfav-list></ul>
+    <p class="yfav__empty" data-yfav-empty>{{ section.settings.fav_empty }}</p>
+    <a class="yfav__more" href="{{ routes.all_products_collection_url }}">{{ section.settings.fav_continue }} &rarr;</a>
+  </div>
+  <div class="yfav__veil" data-yfav-close></div>
 </header>
 
 <script>
@@ -326,6 +354,54 @@
   ['cart:update', 'cart:updated', 'cart:change', 'cart:refresh'].forEach(function (n) { document.addEventListener(n, refresh); });
   window.addEventListener('pageshow', function (e) { if (e.persisted) refresh(); });
 })();
+
+(function () {
+  // Favorites: a heart on each product, kept in this browser (no account needed).
+  var KEY = 'yana-favs', panel = document.querySelector('#YanaHeader-{{ section.id }} [data-yfav-panel]');
+  function read() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return window.__yfav || []; } }
+  function write(l) { window.__yfav = l; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} paint(); }
+  function eur(c) { return '\u20ac' + (c / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function paint() {
+    var l = read();
+    document.querySelectorAll('[data-yfav-count]').forEach(function (el) { el.textContent = l.length; if (el.classList.contains('yhead__badge')) { if (l.length) el.removeAttribute('data-zero'); else el.setAttribute('data-zero', ''); } });
+    document.querySelectorAll('[data-yfav]').forEach(function (b) { var on = l.indexOf(b.getAttribute('data-yfav')) > -1; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('is-on', on); });
+    if (panel && panel.classList.contains('is-open')) list();
+  }
+  function list() {
+    var ul = panel.querySelector('[data-yfav-list]'), l = read();
+    panel.querySelector('[data-yfav-empty]').style.display = l.length ? 'none' : '';
+    ul.innerHTML = '';
+    l.forEach(function (h) {
+      var li = document.createElement('li'); li.className = 'yfav__item'; ul.appendChild(li);
+      fetch('/products/' + encodeURIComponent(h) + '.js').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (p) {
+        var img = p.featured_image ? (p.featured_image.indexOf('//') === 0 ? 'https:' + p.featured_image : p.featured_image) : '';
+        li.innerHTML = '<a class="yfav__img" href="/products/' + p.handle + '">' + (img ? '<img src="' + img + (img.indexOf('?') > -1 ? '&' : '?') + 'width=240" alt="">' : '') + '</a>' +
+          '<div><a class="yfav__name" href="/products/' + p.handle + '"></a><span class="yfav__price">' + (p.price_varies ? {{ section.settings.from_label | json }} + ' ' : '') + eur(p.price) + '</span></div>' +
+          '<button type="button" class="yfav__rm" aria-label="Remove">\u00d7</button>';
+        li.querySelector('.yfav__name').textContent = p.title;
+        li.querySelector('.yfav__rm').addEventListener('click', function () { write(read().filter(function (x) { return x !== h; })); });
+      }).catch(function () { li.remove(); });
+    });
+  }
+  function open(on) {
+    if (!panel) return;
+    document.querySelectorAll('.yhead__drawer.is-open, .yhead__sub.is-open').forEach(function (d) { d.classList.remove('is-open'); });
+    document.documentElement.classList.remove('yhead-lock');
+    panel.classList.toggle('is-open', on); panel.setAttribute('aria-hidden', on ? 'false' : 'true');
+    document.documentElement.classList.toggle('yfav-lock', on);
+    if (on) list();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-yfav]');
+    if (b) { e.preventDefault(); e.stopPropagation(); var h = b.getAttribute('data-yfav'), l = read(), i = l.indexOf(h); if (i > -1) l.splice(i, 1); else l.unshift(h); write(l); return; }
+    if (e.target.closest('[data-yfav-open]')) { e.preventDefault(); open(true); return; }
+    if (e.target.closest('[data-yfav-close]')) { open(false); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) paint(); });
+  document.addEventListener('yfav:paint', paint);
+  paint();
+})();
 </script>
 
 {% schema %}
@@ -350,6 +426,10 @@
     { "type": "text", "id": "account_label", "label": "Account label", "default": "Account" },
     { "type": "text", "id": "cart_label", "label": "Cart label", "default": "Cart" },
     { "type": "text", "id": "menu_label", "label": "Mobile menu label", "default": "Menu" },
+    { "type": "text", "id": "fav_label", "label": "Favorites label", "default": "Favorites" },
+    { "type": "text", "id": "fav_empty", "label": "Favorites empty text", "default": "Tap the heart on any piece to save it here." },
+    { "type": "text", "id": "fav_continue", "label": "Favorites: continue link", "default": "Continue shopping" },
+    { "type": "text", "id": "from_label", "label": "Price from", "default": "from" },
     { "type": "text", "id": "back_label", "label": "Mobile menu: Back", "default": "Back" },
     { "type": "text", "id": "featured_label", "label": "Mobile menu: Featured title", "default": "Featured" },
     { "type": "text", "id": "materials_title", "label": "Mobile menu: Materials title", "default": "Materials" },
