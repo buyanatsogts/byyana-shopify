@@ -148,17 +148,29 @@
       <ul>
         {%- if section.settings.sidebar_menu != blank -%}
           {%- for group in section.settings.sidebar_menu.links -%}
-            <li class="yshop__group{% if group.active or group.child_active %} is-strong{% endif %}">
+            {%- liquid
+              assign g_here = false
+              if group.active or group.url == collection.url
+                assign g_here = true
+              endif
+              assign g_child = group.child_active
+              for sub in group.links
+                if sub.url == collection.url
+                  assign g_child = true
+                endif
+              endfor
+            -%}
+            <li class="yshop__group{% if g_here or g_child %} is-strong{% endif %}">
               {%- if group.links.size > 0 and group.url == '#' -%}
                 <span>{{ group.title }}</span>
               {%- else -%}
-                <a href="{{ group.url }}"{% if group.active %} aria-current="page"{% endif %}>{{ group.title }}</a>
+                <a href="{{ group.url }}"{% if g_here %} aria-current="page"{% endif %}>{{ group.title }}</a>
               {%- endif -%}
               {%- if group.links.size > 0 -%}
                 <ul>
                   {%- for sub in group.links -%}
                     <li>
-                      <a href="{{ sub.url }}"{% if sub.active %} aria-current="page"{% endif %}>{{ sub.title }}</a>
+                      <a href="{{ sub.url }}"{% if sub.active or sub.url == collection.url %} aria-current="page"{% endif %}>{{ sub.title }}</a>
                       {%- if sub.links.size > 0 -%}
                         <ul>
                           {%- for leaf in sub.links -%}
@@ -242,7 +254,7 @@
             {%- if section.settings.sidebar_menu != blank -%}
               {%- for g in section.settings.sidebar_menu.links -%}
                 {%- if g.handle == 'collections' or g.url == '#' -%}{%- continue -%}{%- endif -%}
-                <a href="{{ g.url }}"{% if g.active %} aria-current="page"{% endif %}>{{ g.title }}</a>
+                <a href="{{ g.url }}"{% if g.active or g.url == collection.url %} aria-current="page"{% endif %}>{{ g.title }}</a>
               {%- endfor -%}
             {%- endif -%}
           </nav>

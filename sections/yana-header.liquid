@@ -156,7 +156,19 @@
           endif
         -%}
         <div class="yhead__item">
-          <a href="{{ link.url }}"{% if link.active or link.child_active %} aria-current="page"{% endif %}{% if has_panel %} aria-haspopup="true"{% endif %}>{{ link.title }}</a>
+          {%- liquid
+            assign is_here = false
+            if link.active or link.child_active
+              assign is_here = true
+            endif
+            if tag != '' and template.name == 'collection'
+              assign cur_tags = current_tags | join: ',' | downcase | split: ','
+              if cur_tags contains tag
+                assign is_here = true
+              endif
+            endif
+          -%}
+          <a href="{{ link.url }}"{% if is_here %} aria-current="page"{% endif %}{% if has_panel %} aria-haspopup="true"{% endif %}>{{ link.title }}</a>
           {%- if has_panel -%}
             {%- capture panel_links -%}
               {%- if tag != '' and src != blank -%}
@@ -312,7 +324,7 @@
     { "type": "text", "id": "silver_mat_label", "label": "Mobile menu: silver link", "default": "Sterling silver" },
     { "type": "text", "id": "contact_label", "label": "Mobile menu: Contact", "default": "Contact" },
     { "type": "header", "content": "Dropdown panels" },
-    { "type": "link_list", "id": "panel_menu", "label": "Category menu", "info": "Silver and Fine Gold list these categories (filtered by material). Usually the Shop sidebar menu.", "default": "shop-sidebar" },
+    { "type": "link_list", "id": "panel_menu", "label": "Category menu", "info": "Silver and Fine Gold list these categories (filtered by material). Usually the Shop sidebar menu." },
     { "type": "image_picker", "id": "silver_image", "label": "Silver image" },
     { "type": "text", "id": "silver_caption", "label": "Silver caption", "default": "Recycled sterling silver" },
     { "type": "image_picker", "id": "gold_image", "label": "Fine Gold image" },
