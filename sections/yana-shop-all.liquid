@@ -134,28 +134,52 @@
     .ycard__price { text-align: left; }
   }
 
-  /* Editorial asymmetric grid (e.g. Shop all, reached from ENTER) */
+  /* Editorial chapters (Shop all): hero, then chapters of products, text and big images */
+  .yshop--ed { padding-left: clamp(16px, 2.2vw, 32px) !important; padding-right: clamp(16px, 2.2vw, 32px) !important; }
+  .yshop--ed .yshop__main { container-type: inline-size; }
+  .yshop--ed .ycard__mat { display: none; }
+  .yshop--ed .ycard__info { flex-wrap: wrap; gap: 2px 12px; font-size: 11px; letter-spacing: .03em; padding-top: 7px; font-weight: 500; }
+  .yshop--ed .ycard__info > :first-child { flex: 1 1 120px; min-width: 0; }
+  .yshop--ed .ycard__price { margin-left: auto; }
+  .yshop--ed .ycard__media { background: var(--yana-photo-bg, #F7F7F7); }
+  .yed-hero { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 8px; }
+  .yed-hero a { display: block; position: relative; overflow: hidden; background: var(--yana-photo-bg, #F7F7F7); }
+  .yed-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .yed-hero__big { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: 3 / 4; }
+  .yed-hero__small { grid-column: 4; grid-row: 1; align-self: start; aspect-ratio: 3 / 4; }
+  .yed-hero__word { grid-column: 3 / 5; grid-row: 2; align-self: end; justify-self: end; margin: 0; font-size: 12.4cqi; line-height: .74; font-weight: 700; letter-spacing: -.045em; white-space: nowrap; }
+  .yshop--ed .yshop__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 12px; align-items: start; }
+  .yed-h { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin: 44px 0 18px; font-size: clamp(14px, 1.25vw, 18px); font-weight: 600; letter-spacing: .01em; text-transform: uppercase; }
+  .yshop__grid > .yed-h:first-child { margin-top: 18px; }
+  .yed-h h2 { margin: 0; font: inherit; }
+  .yed-h a { text-decoration: underline !important; text-underline-offset: 4px; text-decoration-thickness: 1.5px; white-space: nowrap; }
+  .yed-t { margin: 0; font-size: clamp(11px, .92vw, 13px); line-height: 1.22; font-weight: 600; letter-spacing: .01em; text-transform: uppercase; }
+  .yed-t p { margin: 0; }
+  .yed-big { display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--yana-photo-bg, #F7F7F7); }
+  .yed-big > a { position: absolute; inset: 0; }
+  .yed-big img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .yed-big:hover img { transform: scale(1.02); }
   @media (min-width: 990px) {
     .yshop--ed .yshop__layout { grid-template-columns: 1fr; }
     .yshop--ed .yshop__side { display: none; }
-    .yshop--ed .yshop__main { max-width: min(1240px, calc(120vh + 16px)); width: 100%; margin: 0 auto; }
-    .yshop--ed .yshop__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 16px; align-items: start; }
-    .yshop--ed .yshop__grid > .ycard:nth-child(8n+1) { grid-column: 1; }
-    .yshop--ed .yshop__grid > .ycard:nth-child(8n+2) { grid-column: 3 / span 2; }
-    .yshop--ed .yshop__grid > .ycard:nth-child(8n+2) .ycard__media { aspect-ratio: 1 / 1; }
-    .yshop--ed .yshop__grid > .ycard:nth-child(8n+3) { grid-column: 2; }
-    .yshop--ed .yshop__grid > .ycard:nth-child(8n+4) { grid-column: 3; }
-    .yshop--ed .yshop__grid > .ycard:nth-child(8n+5) { grid-column: 1; }
-    .yshop--ed .yshop__grid > .ycard:nth-child(8n+6) { grid-column: 2; }
-    .yshop--ed .yshop__grid > .ycard:nth-child(8n+7) { grid-column: 3; }
-    .yshop--ed .yshop__grid > .ycard:nth-child(8n+8) { grid-column: 4; }
+    .yshop--ed .ycard--p0 { grid-column: 1; }
+    .yshop--ed .ycard--p1 { grid-column: 2; }
+    .yshop--ed .yed-t--a { grid-column: 3; }
+    .yshop--ed .ycard--p2 { grid-column: 4; }
+    .yshop--ed .yed-big { grid-column: 1 / 3; }
+    .yshop--ed .ycard--p3 { grid-column: 3; align-self: start; }
+    .yshop--ed .ycard--p4 { grid-column: 4; align-self: end; }
+    .yshop--ed .yed-t--b { grid-column: 3; }
+    .yshop--ed .ycard--p5 { grid-column: 4; align-self: end; }
   }
-  .yshop--ed .ycard__mat { display: none; }
-  .yshop--ed .ycard__info { flex-wrap: wrap; gap: 2px 12px; font-size: 11px; letter-spacing: .05em; padding-top: 8px; }
-  .yshop--ed .ycard__info > :first-child { flex: 1 1 150px; min-width: 0; }
-  .yshop--ed .ycard__price { margin-left: auto; }
   @media (max-width: 989px) {
-    .yshop--ed .yshop__grid > .ycard:nth-child(8n+2) { grid-column: 1 / -1; }
+    .yed-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .yed-hero__big { grid-column: 1 / -1; grid-row: auto; }
+    .yed-hero__small { display: none; }
+    .yed-hero__word { grid-column: 1 / -1; grid-row: auto; justify-self: start; font-size: 24cqi; margin-top: 8px; }
+    .yed-h, .yed-t, .yed-big { grid-column: 1 / -1; }
+    .yed-t { margin: 4px 0 10px; }
+    .yed-h { margin-top: 32px; }
   }
 </style>
 
@@ -279,6 +303,21 @@
 
     <div class="yshop__main">
       {%- paginate collection.products by section.settings.per_page -%}
+        {%- if yed and paginate.current_page == 1 and collection.products.size > 1 -%}
+          {%- liquid
+            assign hp1 = collection.products[1]
+            assign hp0 = collection.products[0]
+            assign hpics1 = hp1.media | where: 'media_type', 'image'
+            assign hpics0 = hp0.media | where: 'media_type', 'image'
+            assign hero_big = section.settings.ed_hero_image | default: hpics1.last
+            assign hero_small = section.settings.ed_hero_image_2 | default: hpics0.last
+          -%}
+          <div class="yed-hero">
+            <a class="yed-hero__big" href="{{ section.settings.ed_hero_link | default: hp1.url }}">{%- if hero_big -%}{{ hero_big | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', alt: hp1.title, sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1500, 1800' }}{%- endif -%}</a>
+            <a class="yed-hero__small" href="{{ hp0.url }}">{%- if hero_small -%}{{ hero_small | image_url: width: 800 | image_tag: loading: 'eager', alt: hp0.title, sizes: '25vw', widths: '400, 600, 800' }}{%- endif -%}</a>
+            <p class="yed-hero__word">{{ section.settings.ed_wordmark | default: 'by YANA' }}</p>
+          </div>
+        {%- endif -%}
         {%- if section.settings.show_heading -%}
           <div class="yshop__head">
             <h1>{{ collection.title }}</h1>
@@ -316,7 +355,39 @@
         {%- if collection.products.size > 0 -%}
           <ul class="yshop__grid">
             {%- for product in collection.products -%}
-              <li class="ycard">
+              {%- if yed -%}
+                {%- liquid
+                  assign pos = forloop.index0 | modulo: 6
+                  assign cyc = forloop.index0 | divided_by: 6
+                  assign ch_a = cyc | times: 2
+                  assign ch_b = ch_a | plus: 1
+                  assign ed_t = section.settings.ed_titles | default: "Made to be worn | Crafted to be kept | Small things, held close | Made only for you"
+                  assign ed_x = section.settings.ed_texts | default: "Discover fine jewellery shaped by hand, piece by piece. From sculptural flowers to quiet everyday hoops, every design is made to order in recycled gold and sterling silver, so nothing is made that isn't wanted. Pieces to wear daily, layer freely and keep for years. | Whether it marks a promise, a birthday or simply a Tuesday, each piece is finished by hand and made to last a lifetime. Choose your metal, your stone and your size, and we make it for you. Nothing mass-produced, nothing rushed. | Rings, earcuffs and pendants with a soft, organic line. Mix silver with gold, stack them, give them away. Designed in small runs with artists and friends of the studio, like our flower pieces with Jette Hichert. | Have something in mind that you can't find here? Our bespoke service turns your idea, your stones or an heirloom into a piece made only for you. Book a call and we start drawing together."
+                  assign ed_l = section.settings.ed_links | default: "/collections/all | /collections/fine-gold | /collections/silver | /pages/bespoke"
+                  assign ptitles = ed_t | split: '|'
+                  assign ptexts = ed_x | split: '|'
+                  assign plinks = ed_l | split: '|'
+                  assign ccount = ptitles.size
+                  if ccount == 0
+                    assign ccount = 1
+                  endif
+                  assign ia = ch_a | modulo: ccount
+                  assign ib = ch_b | modulo: ccount
+                  assign cpics = product.media | where: 'media_type', 'image'
+                -%}
+                {%- if pos == 0 -%}
+                  <li class="yed-h"><h2>{{ ptitles[ia] | strip }}</h2><a href="{{ plinks[ia] | strip | default: collection.url }}">{{ section.settings.ed_shop_label | default: 'Shop now' }}</a></li>
+                {%- elsif pos == 2 -%}
+                  <li class="yed-t yed-t--a"><p>{{ ptexts[ia] | strip }}</p></li>
+                {%- elsif pos == 3 -%}
+                  <li class="yed-big yed-big--a"><a href="{{ product.url | within: collection }}" aria-label="{{ product.title | escape }}">{%- if cpics.size > 0 -%}{{ cpics.last | image_url: width: 1600 | image_tag: loading: 'lazy', alt: product.title, sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600' }}{%- endif -%}</a></li>
+                {%- elsif pos == 5 -%}
+                  <li class="yed-h"><h2>{{ ptitles[ib] | strip }}</h2><a href="{{ plinks[ib] | strip | default: collection.url }}">{{ section.settings.ed_shop_label | default: 'Shop now' }}</a></li>
+                  <li class="yed-big yed-big--b"><a href="{{ product.url | within: collection }}" aria-label="{{ product.title | escape }}">{%- if cpics.size > 0 -%}{{ cpics.last | image_url: width: 1600 | image_tag: loading: 'lazy', alt: product.title, sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600' }}{%- endif -%}</a></li>
+                  <li class="yed-t yed-t--b"><p>{{ ptexts[ib] | strip }}</p></li>
+                {%- endif -%}
+              {%- endif -%}
+              <li class="ycard{% if yed %} ycard--p{{ pos }}{% endif %}">
                 {%- if section.settings.show_fav -%}<button type="button" class="ycard__fav" data-yfav="{{ product.handle }}" aria-pressed="false" aria-label="{{ section.settings.fav_aria }}: {{ product.title | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>{%- endif -%}
                 {%- liquid
                   assign pics = product.media | where: 'media_type', 'image'
@@ -326,17 +397,6 @@
                   endif
                   assign lead_last = false
                   assign img_sizes = '(min-width: 990px) 24vw, 50vw'
-                  if yed
-                    assign pos = forloop.index0 | modulo: 8
-                    if pos == 1
-                      assign img_sizes = '(min-width: 990px) 48vw, 100vw'
-                    endif
-                    if forloop.index <= 2 and paginate.current_page == 1 and pics.size > 1
-                      assign lead_last = true
-                      assign lead_pic = pics | last
-                      assign slide_rest = section.settings.card_slider_max | minus: 1
-                    endif
-                  endif
                   if forloop.index <= 6
                     assign loading = 'eager'
                   else
@@ -617,6 +677,15 @@
     { "type": "text", "id": "sort_az", "label": "A–Z", "default": "A–Z" },
     { "type": "header", "content": "Grid" },
     { "type": "checkbox", "id": "show_heading", "label": "Show collection title + count", "default": false },
+    { "type": "header", "content": "Editorial layout" },
+    { "type": "image_picker", "id": "ed_hero_image", "label": "Hero image (large)", "info": "Empty: uses the last photo of the second product." },
+    { "type": "image_picker", "id": "ed_hero_image_2", "label": "Hero image (small)", "info": "Empty: uses the last photo of the first product." },
+    { "type": "url", "id": "ed_hero_link", "label": "Hero link" },
+    { "type": "text", "id": "ed_wordmark", "label": "Hero wordmark", "default": "by YANA" },
+    { "type": "textarea", "id": "ed_titles", "label": "Chapter titles", "info": "Separate with |", "default": "Made to be worn | Crafted to be kept | Small things, held close | Made only for you" },
+    { "type": "textarea", "id": "ed_texts", "label": "Chapter texts", "info": "Separate with |, same order as the titles", "default": "Discover fine jewellery shaped by hand, piece by piece. From sculptural flowers to quiet everyday hoops, every design is made to order in recycled gold and sterling silver, so nothing is made that isn't wanted. Pieces to wear daily, layer freely and keep for years. | Whether it marks a promise, a birthday or simply a Tuesday, each piece is finished by hand and made to last a lifetime. Choose your metal, your stone and your size, and we make it for you. Nothing mass-produced, nothing rushed. | Rings, earcuffs and pendants with a soft, organic line. Mix silver with gold, stack them, give them away. Designed in small runs with artists and friends of the studio, like our flower pieces with Jette Hichert. | Have something in mind that you can't find here? Our bespoke service turns your idea, your stones or an heirloom into a piece made only for you. Book a call and we start drawing together." },
+    { "type": "textarea", "id": "ed_links", "label": "Chapter 'Shop now' links", "info": "Separate with |, same order", "default": "/collections/all | /collections/fine-gold | /collections/silver | /pages/bespoke" },
+    { "type": "text", "id": "ed_shop_label", "label": "Shop now label", "default": "Shop now" },
     { "type": "text", "id": "editorial_handles", "label": "Editorial grid on these collections", "info": "Comma-separated collection handles. These get the asymmetric 4-column layout without the sidebar.", "default": "all" },
     { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 48, "step": 3, "default": 24 },
