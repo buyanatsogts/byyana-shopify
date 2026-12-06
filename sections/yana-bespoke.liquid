@@ -61,8 +61,8 @@
   .ybw__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; outline: none; }
   .ybw__track::-webkit-scrollbar { display: none; }
   .ybw__slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 72px); align-items: end; padding: 0 var(--pad); box-sizing: border-box; }
-  .ybw__img { order: 2; aspect-ratio: 1 / 1; max-height: 74vh; background: #f7f5f6; overflow: hidden; justify-self: center; width: 100%; }
-  .ybw__img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .ybw__img { order: 2; aspect-ratio: 1 / 1; max-height: 74vh; background: #E1E3E6; overflow: hidden; justify-self: center; width: 100%; }
+  .ybw__img img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
   .ybw__txt { order: 1; padding-bottom: 8px; }
   .ybw__t { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 18px; }
   .ybw__p { font-size: 14px; line-height: 1.7; opacity: .82; max-width: 46ch; }
@@ -139,7 +139,7 @@
 
   /* 3D stage: ring viewer left, choices right (steps 1 + 3) */
   .ybr__body.is-stage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
-  .ybr__viewer { position: sticky; top: 16px; background: #f3f3f1; height: min(calc(100vh - 32px), 640px); min-height: 420px; overflow: hidden; }
+  .ybr__viewer { position: sticky; top: 16px; background: #E1E3E6; height: min(calc(100vh - 32px), 640px); min-height: 420px; overflow: hidden; }
   .ybr__viewer[hidden] { display: none; }
   .ybr__canvas { position: absolute; inset: 0; }
   .ybr__canvas canvas { opacity: 0; transition: opacity .5s; }
@@ -170,7 +170,7 @@
   .ybr__sw--rose { background: linear-gradient(135deg, #efc3ad, #c98a6c); }
   .ybr__styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .ybr__styles .ybr__set { padding: 0 0 11px; text-align: center; font-size: 13px; overflow: hidden; }
-  .ybr__simg { display: block; aspect-ratio: 4 / 3; background: #f3f3f1; margin-bottom: 9px; }
+  .ybr__simg { display: block; aspect-ratio: 4 / 3; background: #E1E3E6; margin-bottom: 9px; }
   .ybr__simg img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .ybr__simg img[hidden] { display: none; }
   .ybr__styles .ybr__set small { display: block; font-size: 11.5px; opacity: .55; margin-top: 3px; }
@@ -216,7 +216,7 @@
   .ybr__stones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
   .ybr__stone { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; transition: border-color .2s; }
   .ybr__stone:hover { border-color: rgba(0,0,0,.35); }
-  .ybr__stone .ybr__img { display: block; aspect-ratio: 1; background: #edf0f3; overflow: hidden; }
+  .ybr__stone .ybr__img { display: block; aspect-ratio: 1; background: #E1E3E6; overflow: hidden; }
   .ybr__stone .ybr__img img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
   .ybr__stone:hover .ybr__img img { transform: scale(1.05); }
   .ybr__stone .ybr__st { padding: 14px 14px 12px; border-bottom: 1px solid var(--line); }
@@ -236,7 +236,7 @@
   .ybr__gallery .ybr__img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--soft); }
   .ybr__gallery .ybr__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ybr__gallery .ybr__img--main { grid-column: 1 / -1; }
-  .ybr__gallery .ybr__img--stone { background: #edf0f3; }
+  .ybr__gallery .ybr__img--stone { background: #E1E3E6; }
   .ybr__gallery .ybr__img--stone img { object-fit: contain; }
   .ybr__gallery .ybr__note { grid-column: 1 / -1; font-size: 11.5px; opacity: .55; margin: 2px 0 0; }
   .ybr__name { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); margin: 0 0 14px; line-height: 1.1; }
