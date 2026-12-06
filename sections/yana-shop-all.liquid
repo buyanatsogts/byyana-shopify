@@ -357,16 +357,16 @@
           <ul class="yshop__grid">
             {%- for product in collection.products -%}
               {%- assign ychap = false -%}
-              {%- if yed and paginate.current_page == 1 and forloop.index0 < 11 -%}{%- assign ychap = true -%}{%- endif -%}
+              {%- if yed and paginate.current_page == 1 and forloop.index0 < 10 -%}{%- assign ychap = true -%}{%- endif -%}
               {%- if ychap -%}
                 {%- liquid
-                  assign pos = forloop.index0 | modulo: 6
-                  assign cyc = forloop.index0 | divided_by: 6
-                  assign ch_a = cyc | times: 2
+                  assign pos = forloop.index0 | modulo: 5
+                  assign cyc = forloop.index0 | divided_by: 5
+                  assign ch_a = cyc
                   assign ch_b = ch_a | plus: 1
-                  assign ed_t = section.settings.ed_titles | default: "Made to be worn | Crafted to be kept | Small things, held close | Made only for you"
-                  assign ed_x = section.settings.ed_texts | default: "Discover fine jewellery shaped by hand, piece by piece. From sculptural flowers to quiet everyday hoops, every design is made to order in recycled gold and sterling silver, so nothing is made that isn't wanted. Pieces to wear daily, layer freely and keep for years. | Whether it marks a promise, a birthday or simply a Tuesday, each piece is finished by hand and made to last a lifetime. Choose your metal, your stone and your size, and we make it for you. Nothing mass-produced, nothing rushed. | Rings, earcuffs and pendants with a soft, organic line. Mix silver with gold, stack them, give them away. Designed in small runs with artists and friends of the studio, like our flower pieces with Jette Hichert. | Have something in mind that you can't find here? Our bespoke service turns your idea, your stones or an heirloom into a piece made only for you. Book a call and we start drawing together."
-                  assign ed_l = section.settings.ed_links | default: "/collections/all | /collections/fine-gold | /collections/silver | /pages/bespoke"
+                  assign ed_t = section.settings.ed_titles | default: "Made to be worn | Small things, held close | Made only for you"
+                  assign ed_x = section.settings.ed_texts | default: "Discover fine jewellery shaped by hand, piece by piece. From sculptural flowers to quiet everyday hoops, every design is made to order in recycled gold and sterling silver, so nothing is made that isn't wanted. Pieces to wear daily, layer freely and keep for years. | Rings, earcuffs and pendants with a soft, organic line. Mix silver with gold, stack them, give them away. Designed in small runs with artists and friends of the studio, like our flower pieces with Jette Hichert. | Have something in mind that you can't find here? Our bespoke service turns your idea, your stones or an heirloom into a piece made only for you. Book a call and we start drawing together."
+                  assign ed_l = section.settings.ed_links | default: "/collections/all | /collections/silver | /pages/bespoke"
                   assign ptitles = ed_t | split: '|'
                   assign ptexts = ed_x | split: '|'
                   assign plinks = ed_l | split: '|'
@@ -686,9 +686,9 @@
     { "type": "image_picker", "id": "ed_hero_image_2", "label": "Hero image (small)", "info": "Empty: uses the last photo of the first product." },
     { "type": "url", "id": "ed_hero_link", "label": "Hero link" },
     { "type": "text", "id": "ed_wordmark", "label": "Hero wordmark", "default": "by YANA" },
-    { "type": "textarea", "id": "ed_titles", "label": "Chapter titles", "info": "Separate with |", "default": "Made to be worn | Crafted to be kept | Small things, held close | Made only for you" },
-    { "type": "textarea", "id": "ed_texts", "label": "Chapter texts", "info": "Separate with |, same order as the titles", "default": "Discover fine jewellery shaped by hand, piece by piece. From sculptural flowers to quiet everyday hoops, every design is made to order in recycled gold and sterling silver, so nothing is made that isn't wanted. Pieces to wear daily, layer freely and keep for years. | Whether it marks a promise, a birthday or simply a Tuesday, each piece is finished by hand and made to last a lifetime. Choose your metal, your stone and your size, and we make it for you. Nothing mass-produced, nothing rushed. | Rings, earcuffs and pendants with a soft, organic line. Mix silver with gold, stack them, give them away. Designed in small runs with artists and friends of the studio, like our flower pieces with Jette Hichert. | Have something in mind that you can't find here? Our bespoke service turns your idea, your stones or an heirloom into a piece made only for you. Book a call and we start drawing together." },
-    { "type": "textarea", "id": "ed_links", "label": "Chapter 'Shop now' links", "info": "Separate with |, same order", "default": "/collections/all | /collections/fine-gold | /collections/silver | /pages/bespoke" },
+    { "type": "textarea", "id": "ed_titles", "label": "Chapter titles", "info": "Separate with |", "default": "Made to be worn | Small things, held close | Made only for you" },
+    { "type": "textarea", "id": "ed_texts", "label": "Chapter texts", "info": "Separate with |, same order as the titles", "default": "Discover fine jewellery shaped by hand, piece by piece. From sculptural flowers to quiet everyday hoops, every design is made to order in recycled gold and sterling silver, so nothing is made that isn't wanted. Pieces to wear daily, layer freely and keep for years. | Rings, earcuffs and pendants with a soft, organic line. Mix silver with gold, stack them, give them away. Designed in small runs with artists and friends of the studio, like our flower pieces with Jette Hichert. | Have something in mind that you can't find here? Our bespoke service turns your idea, your stones or an heirloom into a piece made only for you. Book a call and we start drawing together." },
+    { "type": "textarea", "id": "ed_links", "label": "Chapter 'Shop now' links", "info": "Separate with |, same order", "default": "/collections/all | /collections/silver | /pages/bespoke" },
     { "type": "text", "id": "ed_shop_label", "label": "Shop now label", "default": "Shop now" },
     { "type": "text", "id": "editorial_handles", "label": "Editorial grid on these collections", "info": "Comma-separated collection handles. These get the asymmetric 4-column layout without the sidebar.", "default": "all" },
     { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
