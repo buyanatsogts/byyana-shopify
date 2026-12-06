@@ -1,0 +1,308 @@
+{%- comment -%}
+  by YANA — Product page
+  Large photos on the left (scroll through them), a thin scroll line and a strip of thumbnails,
+  and the product details pinned to the bottom of the screen on the right.
+{%- endcomment -%}
+
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign pics = product.media | where: 'media_type', 'image'
+  assign opts_real = true
+  if product.has_only_default_variant
+    assign opts_real = false
+  endif
+-%}
+
+<style>
+  #YanaProduct-{{ section.id }} {
+    --ink: {{ section.settings.ink }};
+    --bg: {{ section.settings.bg }};
+    --line: rgba(0,0,0,.14);
+    --top: {{ section.settings.top_offset }}px;
+    --pad: clamp(16px, 2.2vw, 32px);
+    background: var(--bg); color: var(--ink);
+    padding: 0 var(--pad) 72px;
+  }
+  #YanaProduct-{{ section.id }} * { box-sizing: border-box; }
+  .yp a { color: inherit; text-decoration: none; }
+  .yp__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) 1px 56px minmax(280px, 340px) minmax(0, .3fr); column-gap: clamp(16px, 2vw, 30px); align-items: start; }
+
+  /* Photos */
+  .yp__gallery { display: flex; flex-direction: column; gap: 0; }
+  .yp__shot { position: relative; height: calc(100svh - var(--top)); min-height: 520px; background: var(--yana-photo-bg, #F7F7F7); scroll-margin-top: var(--top); }
+  .yp__shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{ section.settings.image_fit }}; mix-blend-mode: multiply; }
+  .yp__shot + .yp__shot { margin-top: 4px; }
+
+  /* Scroll line + thumbnails */
+  .yp__rail { position: sticky; top: var(--top); height: calc(100svh - var(--top) - 24px); background: var(--line); }
+  .yp__rail span { position: absolute; left: 0; width: 1px; top: 0; height: 20%; background: var(--ink); transition: top .08s linear; }
+  .yp__thumbs { position: sticky; top: var(--top); display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .yp__thumbs button { all: unset; cursor: pointer; display: block; width: 40px; aspect-ratio: 3 / 4; background: var(--yana-photo-bg, #F7F7F7); opacity: .45; transition: opacity .2s; }
+  .yp__thumbs button.is-on, .yp__thumbs button:hover { opacity: 1; }
+  .yp__thumbs img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; display: block; }
+
+  /* Details, pinned to the bottom of the screen */
+  .yp__info { position: sticky; top: var(--top); min-height: calc(100svh - var(--top) - 24px); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 8px; font-size: 12px; }
+  .yp__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .yp__title { margin: 0; font: inherit; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  .yp__fav { all: unset; cursor: pointer; display: flex; width: 22px; height: 22px; margin-top: -3px; flex: none; }
+  .yp__fav svg { width: 20px; height: 20px; }
+  .yp__fav.is-on svg { fill: currentColor; }
+  .yp__price { margin: 8px 0 0; font-size: 13px; letter-spacing: .04em; }
+  .yp__price s { opacity: .45; margin-right: 8px; }
+  .yp__desc { margin-top: 22px; font-size: 13px; line-height: 1.2; opacity: .82; }
+  .yp__desc p { margin: 0 0 12px; line-height: 1.2; }
+  .yp__desc > :last-child { margin-bottom: 0; }
+  .yp__sku { margin-top: 10px; font-size: 12px; opacity: .55; font-weight: 400; }
+  .yp__opts { margin-top: 18px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 0; }
+  .yp__opt + .yp__opt { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+  .yp__optname { display: block; padding: 4px 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; font-weight: 400; }
+  .yp__val { all: unset; cursor: pointer; display: flex; justify-content: space-between; width: 100%; padding: 4px 0; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; font-weight: 400; }
+  .yp__val:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .yp__val[aria-checked="true"] { font-weight: 700; }
+  .yp__val[aria-checked="true"]::after { content: '\2014'; }
+  .yp__val.is-out { opacity: .4; text-decoration: line-through; }
+  .yp__rule { margin-top: 18px; border-top: 1px solid var(--ink); }
+  .yp__links { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; font-weight: 400; }
+  .yp__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .yp__add { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; margin-top: 18px; padding: 15px 12px; border: 1px solid var(--ink); text-align: center; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 400; transition: background .2s, color .2s; }
+  .yp__add:hover:not([disabled]) { background: var(--ink); color: var(--bg); }
+  .yp__add[disabled] { cursor: default; opacity: .45; }
+  .yp__msg { min-height: 0; margin-top: 8px; font-size: 12px; font-weight: 400; }
+  .yp__msg a { text-decoration: underline !important; text-underline-offset: 3px; }
+  .yp__more { margin-top: 18px; }
+  .yp__more details { border-top: 1px solid var(--line); }
+  .yp__more summary { list-style: none; cursor: pointer; padding: 9px 0; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; font-weight: 400; display: flex; justify-content: space-between; }
+  .yp__more summary::-webkit-details-marker { display: none; }
+  .yp__more summary::after { content: '+'; }
+  .yp__more details[open] summary::after { content: '\2212'; }
+  .yp__more .yp__body { padding: 0 0 12px; font-size: 13px; line-height: 1.2; opacity: .82; }
+  .yp__more .yp__body p { margin: 0 0 10px; line-height: 1.2; }
+  .yp__count { display: none; }
+
+  @media (max-width: 989px) {
+    #YanaProduct-{{ section.id }} { padding: 0 0 56px; }
+    .yp__grid { display: block; }
+    .yp__rail, .yp__thumbs { display: none; }
+    .yp__gallery { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; position: relative; }
+    .yp__gallery::-webkit-scrollbar { display: none; }
+    .yp__shot { flex: 0 0 100%; height: auto; min-height: 0; aspect-ratio: 4 / 5; scroll-snap-align: start; }
+    .yp__shot + .yp__shot { margin-top: 0; margin-left: 2px; }
+    .yp__count { display: block; padding: 10px var(--pad) 0; font-size: 11px; letter-spacing: .08em; opacity: .6; font-weight: 400; }
+    .yp__info { position: static; min-height: 0; padding: 22px var(--pad) 0; }
+  }
+</style>
+
+<div class="yp" id="YanaProduct-{{ section.id }}" data-yp>
+  <div class="yp__grid">
+    <div class="yp__gallery" data-yp-gallery>
+      {%- for m in pics -%}
+        {%- if forloop.first -%}{%- assign ld = 'eager' -%}{%- else -%}{%- assign ld = 'lazy' -%}{%- endif -%}
+        {%- assign alt_t = m.alt | default: product.title -%}
+        <div class="yp__shot" id="YpShot-{{ section.id }}-{{ m.id }}" data-yp-shot="{{ m.id }}">
+          {{ m | image_url: width: 2000 | image_tag: loading: ld, alt: alt_t, sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600, 2000' }}
+        </div>
+      {%- else -%}
+        <div class="yp__shot">{{ 'product-1' | placeholder_svg_tag }}</div>
+      {%- endfor -%}
+    </div>
+
+    <div class="yp__rail" aria-hidden="true"><span data-yp-bar></span></div>
+
+    <ul class="yp__thumbs" aria-label="{{ section.settings.photos_label }}">
+      {%- for m in pics -%}
+        <li><button type="button" data-yp-thumb="{{ m.id }}" aria-label="{{ section.settings.photos_label }} {{ forloop.index }}"{% if forloop.first %} class="is-on"{% endif %}>{{ m | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}</button></li>
+      {%- endfor -%}
+    </ul>
+
+    <div class="yp__info">
+      <p class="yp__count" data-yp-count>1 / {{ pics.size | at_least: 1 }}</p>
+      <div class="yp__head">
+        <h1 class="yp__title">{{ product.title }}</h1>
+        <button type="button" class="yp__fav" data-yfav="{{ product.handle }}" aria-pressed="false" aria-label="{{ section.settings.fav_aria }}: {{ product.title | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>
+      </div>
+      <p class="yp__price" data-yp-price>
+        {%- if current.compare_at_price > current.price -%}<s>{{ current.compare_at_price | money }}</s>{%- endif -%}
+        {{ current.price | money }}
+      </p>
+
+      {%- if product.description != blank -%}
+        <div class="yp__desc">{{ product.description }}</div>
+      {%- endif -%}
+      {%- if section.settings.show_sku -%}<p class="yp__sku" data-yp-sku>{{ current.sku }}</p>{%- endif -%}
+
+      {%- if opts_real -%}
+        <div class="yp__opts" data-yp-opts>
+          {%- for option in product.options_with_values -%}
+            <div class="yp__opt" role="radiogroup" aria-label="{{ option.name | escape }}">
+              {%- if product.options.size > 1 -%}<span class="yp__optname">{{ option.name }}</span>{%- endif -%}
+              {%- for value in option.values -%}
+                <button type="button" class="yp__val" role="radio" data-yp-opt="{{ forloop.parentloop.index0 }}" data-value="{{ value | escape }}" aria-checked="{% if option.selected_value == value %}true{% else %}false{% endif %}">{{ value }}</button>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="yp__rule"></div>
+      {%- endif -%}
+
+      {%- if section.settings.size_guide_url != blank -%}
+        <div class="yp__links"><a href="{{ section.settings.size_guide_url }}">{{ section.settings.size_guide_label }}</a></div>
+      {%- endif -%}
+
+      <form action="{{ routes.cart_add_url }}" method="post" data-yp-form>
+        <input type="hidden" name="id" value="{{ current.id }}" data-yp-id>
+        <button type="submit" class="yp__add" data-yp-add{% unless current.available %} disabled{% endunless %}>
+          {%- if current.available -%}{{ section.settings.add_label }}{%- else -%}{{ section.settings.sold_out_label }}{%- endif -%}
+        </button>
+        <p class="yp__msg" data-yp-msg role="status"></p>
+      </form>
+
+      <div class="yp__links">
+        {%- if section.settings.link1_label != blank -%}<a href="{{ section.settings.link1_url | default: '/pages/bespoke' }}">{{ section.settings.link1_label }}</a>{%- endif -%}
+      </div>
+
+      <div class="yp__more">
+        {%- if section.settings.care_text != blank -%}
+          <details><summary>{{ section.settings.care_title }}</summary><div class="yp__body">{{ section.settings.care_text }}</div></details>
+        {%- endif -%}
+        <details>
+          <summary>{{ section.settings.delivery_title }}</summary>
+          <div class="yp__body">
+            {%- if section.settings.delivery_text != blank -%}{{ section.settings.delivery_text }}{%- endif -%}
+            <p>
+              {%- if shop.shipping_policy -%}<a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title }}</a>{%- endif -%}
+              {%- if shop.shipping_policy and shop.refund_policy %} · {% endif -%}
+              {%- if shop.refund_policy -%}<a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title }}</a>{%- endif -%}
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-yp-variants>{{ product.variants | json }}</script>
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('YanaProduct-{{ section.id }}');
+  if (!root) return;
+  var gallery = root.querySelector('[data-yp-gallery]'), shots = [].slice.call(root.querySelectorAll('[data-yp-shot]'));
+  var thumbs = [].slice.call(root.querySelectorAll('[data-yp-thumb]')), bar = root.querySelector('[data-yp-bar]'), count = root.querySelector('[data-yp-count]');
+  var mobile = window.matchMedia('(max-width: 989px)');
+
+  // Thumbnails scroll to their photo
+  function goTo(id) {
+    var el = root.querySelector('[data-yp-shot="' + id + '"]'); if (!el) return;
+    if (mobile.matches) gallery.scrollTo({ left: el.offsetLeft - gallery.offsetLeft, behavior: 'smooth' });
+    else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  thumbs.forEach(function (t) { t.addEventListener('click', function () { goTo(t.getAttribute('data-yp-thumb')); }); });
+
+  // Scroll line + active thumbnail
+  function sync() {
+    if (!shots.length) return;
+    var idx = 0;
+    if (mobile.matches) {
+      idx = Math.round(gallery.scrollLeft / Math.max(1, gallery.clientWidth));
+    } else {
+      var r = gallery.getBoundingClientRect(), vh = window.innerHeight;
+      var total = Math.max(1, r.height - vh + {{ section.settings.top_offset }});
+      var p = Math.min(1, Math.max(0, -r.top / total));
+      var frac = Math.min(1, vh / Math.max(vh, r.height));
+      if (bar) { bar.style.height = (frac * 100) + '%'; bar.style.top = (p * (1 - frac) * 100) + '%'; }
+      var mid = vh * 0.4;
+      shots.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) idx = i; });
+    }
+    idx = Math.min(shots.length - 1, Math.max(0, idx));
+    thumbs.forEach(function (t, i) { t.classList.toggle('is-on', i === idx); });
+    if (count) count.textContent = (idx + 1) + ' / ' + shots.length;
+  }
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  if (gallery) gallery.addEventListener('scroll', sync, { passive: true });
+  sync();
+
+  // Variants
+  var variants = []; try { variants = JSON.parse(root.querySelector('[data-yp-variants]').textContent); } catch (e) {}
+  var idInput = root.querySelector('[data-yp-id]'), addBtn = root.querySelector('[data-yp-add]'), priceEl = root.querySelector('[data-yp-price]'), skuEl = root.querySelector('[data-yp-sku]'), msg = root.querySelector('[data-yp-msg]');
+  var ADD = {{ section.settings.add_label | json }}, OUT = {{ section.settings.sold_out_label | json }}, ADDED = {{ section.settings.added_label | json }}, VIEW = {{ section.settings.view_bag_label | json }};
+  function money(c) { return '€' + (c / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function selected() { var s = []; root.querySelectorAll('.yp__opt').forEach(function (g) { var on = g.querySelector('[aria-checked="true"]'); s.push(on ? on.getAttribute('data-value') : null); }); return s; }
+  function match(sel) { return variants.find(function (v) { return v.options.every(function (o, i) { return sel[i] === null || o === sel[i]; }); }); }
+  function markOut() {
+    var sel = selected();
+    root.querySelectorAll('[data-yp-opt]').forEach(function (b) {
+      var i = +b.getAttribute('data-yp-opt'), test = sel.slice(); test[i] = b.getAttribute('data-value');
+      var v = match(test); b.classList.toggle('is-out', !v || !v.available);
+    });
+  }
+  function apply(v) {
+    if (!v) { addBtn.disabled = true; addBtn.textContent = OUT; return; }
+    idInput.value = v.id;
+    addBtn.disabled = !v.available; addBtn.textContent = v.available ? ADD : OUT;
+    priceEl.innerHTML = (v.compare_at_price > v.price ? '<s>' + money(v.compare_at_price) + '</s>' : '') + money(v.price);
+    if (skuEl) skuEl.textContent = v.sku || '';
+    if (v.featured_media && v.featured_media.id) goTo(v.featured_media.id);
+    var u = new URL(location.href); u.searchParams.set('variant', v.id); history.replaceState(null, '', u);
+    markOut();
+  }
+  root.querySelectorAll('[data-yp-opt]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = b.closest('.yp__opt'); g.querySelectorAll('[data-yp-opt]').forEach(function (x) { x.setAttribute('aria-checked', 'false'); });
+      b.setAttribute('aria-checked', 'true'); apply(match(selected()));
+    });
+  });
+  if (root.querySelector('[data-yp-opt]')) markOut();
+
+  // Add to bag without leaving the page
+  var form = root.querySelector('[data-yp-form]');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); if (addBtn.disabled) return;
+    addBtn.disabled = true; msg.textContent = '';
+    fetch('{{ routes.cart_add_url }}.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: [{ id: +idInput.value, quantity: 1 }] }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+      .then(function () {
+        addBtn.textContent = ADDED;
+        msg.innerHTML = '<a href="{{ routes.cart_url }}"></a>'; msg.querySelector('a').textContent = VIEW;
+        ['cart:update', 'cart:refresh'].forEach(function (n) { document.dispatchEvent(new CustomEvent(n, { bubbles: true })); });
+        setTimeout(function () { addBtn.textContent = ADD; addBtn.disabled = false; }, 2200);
+      })
+      .catch(function (err) { msg.textContent = (err && (err.description || err.message)) || 'Something went wrong. Please try again.'; addBtn.disabled = false; });
+  });
+  document.dispatchEvent(new CustomEvent('yfav:paint'));
+})();
+</script>
+
+{% schema %}
+{
+  "name": "by YANA · Product",
+  "tag": "section",
+  "class": "yana-product-section",
+  "settings": [
+    { "type": "color", "id": "ink", "label": "Text", "default": "#1a1a1a" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
+    { "type": "range", "id": "top_offset", "label": "Space for the header", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "select", "id": "image_fit", "label": "Photos", "default": "contain", "options": [ { "value": "contain", "label": "Show whole photo" }, { "value": "cover", "label": "Fill the frame" } ] },
+    { "type": "checkbox", "id": "show_sku", "label": "Show SKU", "default": true },
+    { "type": "text", "id": "photos_label", "label": "Photos label", "default": "Photo" },
+    { "type": "text", "id": "fav_aria", "label": "Favourite label", "default": "Add to favourites" },
+    { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add to bag" },
+    { "type": "text", "id": "added_label", "label": "Added label", "default": "Added" },
+    { "type": "text", "id": "view_bag_label", "label": "View bag label", "default": "View bag" },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out label", "default": "Sold out" },
+    { "type": "url", "id": "size_guide_url", "label": "Size guide link", "info": "Leave empty to hide." },
+    { "type": "text", "id": "size_guide_label", "label": "Size guide label", "default": "Size guide" },
+    { "type": "text", "id": "link1_label", "label": "Extra link", "default": "Book a consultation" },
+    { "type": "url", "id": "link1_url", "label": "Extra link URL" },
+    { "type": "text", "id": "care_title", "label": "Materials & care title", "default": "Materials & care" },
+    { "type": "richtext", "id": "care_text", "label": "Materials & care text", "info": "Leave empty to hide." },
+    { "type": "text", "id": "delivery_title", "label": "Delivery title", "default": "Delivery, exchanges and returns" },
+    { "type": "richtext", "id": "delivery_text", "label": "Delivery text" }
+  ],
+  "enabled_on": { "templates": ["product"] },
+  "presets": [ { "name": "by YANA · Product" } ]
+}
+{% endschema %}

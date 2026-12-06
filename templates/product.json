@@ -322,7 +322,8 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 0
-      }
+      },
+      "disabled": true
     },
     "product_recommendations_qggXJq": {
       "type": "product-recommendations",
@@ -465,9 +466,14 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "yana_product": {
+      "type": "yana-product",
+      "settings": {}
     }
   },
   "order": [
+    "yana_product",
     "main",
     "product_recommendations_qggXJq"
   ]
