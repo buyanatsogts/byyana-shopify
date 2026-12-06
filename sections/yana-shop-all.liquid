@@ -320,6 +320,19 @@
                   if section.settings.card_slider and pics.size > 1
                     assign slide = true
                   endif
+                  assign lead_last = false
+                  assign img_sizes = '(min-width: 990px) 24vw, 50vw'
+                  if yed
+                    assign pos = forloop.index0 | modulo: 8
+                    if pos == 1
+                      assign img_sizes = '(min-width: 990px) 48vw, 100vw'
+                    endif
+                    if forloop.index <= 2 and paginate.current_page == 1 and pics.size > 1
+                      assign lead_last = true
+                      assign lead_pic = pics | last
+                      assign slide_rest = section.settings.card_slider_max | minus: 1
+                    endif
+                  endif
                   if forloop.index <= 6
                     assign loading = 'eager'
                   else
@@ -330,10 +343,20 @@
                   <div class="ycard__media ycard__media--slides" data-yslides>
                     {%- unless product.available -%}<span class="ycard__badge">{{ section.settings.sold_out_label }}</span>{%- endunless -%}
                     <div class="ycard__track" data-ytrack>
-                      {%- for m in pics limit: section.settings.card_slider_max -%}
-                        <a class="ycard__slide" href="{{ product.url | within: collection }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>
-                          {%- if forloop.first -%}{%- assign l = loading -%}{%- else -%}{%- assign l = 'lazy' -%}{%- endif -%}
-                          {{ m | image_url: width: 1000 | image_tag: loading: l, alt: product.title, sizes: '(min-width: 990px) 24vw, 50vw', widths: '360, 540, 720, 1000' }}
+                      {%- if lead_last -%}
+                        <a class="ycard__slide" href="{{ product.url | within: collection }}">
+                          {{ lead_pic | image_url: width: 1600 | image_tag: loading: loading, alt: product.title, sizes: img_sizes, widths: '360, 540, 720, 1000, 1400, 1600' }}
+                        </a>
+                      {%- endif -%}
+                      {%- assign shown = 0 -%}
+                      {%- for m in pics -%}
+                        {%- if lead_last and m.id == lead_pic.id -%}{%- continue -%}{%- endif -%}
+                        {%- if lead_last and shown >= slide_rest -%}{%- break -%}{%- endif -%}
+                        {%- unless lead_last -%}{%- if shown >= section.settings.card_slider_max -%}{%- break -%}{%- endif -%}{%- endunless -%}
+                        {%- assign shown = shown | plus: 1 -%}
+                        <a class="ycard__slide" href="{{ product.url | within: collection }}"{% if lead_last or shown > 1 %} tabindex="-1"{% endif %}>
+                          {%- if shown == 1 and lead_last == false -%}{%- assign l = loading -%}{%- else -%}{%- assign l = 'lazy' -%}{%- endif -%}
+                          {{ m | image_url: width: 1600 | image_tag: loading: l, alt: product.title, sizes: img_sizes, widths: '360, 540, 720, 1000, 1400, 1600' }}
                         </a>
                       {%- endfor -%}
                     </div>
