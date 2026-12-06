@@ -652,7 +652,7 @@
         quality: lowEnd ? 'low' : 'high',
         stoneImage: function (shape) { var s = D.shapes.filter(function (x) { return x.name.toLowerCase() === shape; })[0]; return s ? s.img : null; }
       });
-      V.update(viewerState()); vEl.classList.add('is-ready');
+      V.update(viewerState()); lastVS = JSON.stringify(viewerState()); vEl.classList.add('is-ready'); queueThumbs();
     } catch (e) { vEl.querySelector('.ybr__vload').textContent = ''; }
   }
   if (vEl) {
@@ -688,7 +688,7 @@
     TV.ready().then(function () {
       btns.forEach(function (btn) {
         TV.update({ style: btn.getAttribute('data-ymodel'), metal: S.metal, shape: S.shape, carat: 1.25 });
-        TV.view('hero', 47);
+        TV.view('hero', 40);
         var im = btn.querySelector('[data-ysthumb]'); if (im) { im.src = TV.snapshot(); im.hidden = false; }
       });
       thumbBusy = false;
