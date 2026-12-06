@@ -303,7 +303,17 @@
     </details>
 
     <div class="yshop__main">
-      {%- paginate collection.products by section.settings.per_page -%}
+      {%- liquid
+        assign pp = section.settings.per_page
+        assign y_first = ''
+        assign y_last_type = ''
+        if collection.handle == section.settings.silver_collection
+          assign pp = 48
+          assign y_first = section.settings.silver_first | default: 'by-yana-chain-bracelet, bloomers-pendant, bloomers-cascade-necklace' | remove: ' ' | split: ','
+          assign y_last_type = section.settings.silver_last_type | default: 'Pendant'
+        endif
+      -%}
+      {%- paginate collection.products by pp -%}
         {%- if yed and section.settings.ed_show_hero and paginate.current_page == 1 and collection.products.size > 1 -%}
           {%- liquid
             assign hp1 = collection.products[1]
@@ -390,7 +400,21 @@
                   <li class="yed-t yed-t--b"><p>{{ ptexts[ib] | strip }}</p></li>
                 {%- endif -%}
               {%- endif -%}
-              <li class="ycard{% if ychap %} ycard--p{{ pos }}{% endif %}">
+              {%- liquid
+                assign yord = ''
+                if y_first != ''
+                  for h in y_first
+                    if h == product.handle
+                      assign yord = forloop.index | minus: 100
+                      break
+                    endif
+                  endfor
+                  if yord == '' and y_last_type != '' and product.type == y_last_type
+                    assign yord = 100
+                  endif
+                endif
+              -%}
+              <li class="ycard{% if ychap %} ycard--p{{ pos }}{% endif %}"{% if yord != '' %} style="order: {{ yord }}"{% endif %}>
                 {%- if section.settings.show_fav -%}<button type="button" class="ycard__fav" data-yfav="{{ product.handle }}" aria-pressed="false" aria-label="{{ section.settings.fav_aria }}: {{ product.title | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>{%- endif -%}
                 {%- liquid
                   assign pics = product.media | where: 'media_type', 'image'
@@ -650,6 +674,8 @@
     { "type": "checkbox", "id": "show_material", "label": "Show Silver / Gold chips above the grid", "info": "Uses the product tags gold and silver. On Fine Gold / Silver pages the categories stay in that metal.", "default": true },
     { "type": "text", "id": "gold_collection", "label": "Gold collection handle", "default": "fine-gold" },
     { "type": "text", "id": "silver_collection", "label": "Silver collection handle", "default": "silver" },
+    { "type": "text", "id": "silver_first", "label": "Silver: show these first", "info": "Product handles, comma-separated", "default": "by-yana-chain-bracelet, bloomers-pendant, bloomers-cascade-necklace" },
+    { "type": "text", "id": "silver_last_type", "label": "Silver: product type to show last", "default": "Pendant" },
     { "type": "text", "id": "material_label", "label": "Material title", "default": "Material" },
     { "type": "text", "id": "material_all_label", "label": "\"All\" label", "default": "All" },
     { "type": "text", "id": "gold_label", "label": "Gold label", "default": "Gold" },
