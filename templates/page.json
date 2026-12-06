@@ -52,9 +52,49 @@
         "padding-block-start": 40,
         "padding-block-end": 80
       }
+    },
+    "yana_bespoke": {
+      "type": "yana-bespoke",
+      "blocks": {
+        "set_eternity": {
+          "type": "setting",
+          "settings": {
+            "style": "Eternity Band",
+            "label": "Eternity Band",
+            "product": "eternity-band-ring"
+          }
+        },
+        "set_signet": {
+          "type": "setting",
+          "settings": {
+            "style": "Pinky Signet",
+            "label": "Signet",
+            "product": "pinky-signet-ring"
+          }
+        },
+        "set_agatha": {
+          "type": "setting",
+          "settings": {
+            "style": "Agatha",
+            "label": "Agatha",
+            "product": "agatha"
+          }
+        }
+      },
+      "block_order": [
+        "set_eternity",
+        "set_signet",
+        "set_agatha"
+      ],
+      "settings": {
+        "page_handle": "bespoke",
+        "custom_image": "shopify://shop_images/044_p_DLRmNRDI_Ak.jpg",
+        "ring_image": "shopify://shop_images/011_p_DTOwXxFiKH.jpg"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "yana_bespoke"
   ]
 }
