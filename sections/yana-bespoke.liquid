@@ -31,7 +31,7 @@
   .ybs__label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; margin: 0 0 14px; }
   .ybs__h { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(30px, 4vw, 52px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.01em; }
   .ybs__h2 { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(26px, 3vw, 38px); line-height: 1.1; margin: 0 0 14px; }
-  .ybs__lead { font-size: 16px; line-height: 1.6; max-width: 58ch; margin: 0; opacity: .85; }
+  .ybs__lead { font-size: 14px; line-height: 1.2; max-width: 52ch; margin: 0; opacity: .82; }
   .ybs__btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px; background: var(--ink); color: var(--bg); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; transition: opacity .2s; text-align: center; }
   .ybs__btn:hover { opacity: .85; }
   .ybs__btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
@@ -77,7 +77,7 @@
   .ybs__card:hover .ybs__cardimg img { transform: scale(1.03); }
   .ybs__cardtxt { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 14px; }
   .ybs__cardtxt h3 { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; }
-  .ybs__cardtxt p { margin: 0; font-size: 14px; line-height: 1.5; opacity: .7; max-width: 44ch; }
+  .ybs__cardtxt p { margin: 0; font-size: 14px; line-height: 1.2; opacity: .82; max-width: 44ch; }
   .ybs__cardtxt span { flex: none; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
   .ybs__num { font-size: 11px; letter-spacing: .14em; opacity: .5; display: block; margin-bottom: 6px; }
 
@@ -86,7 +86,7 @@
   /* 1 — Custom design */
   .ybs__custom { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
   .ybs__steps { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: s; }
-  .ybs__steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+  .ybs__steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.2; }
   .ybs__steps li::before { content: '0' counter(s); font-size: 11px; letter-spacing: .1em; opacity: .5; padding-top: 3px; }
   .ybs__steps b { display: block; font-weight: 700; margin-bottom: 2px; }
   .ybs__form { background: var(--soft); padding: clamp(22px, 3vw, 40px); }
@@ -101,7 +101,7 @@
   .ybs__choice:hover { border-color: var(--line); }
   .ybs__choice input { margin: 3px 0 0; accent-color: var(--ink); }
   .ybs__choice b { display: block; font-weight: 700; font-size: 15px; margin-bottom: 3px; }
-  .ybs__choice small { font-size: 13px; opacity: .65; line-height: 1.45; }
+  .ybs__choice small { font-size: 13px; opacity: .82; line-height: 1.2; }
   .ybs__choice:has(input:checked) { border-color: var(--ink); }
   .ybs__chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .ybs__chip { position: relative; }
@@ -117,10 +117,10 @@
   .ybs__two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
   .ybs__fnav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; }
   .ybs__back { all: unset; cursor: pointer; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid currentColor; }
-  .ybs__note { font-size: 12.5px; line-height: 1.5; opacity: .65; margin: 14px 0 0; }
+  .ybs__note { font-size: 14px; line-height: 1.2; opacity: .82; margin: 14px 0 0; }
   .ybs__only-remake { display: none; }
   .ybs__form.is-remake .ybs__only-remake { display: block; }
-  .ybs__ok { padding: 18px 20px; background: var(--bg); border-left: 2px solid var(--ink); font-size: 15px; line-height: 1.5; }
+  .ybs__ok { padding: 18px 20px; background: var(--bg); border-left: 2px solid var(--ink); font-size: 14px; line-height: 1.2; }
   .ybs__err { color: #a12a2a; font-size: 13px; margin: 0 0 14px; }
 
   /* 2 — Ring builder (VRAI-style: 1. Setting → 2. Diamond → 3. Review) */
@@ -174,7 +174,7 @@
   .ybr__simg img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .ybr__simg img[hidden] { display: none; }
   .ybr__styles .ybr__set small { display: block; font-size: 11.5px; opacity: .55; margin-top: 3px; }
-  .ybr__sdesc { font-size: 13px; line-height: 1.5; opacity: .65; margin: 12px 0 0; min-height: 2.6em; }
+  .ybr__sdesc { font-size: 14px; line-height: 1.2; opacity: .82; margin: 12px 0 0; min-height: 2.6em; }
   .ybr__cta { display: grid; gap: 10px; margin-top: 8px; }
   .ybr__cta .ybs__btn { width: 100%; }
 
@@ -185,7 +185,7 @@
   .ybr__set:hover .ybr__img img { transform: scale(1.03); }
   .ybr__set .ybr__txt { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px 14px; font-size: 14px; }
   .ybr__set .ybr__txt small { opacity: .6; font-size: 13px; white-space: nowrap; }
-  .ybr__set .ybr__desc { display: block; padding: 0 14px 14px; font-size: 12.5px; line-height: 1.45; opacity: .6; margin-top: -6px; }
+  .ybr__set .ybr__desc { display: block; padding: 0 14px 14px; font-size: 12.5px; line-height: 1.2; opacity: .82; margin-top: -6px; }
   .ybr__metals { display: flex; flex-wrap: wrap; gap: 10px; }
   .ybr__metal { display: flex; align-items: center; gap: 9px; padding: 9px 14px 9px 10px; font-size: 13px; border-radius: 999px; }
   .ybr__dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); flex: none; }
@@ -212,7 +212,7 @@
   .ybr__shapebtn:hover { background: var(--soft); }
   .ybr__shapebtn[aria-pressed="true"] { background: var(--soft); box-shadow: inset 0 0 0 1px var(--ink); }
   .ybr__fsel select { -webkit-appearance: none; appearance: none; border: 0; background: transparent; font: inherit; font-size: 14px; color: inherit; padding: 4px 18px 4px 0; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 5px top 55%, right 1px top 55%; background-size: 4px 4px; background-repeat: no-repeat; }
-  .ybr__typeinfo { font-size: 13px; line-height: 1.5; opacity: .7; max-width: 70ch; margin: -6px 0 22px; }
+  .ybr__typeinfo { font-size: 14px; line-height: 1.2; opacity: .82; max-width: 70ch; margin: -6px 0 22px; }
   .ybr__stones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
   .ybr__stone { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; transition: border-color .2s; }
   .ybr__stone:hover { border-color: rgba(0,0,0,.35); }
