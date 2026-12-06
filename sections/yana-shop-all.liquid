@@ -356,7 +356,9 @@
         {%- if collection.products.size > 0 -%}
           <ul class="yshop__grid">
             {%- for product in collection.products -%}
-              {%- if yed -%}
+              {%- assign ychap = false -%}
+              {%- if yed and paginate.current_page == 1 and forloop.index0 < 11 -%}{%- assign ychap = true -%}{%- endif -%}
+              {%- if ychap -%}
                 {%- liquid
                   assign pos = forloop.index0 | modulo: 6
                   assign cyc = forloop.index0 | divided_by: 6
@@ -388,7 +390,7 @@
                   <li class="yed-t yed-t--b"><p>{{ ptexts[ib] | strip }}</p></li>
                 {%- endif -%}
               {%- endif -%}
-              <li class="ycard{% if yed %} ycard--p{{ pos }}{% endif %}">
+              <li class="ycard{% if ychap %} ycard--p{{ pos }}{% endif %}">
                 {%- if section.settings.show_fav -%}<button type="button" class="ycard__fav" data-yfav="{{ product.handle }}" aria-pressed="false" aria-label="{{ section.settings.fav_aria }}: {{ product.title | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>{%- endif -%}
                 {%- liquid
                   assign pics = product.media | where: 'media_type', 'image'
