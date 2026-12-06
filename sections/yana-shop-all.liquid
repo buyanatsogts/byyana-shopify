@@ -36,7 +36,7 @@
   .yshop__group > ul a { display: block; padding: 1px 0; opacity: .75; }
   .yshop__group > ul ul { padding-left: 14px; }
   .yshop__side a:hover { opacity: 1; }
-  .yshop__side .is-strong > a, .yshop__side .is-strong > span, .yshop__side a[aria-current] { font-weight: 600; opacity: 1; }
+  .yshop__side .is-strong > a, .yshop__side .is-strong > span, .yshop__side a[aria-current] { font-weight: 700; opacity: 1; }
   .yshop__tools { display: flex; align-items: baseline; gap: 18px; }
   .yshop__sort select { -webkit-appearance: none; appearance: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: uppercase; padding: 0 16px 2px 0; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 5px top 55%, right 1px top 55%; background-size: 4px 4px; background-repeat: no-repeat; }
   .yshop .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -54,7 +54,7 @@
   .yrange input:focus-visible::-webkit-slider-thumb { outline: 2px solid currentColor; outline-offset: 2px; }
   .yrange__vals { display: flex; justify-content: space-between; margin-top: 8px; letter-spacing: .06em; opacity: .8; }
   .yshop__head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 14px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-  .yshop__head h1 { margin: 0; font: inherit; font-weight: 600; }
+  .yshop__head h1 { margin: 0; font: inherit; font-weight: 700; }
   .yshop__count { opacity: .6; }
   .yshop__grid { display: grid; grid-template-columns: repeat({{ section.settings.columns }}, minmax(0, 1fr)); gap: 44px var(--gap); list-style: none; margin: 0; padding: 0; }
   .ycard__media { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--tile); }
@@ -90,7 +90,7 @@
   .ycard__price s { opacity: .45; margin-right: 6px; }
   .yshop__empty { padding: 60px 0; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .6; }
   .yshop__pages { display: flex; justify-content: center; gap: 18px; margin-top: 56px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-  .yshop__pages .current { font-weight: 600; }
+  .yshop__pages .current { font-weight: 700; }
   .yshop__pages a:hover { opacity: .6; }
 
   .ycard__mat { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .06em; text-transform: none; opacity: .6; }
@@ -113,10 +113,10 @@
     .yshop__side { position: static; max-height: none; overflow: visible; padding: 0; margin: 0; }
     .yshop__side summary { display: none; }  /* the floating Filter & Sort button opens the panel */
     .yshop__side summary::-webkit-details-marker { display: none; }
-    .yshop__side summary::after { content: '\2192'; font-weight: 600; }
+    .yshop__side summary::after { content: '\2192'; font-weight: 700; }
     /* Full-page category panel that slides in from the right */
-    .yshop__panelhead { position: fixed; top: 0; right: 0; left: 0; z-index: 1001; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 3.6vw, 52px); background: var(--bg); border-bottom: 1px solid rgba(0,0,0,.08); font-weight: 600; transform: translateX(100%); visibility: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s; }
-    .yshop__panelhead button { all: unset; cursor: pointer; font: inherit; font-weight: 600; letter-spacing: .07em; padding: 4px 0 4px 16px; }
+    .yshop__panelhead { position: fixed; top: 0; right: 0; left: 0; z-index: 1001; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 3.6vw, 52px); background: var(--bg); border-bottom: 1px solid rgba(0,0,0,.08); font-weight: 700; transform: translateX(100%); visibility: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s; }
+    .yshop__panelhead button { all: unset; cursor: pointer; font: inherit; font-weight: 700; letter-spacing: .07em; padding: 4px 0 4px 16px; }
     .yshop__side > ul { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; background: var(--bg); padding: 76px clamp(16px, 3.6vw, 52px) 48px; font-size: 14px; line-height: 1.7; transform: translateX(100%); visibility: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s; }
     .yshop__side.is-open > ul, .yshop__side.is-open .yshop__panelhead { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
     .yshop__side > ul .yshop__group { margin-bottom: 18px; }

@@ -39,8 +39,8 @@
   .yhead__logo--serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 30px; }
   .yhead__nav { display: flex; justify-content: space-between; gap: 20px; font-size: {{ section.settings.menu_size }}px; letter-spacing: .08em; text-transform: uppercase; }
   .yhead__nav a { opacity: .78; transition: opacity .2s; white-space: nowrap; }
-  .yhead__nav a:hover, .yhead__nav a[aria-current] { opacity: 1; font-weight: 600; }
-  .yhead__cart { font-weight: 600; opacity: 1 !important; }
+  .yhead__nav a:hover, .yhead__nav a[aria-current] { opacity: 1; font-weight: 700; }
+  .yhead__cart { font-weight: 700; opacity: 1 !important; }
 
 
   /* Dropdown panels (desktop) */
@@ -49,11 +49,11 @@
   .yhead__item > a { display: inline-block; padding: 6px 0; }
   .yhead__panel { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; background: var(--bg); border-top: 1px solid rgba(0,0,0,.08); border-bottom: 1px solid rgba(0,0,0,.08); padding: 28px clamp(16px, 3.6vw, 52px) 36px; display: grid; grid-template-columns: var(--side) 1fr 1fr minmax(180px, 22vw); column-gap: var(--gap); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .2s, transform .2s, visibility 0s linear .2s; text-transform: uppercase; letter-spacing: .08em; font-size: {{ section.settings.menu_size }}px; }
   .yhead__item:focus-within > .yhead__panel, .yhead__item.is-open > .yhead__panel { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
-  .yhead__panel h3 { margin: 0 0 12px; font: inherit; font-weight: 600; }
+  .yhead__panel h3 { margin: 0 0 12px; font: inherit; font-weight: 700; }
   .yhead__panel ul { list-style: none; margin: 0; padding: 0; }
   .yhead__panel li a { display: block; padding: 3px 0; opacity: .75; white-space: normal; }
   .yhead__panel li a:hover { opacity: 1; }
-  .yhead__panel .yhead__all { font-weight: 600; opacity: 1; margin-top: 10px; }
+  .yhead__panel .yhead__all { font-weight: 700; opacity: 1; margin-top: 10px; }
   .yhead__nav { align-items: center; }
   /* moving between menu items swaps panels instantly, without fading */
   .yhead.has-open .yhead__panel { transition: none; }
@@ -68,7 +68,7 @@
   .yfav.is-open { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.2,.7,.2,1); box-shadow: -10px 0 40px rgba(0,0,0,.08); }
   .yfav__veil { position: fixed; inset: 0; z-index: 1003; background: rgba(0,0,0,.18); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s linear .3s; }
   .yfav.is-open + .yfav__veil { opacity: 1; visibility: visible; transition: opacity .3s; }
-  .yfav__top { position: sticky; top: 0; background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 22px 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .yfav__top { position: sticky; top: 0; background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 22px 0 18px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .yfav .yhead__x svg { width: 22px; height: 22px; }
   .yfav__list { list-style: none; margin: 0; padding: 0; }
   .yfav__item { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid rgba(0,0,0,.08); }
@@ -79,7 +79,7 @@
   .yfav__rm { all: unset; cursor: pointer; opacity: .5; font-size: 18px; line-height: 1; padding: 2px 4px; }
   .yfav__rm:hover { opacity: 1; }
   .yfav__empty { opacity: .6; padding: 20px 0; margin: 0; }
-  .yfav__more { display: inline-block; margin-top: 20px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+  .yfav__more { display: inline-block; margin-top: 20px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
   html.yfav-lock, html.yfav-lock body { overflow: hidden; }
   .yhead__menubtn, .yhead__sub { display: none; }
   @media (max-width: 749px) {
@@ -120,7 +120,7 @@
     .yhead__sub h2 { margin: 6px 0 20px; font: inherit; font-size: 22px; }
     .yhead__sub ul { list-style: none; margin: 0; padding: 0; }
     .yhead__sub li a { display: block; padding: 9px 0; }
-    .yhead__sub .yhead__all { font-weight: 600; margin-bottom: 8px; }
+    .yhead__sub .yhead__all { font-weight: 700; margin-bottom: 8px; }
     .yhead__sub .yhead__subdisc { margin-top: 28px; }
     .yhead__sub .yhead__subdisc a { color: rgba(0,0,0,.55); }
     html.yhead-lock, html.yhead-lock body { overflow: hidden; }

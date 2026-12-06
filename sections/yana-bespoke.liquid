@@ -25,14 +25,14 @@
   /* The page's own title + text are replaced by this section */
   main [id$="__main"] { display: none; }
   #YanaBespoke-{{ section.id }} { --ink: #1c1c1c; --bg: #fff; --line: rgba(0,0,0,.12); --soft: #f5f3f0; --pad: clamp(16px, 3.6vw, 52px);
-    font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); background: var(--bg); letter-spacing: -0.012em;}
+    font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); background: var(--bg); letter-spacing: -0.005em;}
   #YanaBespoke-{{ section.id }} * { box-sizing: border-box; }
   .ybs a { color: inherit; }
   .ybs__label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; margin: 0 0 14px; }
   .ybs__h { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(30px, 4vw, 52px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.01em; }
   .ybs__h2 { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(26px, 3vw, 38px); line-height: 1.1; margin: 0 0 14px; }
   .ybs__lead { font-size: 16px; line-height: 1.6; max-width: 58ch; margin: 0; opacity: .85; }
-  .ybs__btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px; background: var(--ink); color: var(--bg); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; transition: opacity .2s; text-align: center; }
+  .ybs__btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px; background: var(--ink); color: var(--bg); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; transition: opacity .2s; text-align: center; }
   .ybs__btn:hover { opacity: .85; }
   .ybs__btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
   .ybs__btn[disabled] { opacity: .35; pointer-events: none; }
@@ -64,10 +64,10 @@
   .ybw__img { order: 2; aspect-ratio: 1 / 1; max-height: 74vh; background: #f7f5f6; overflow: hidden; justify-self: center; width: 100%; }
   .ybw__img img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .ybw__txt { order: 1; padding-bottom: 8px; }
-  .ybw__t { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin: 0 0 18px; }
+  .ybw__t { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 18px; }
   .ybw__p { font-size: 14px; line-height: 1.7; opacity: .82; max-width: 46ch; }
   .ybw__p p { margin: 0 0 14px; }
-  .ybw__p strong { font-weight: 600; opacity: 1; }
+  .ybw__p strong { font-weight: 700; opacity: 1; }
   .ybw__bar { margin: 30px var(--pad) 0; height: 1px; background: var(--line); position: relative; }
   .ybw__bar span { position: absolute; left: 0; top: -0.5px; height: 2px; background: var(--ink); transition: width .4s, left .4s; }
   .ybs__cards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 20px); }
@@ -88,19 +88,19 @@
   .ybs__steps { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: s; }
   .ybs__steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
   .ybs__steps li::before { content: '0' counter(s); font-size: 11px; letter-spacing: .1em; opacity: .5; padding-top: 3px; }
-  .ybs__steps b { display: block; font-weight: 600; margin-bottom: 2px; }
+  .ybs__steps b { display: block; font-weight: 700; margin-bottom: 2px; }
   .ybs__form { background: var(--soft); padding: clamp(22px, 3vw, 40px); }
   .ybs__fstep { display: none; }
   .ybs__fstep.is-on { display: block; }
   .ybs__fhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
   .ybs__fhead span:last-child { opacity: .5; }
-  .ybs__q { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+  .ybs__q { font-size: 15px; font-weight: 700; margin: 0 0 12px; }
   .ybs__q + .ybs__chips, .ybs__q + .ybs__choices { margin-bottom: 26px; }
   .ybs__choices { display: grid; gap: 10px; }
   .ybs__choice { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; background: var(--bg); border: 1px solid transparent; cursor: pointer; transition: border-color .2s; }
   .ybs__choice:hover { border-color: var(--line); }
   .ybs__choice input { margin: 3px 0 0; accent-color: var(--ink); }
-  .ybs__choice b { display: block; font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+  .ybs__choice b { display: block; font-weight: 700; font-size: 15px; margin-bottom: 3px; }
   .ybs__choice small { font-size: 13px; opacity: .65; line-height: 1.45; }
   .ybs__choice:has(input:checked) { border-color: var(--ink); }
   .ybs__chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -131,7 +131,7 @@
   .ybr__steps button span { display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: none; opacity: .8; margin-top: 4px; min-height: 1.2em; }
   .ybr__steps button[aria-current="step"] { opacity: 1; border-color: var(--ink); }
   .ybr__steps button[disabled] { cursor: default; }
-  .ybr__h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin: 0 0 16px; }
+  .ybr__h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 16px; }
   .ybs__opt { all: unset; box-sizing: border-box; cursor: pointer; display: block; border: 1px solid var(--line); background: var(--bg); transition: border-color .2s; }
   .ybs__opt:hover { border-color: rgba(0,0,0,.4); }
   .ybs__opt[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
@@ -153,9 +153,9 @@
   .ybr__hint svg { width: 16px; height: 16px; }
   .ybr__ptitle { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 22px; }
   .ybr__ptitle .ybr__name { margin: 0; }
-  .ybr__ptitle strong { font-size: 20px; font-weight: 600; white-space: nowrap; }
+  .ybr__ptitle strong { font-size: 20px; font-weight: 700; white-space: nowrap; }
   .ybr__olabel { font-size: 14px; margin: 0 0 10px; }
-  .ybr__olabel b { font-weight: 600; opacity: .6; margin-left: 4px; }
+  .ybr__olabel b { font-weight: 700; opacity: .6; margin-left: 4px; }
   .ybr__ogroup { margin-bottom: 26px; }
   .ybr__shapes--big { gap: 8px; }
   .ybr__shapes--big .ybr__shapebtn { width: 52px; height: 52px; border-radius: 0; border: 1px solid var(--line); background: #f6f6f4; }
@@ -194,18 +194,18 @@
   .ybr__dot--rose { background: linear-gradient(135deg, #f3c9b4, #c98a6c); }
   .ybr__bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
   .ybr__bar .ybr__sel { font-size: 14px; }
-  .ybr__bar .ybr__sel strong { font-weight: 600; margin-left: 6px; }
+  .ybr__bar .ybr__sel strong { font-weight: 700; margin-left: 6px; }
 
   /* step 2 — like a diamond inventory */
   .ybr__dhero { text-align: center; margin: 6px 0 30px; }
   .ybr__dcut { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 4px; }
-  .ybr__dtitle { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: .06em; text-transform: uppercase; font-weight: 600; margin: 0 0 12px; }
+  .ybr__dtitle { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: .06em; text-transform: uppercase; font-weight: 700; margin: 0 0 12px; }
   .ybr__appt { all: unset; cursor: pointer; font-size: 14px; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
   .ybr__fbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 26px; }
   .ybr__fbar > * { padding: 0 22px; border-left: 1px solid var(--line); }
   .ybr__fbar > :first-child { padding-left: 0; border-left: 0; }
   .ybr__flabel { display: block; font-size: 12px; opacity: .6; margin-bottom: 8px; }
-  .ybr__flabel b { font-weight: 600; opacity: 1; color: var(--ink); margin-left: 4px; }
+  .ybr__flabel b { font-weight: 700; opacity: 1; color: var(--ink); margin-left: 4px; }
   .ybr__shapes { display: flex; gap: 4px; flex-wrap: wrap; }
   .ybr__shapebtn { all: unset; cursor: pointer; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
   .ybr__shapebtn svg { width: 22px; height: 22px; }
@@ -221,7 +221,7 @@
   .ybr__stone:hover .ybr__img img { transform: scale(1.05); }
   .ybr__stone .ybr__st { padding: 14px 14px 12px; border-bottom: 1px solid var(--line); }
   .ybr__stone .ybr__st span { display: block; font-size: 14px; }
-  .ybr__stone .ybr__st strong { display: block; font-weight: 600; font-size: 14px; margin-top: 2px; }
+  .ybr__stone .ybr__st strong { display: block; font-weight: 700; font-size: 14px; margin-top: 2px; }
   .ybr__stone .ybr__meta { display: flex; gap: 14px; flex-wrap: wrap; padding: 12px 14px; font-size: 12.5px; }
   .ybr__stone .ybr__meta span { opacity: .55; margin-right: 4px; }
   .ybr__stone .ybr__add { all: unset; box-sizing: border-box; cursor: pointer; margin: 0 14px 14px; padding: 11px; text-align: center; border: 1px solid var(--ink); font-size: 13px; transition: background .2s, color .2s; }
@@ -246,7 +246,7 @@
   .ybr__lines button { all: unset; cursor: pointer; margin-left: auto; font-size: 12px; text-decoration: underline; opacity: .6; }
   .ybr__total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 22px; }
   .ybr__total span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-  .ybr__total strong { font-size: 24px; font-weight: 600; }
+  .ybr__total strong { font-size: 24px; font-weight: 700; }
   .ybr__sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
   .ybr__size { min-width: 44px; padding: 10px 8px; text-align: center; font-size: 13px; }
   .ybr__size--wide { padding: 10px 14px; }
