@@ -139,7 +139,10 @@
   .ybr__sw--white { background: linear-gradient(135deg, #f2f2f0, #c4c4c4); color: #555; text-shadow: none; }
   .ybr__sw--rose { background: linear-gradient(135deg, #efc3ad, #c98a6c); }
   .ybr__styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .ybr__styles .ybr__set { padding: 12px 10px; text-align: center; font-size: 13px; }
+  .ybr__styles .ybr__set { padding: 0 0 11px; text-align: center; font-size: 13px; overflow: hidden; }
+  .ybr__simg { display: block; aspect-ratio: 4 / 3; background: #f3f3f1; margin-bottom: 9px; }
+  .ybr__simg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ybr__simg img[hidden] { display: none; }
   .ybr__styles .ybr__set small { display: block; font-size: 11.5px; opacity: .55; margin-top: 3px; }
   .ybr__sdesc { font-size: 13px; line-height: 1.5; opacity: .65; margin: 12px 0 0; min-height: 2.6em; }
   .ybr__cta { display: grid; gap: 10px; margin-top: 8px; }
@@ -249,7 +252,9 @@
     .ybr__fbar > * { padding: 0 14px 0 0; border-left: 0; }
     .ybr__fshape { width: 100%; }
     .ybr__bar .ybs__btn { width: 100%; }
-    .ybr__styles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ybr__styles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .ybr__styles .ybr__set { font-size: 12px; }
+    .ybr__styles .ybr__set small { font-size: 10.5px; }
     .ybr__hint { display: none; }
     .ybr__shapes--big .ybr__shapebtn { width: 46px; height: 46px; }
   }
@@ -402,6 +407,7 @@
         <div class="ybr__styles">
           {%- for block in section.blocks -%}
             <button type="button" class="ybs__opt ybr__set" data-yset="{{ block.settings.style | escape }}" data-ymodel="{{ block.settings.model | default: 'solitaire' }}" data-ydesc="{{ block.settings.description | escape }}" aria-pressed="false" {{ block.shopify_attributes }}>
+              <span class="ybr__simg"><img data-ysthumb alt="" width="240" height="180" hidden></span>
               <span class="ybr__txt-l">{{ block.settings.label | default: block.settings.style }}</span><small data-yfrom="{{ block.settings.style | escape }}"></small>
             </button>
           {%- endfor -%}
@@ -661,6 +667,33 @@
   function syncViewer() {
     if (!V) return; var st = viewerState(), k = JSON.stringify(st);
     if (k !== lastVS) { lastVS = k; V.update(st); }
+    queueThumbs();
+  }
+  // small live pictures of every setting style in the chosen shape + metal
+  var TV = null, thumbKey = '', thumbTimer = 0, thumbBusy = false;
+  function queueThumbs() { clearTimeout(thumbTimer); thumbTimer = setTimeout(drawThumbs, 250); }
+  function drawThumbs() {
+    if (!window.YanaRing3D) return;
+    var key = S.shape + '|' + S.metal;
+    if (key === thumbKey) return;
+    if (thumbBusy) { queueThumbs(); return; }
+    thumbBusy = true; thumbKey = key;
+    try {
+      if (!TV) TV = window.YanaRing3D.create(document.createElement('div'), { width: 360, height: 270, quality: 'high',
+        stoneImage: function (shape) { var s = D.shapes.filter(function (x) { return x.name.toLowerCase() === shape; })[0]; return s ? s.img : null; } });
+    } catch (e) { thumbBusy = false; return; }
+    var btns = [].slice.call(setBtns).filter(function (x) { return !x.hidden; });
+    // build every style once so all stone photos (incl. side stones) start loading, then draw
+    btns.forEach(function (btn) { TV.update({ style: btn.getAttribute('data-ymodel'), metal: S.metal, shape: S.shape, carat: 1.25 }); });
+    TV.ready().then(function () {
+      btns.forEach(function (btn) {
+        TV.update({ style: btn.getAttribute('data-ymodel'), metal: S.metal, shape: S.shape, carat: 1.25 });
+        TV.view('hero', 47);
+        var im = btn.querySelector('[data-ysthumb]'); if (im) { im.src = TV.snapshot(); im.hidden = false; }
+      });
+      thumbBusy = false;
+      if (S.shape + '|' + S.metal !== thumbKey) queueThumbs();
+    }, function () { thumbBusy = false; });
   }
 
   // navigation
