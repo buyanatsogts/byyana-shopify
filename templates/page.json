@@ -56,35 +56,48 @@
     "yana_bespoke": {
       "type": "yana-bespoke",
       "blocks": {
-        "set_eternity": {
+        "set_solitaire": {
           "type": "setting",
           "settings": {
-            "style": "Eternity Band",
-            "label": "Eternity Band",
-            "product": "eternity-band-ring"
+            "style": "Classic Solitaire",
+            "label": "Classic Solitaire",
+            "asset": "yana-setting-solitaire.jpg",
+            "description": "A single stone on a slim band. Timeless."
           }
         },
-        "set_signet": {
+        "set_pave": {
           "type": "setting",
           "settings": {
-            "style": "Pinky Signet",
-            "label": "Signet",
-            "product": "pinky-signet-ring"
+            "style": "Pavé",
+            "label": "Pavé",
+            "asset": "yana-setting-pave.jpg",
+            "description": "Small diamonds set along the band."
           }
         },
-        "set_agatha": {
+        "set_halo": {
           "type": "setting",
           "settings": {
-            "style": "Agatha",
-            "label": "Agatha",
-            "product": "agatha"
+            "style": "Halo",
+            "label": "Halo",
+            "asset": "yana-setting-halo.jpg",
+            "description": "A ring of small stones around the centre stone."
+          }
+        },
+        "set_bridal": {
+          "type": "setting",
+          "settings": {
+            "style": "Bridal Set",
+            "label": "Bridal Set",
+            "asset": "yana-setting-bridal.jpg",
+            "description": "Solitaire with a matching pavé wedding band."
           }
         }
       },
       "block_order": [
-        "set_eternity",
-        "set_signet",
-        "set_agatha"
+        "set_solitaire",
+        "set_pave",
+        "set_halo",
+        "set_bridal"
       ],
       "settings": {
         "page_handle": "bespoke",
