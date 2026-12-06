@@ -40,6 +40,36 @@
 
   /* Intro + two entry cards */
   .ybs__intro { padding: 56px var(--pad) 40px; display: grid; grid-template-columns: 1fr; gap: 36px; }
+  .ybs__hero { text-align: center; padding: clamp(72px, 11vw, 150px) var(--pad) clamp(64px, 9vw, 120px); border-bottom: 1px solid var(--line); }
+  .ybs__hero .ybs__label { margin-bottom: 22px; }
+  .ybs__heroh { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; font-size: clamp(26px, 3.4vw, 46px); line-height: 1.25; margin: 0 auto 22px; max-width: 30ch; }
+  .ybs__herop { font-size: 15px; line-height: 1.65; opacity: .75; max-width: 52ch; margin: 0 auto 34px; }
+  .ybs__herobtns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .ybs__herobtns .ybs__btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--bg); min-width: 220px; }
+  .ybs__btn--ghost { background: transparent !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--ink); }
+  .ybs__btn--ghost:hover { background: var(--ink) !important; color: var(--bg) !important; }
+  /* previous work slideshow */
+  .ybw { padding: clamp(56px, 7vw, 100px) 0 clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+  .ybw__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 0 var(--pad) 28px; }
+  .ybw__h { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.8vw, 38px); margin: 0; }
+  .ybw__nav { display: flex; align-items: center; gap: 10px; }
+  .ybw__count { font-size: 12px; letter-spacing: .12em; margin-right: 10px; opacity: .65; font-variant-numeric: tabular-nums; }
+  .ybw__arrow { all: unset; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s; }
+  .ybw__arrow:hover { border-color: var(--ink); }
+  .ybw__arrow[disabled] { opacity: .3; cursor: default; }
+  .ybw__arrow svg { width: 18px; height: 18px; }
+  .ybw__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; outline: none; }
+  .ybw__track::-webkit-scrollbar { display: none; }
+  .ybw__slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 72px); align-items: end; padding: 0 var(--pad); box-sizing: border-box; }
+  .ybw__img { order: 2; aspect-ratio: 1 / 1; max-height: 74vh; background: #f7f5f6; overflow: hidden; justify-self: center; width: 100%; }
+  .ybw__img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .ybw__txt { order: 1; padding-bottom: 8px; }
+  .ybw__t { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; margin: 0 0 18px; }
+  .ybw__p { font-size: 14px; line-height: 1.7; opacity: .82; max-width: 46ch; }
+  .ybw__p p { margin: 0 0 14px; }
+  .ybw__p strong { font-weight: 600; opacity: 1; }
+  .ybw__bar { margin: 30px var(--pad) 0; height: 1px; background: var(--line); position: relative; }
+  .ybw__bar span { position: absolute; left: 0; top: -0.5px; height: 2px; background: var(--ink); transition: width .4s, left .4s; }
   .ybs__cards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 20px); }
   .ybs__card { position: relative; display: block; text-decoration: none; }
   .ybs__cardimg { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--soft); }
@@ -245,6 +275,10 @@
   @media (max-width: 749px) {
     .ybs__intro { padding-top: 32px; }
     .ybs__cards { grid-template-columns: 1fr; gap: 28px; }
+    .ybw__head { align-items: flex-start; flex-direction: column; gap: 18px; }
+    .ybw__slide { grid-template-columns: 1fr; gap: 22px; }
+    .ybw__img { order: 1; max-height: none; }
+    .ybw__txt { order: 2; }
     .ybs__block { padding: 52px var(--pad); }
     .ybs__two { grid-template-columns: 1fr; }
     .ybr__steps { gap: 14px; font-size: 11px; letter-spacing: .08em; }
@@ -263,24 +297,52 @@
 
 <div class="ybs" id="YanaBespoke-{{ section.id }}">
 
-  {%- comment -%} Intro with the two ways in {%- endcomment -%}
-  <div class="ybs__intro">
-    <div>
-      <p class="ybs__label">{{ section.settings.eyebrow }}</p>
-      <h1 class="ybs__h">{{ section.settings.title }}</h1>
-      <p class="ybs__lead">{{ section.settings.intro }}</p>
-    </div>
-    <div class="ybs__cards">
-      <a class="ybs__card" href="#custom-design">
-        <span class="ybs__cardimg">{%- if section.settings.custom_image != blank -%}{{ section.settings.custom_image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '600, 900, 1400', sizes: '(min-width: 750px) 50vw, 100vw', alt: section.settings.custom_title }}{%- endif -%}</span>
-        <span class="ybs__cardtxt"><span style="all:unset"><span class="ybs__num">01</span><h3>{{ section.settings.custom_title }}</h3><p>{{ section.settings.custom_short }}</p></span><span>{{ section.settings.custom_cta }}</span></span>
-      </a>
-      <a class="ybs__card" href="#ring-builder">
-        <span class="ybs__cardimg">{%- if section.settings.ring_image != blank -%}{{ section.settings.ring_image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '600, 900, 1400', sizes: '(min-width: 750px) 50vw, 100vw', alt: section.settings.ring_title }}{%- endif -%}</span>
-        <span class="ybs__cardtxt"><span style="all:unset"><span class="ybs__num">02</span><h3>{{ section.settings.ring_title }}</h3><p>{{ section.settings.ring_short }}</p></span><span>{{ section.settings.ring_cta }}</span></span>
-      </a>
+  {%- comment -%} Hero: text only, centred {%- endcomment -%}
+  <div class="ybs__hero">
+    <p class="ybs__label">{{ section.settings.eyebrow }}</p>
+    <h1 class="ybs__heroh">{{ section.settings.title }}</h1>
+    <p class="ybs__herop">{{ section.settings.intro }}</p>
+    <div class="ybs__herobtns">
+      <a class="ybs__btn" href="#custom-design">{{ section.settings.custom_cta }}</a>
+      <a class="ybs__btn ybs__btn--ghost" href="#ring-builder">{{ section.settings.ring_cta }}</a>
     </div>
   </div>
+
+  {%- comment -%} Previous work slideshow {%- endcomment -%}
+  {%- assign works = section.blocks | where: 'type', 'work' -%}
+  {%- if works.size > 0 -%}
+  <section class="ybw" data-ywork aria-roledescription="carousel" aria-label="{{ section.settings.work_heading | escape }}">
+    <div class="ybw__head">
+      <div>
+        <p class="ybs__label">{{ section.settings.work_eyebrow }}</p>
+        <h2 class="ybw__h">{{ section.settings.work_heading }}</h2>
+      </div>
+      <div class="ybw__nav">
+        <span class="ybw__count"><span data-ywcur>01</span> / {{ works.size | prepend: '0' | slice: -2, 2 }}</span>
+        <button type="button" class="ybw__arrow" data-ywprev aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="ybw__arrow" data-ywnext aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="ybw__track" data-ywtrack tabindex="0">
+      {%- for block in works -%}
+        <article class="ybw__slide" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ works.size }}" {{ block.shopify_attributes }}>
+          <div class="ybw__img">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 58vw, 100vw', alt: block.settings.title }}
+            {%- elsif block.settings.asset != blank -%}
+              <img src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy" width="1200" height="1200">
+            {%- endif -%}
+          </div>
+          <div class="ybw__txt">
+            <h3 class="ybw__t">{{ block.settings.title }}</h3>
+            <div class="ybw__p">{{ block.settings.text }}</div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    <div class="ybw__bar"><span data-ywbar></span></div>
+  </section>
+  {%- endif -%}
 
   {%- comment -%} 1 — Custom design: new design, or from your own materials {%- endcomment -%}
   <section class="ybs__block" id="custom-design">
@@ -405,7 +467,7 @@
       <div class="ybr__ogroup">
         <p class="ybr__olabel">{{ section.settings.pick_setting }}:<b data-ystylename2></b></p>
         <div class="ybr__styles">
-          {%- for block in section.blocks -%}
+          {%- for block in section.blocks -%}{%- if block.type != 'setting' -%}{%- continue -%}{%- endif -%}
             <button type="button" class="ybs__opt ybr__set" data-yset="{{ block.settings.style | escape }}" data-ymodel="{{ block.settings.model | default: 'solitaire' }}" data-ydesc="{{ block.settings.description | escape }}" aria-pressed="false" {{ block.shopify_attributes }}>
               <span class="ybr__simg"><img data-ysthumb alt="" width="240" height="180" hidden></span>
               <span class="ybr__txt-l">{{ block.settings.label | default: block.settings.style }}</span><small data-yfrom="{{ block.settings.style | escape }}"></small>
@@ -501,6 +563,21 @@
     {%- liquid
       assign shape_list = section.settings.shapes | split: ','
     -%}
+    <script>
+    (function () {
+      var w = document.querySelector('#YanaBespoke-{{ section.id }} [data-ywork]'); if (!w) return;
+      var tr = w.querySelector('[data-ywtrack]'), sl = tr.children, n = sl.length;
+      var cur = w.querySelector('[data-ywcur]'), bar = w.querySelector('[data-ywbar]'), pv = w.querySelector('[data-ywprev]'), nx = w.querySelector('[data-ywnext]');
+      function idx() { return Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); }
+      function go(i) { i = (i + n) % n; tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' }); }
+      function upd() { var i = Math.min(n - 1, Math.max(0, idx())); cur.textContent = ('0' + (i + 1)).slice(-2); bar.style.width = (100 / n) + '%'; bar.style.left = (i * 100 / n) + '%'; }
+      pv.addEventListener('click', function () { go(idx() - 1); });
+      nx.addEventListener('click', function () { go(idx() + 1); });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
+      var t; tr.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(upd, 60); }, { passive: true });
+      window.addEventListener('resize', upd); upd();
+    })();
+    </script>
     <script src="{{ 'yana-ring-3d.js' | asset_url }}" defer></script>
     <script type="application/json" data-ydata>
       {
@@ -816,11 +893,15 @@
     { "type": "image_picker", "id": "custom_image", "label": "Card 1 image" },
     { "type": "text", "id": "custom_title", "label": "Card 1 title", "default": "Custom design" },
     { "type": "text", "id": "custom_short", "label": "Card 1 text", "default": "A completely new piece, or one made from your own gold, silver and stones." },
-    { "type": "text", "id": "custom_cta", "label": "Card 1 link", "default": "Start your design" },
+    { "type": "text", "id": "custom_cta", "label": "Button 1", "default": "Start your design" },
     { "type": "image_picker", "id": "ring_image", "label": "Card 2 image" },
     { "type": "text", "id": "ring_title", "label": "Card 2 title", "default": "Engagement rings" },
     { "type": "text", "id": "ring_short", "label": "Card 2 text", "default": "Choose a setting, metal and stone and see the price as you go." },
-    { "type": "text", "id": "ring_cta", "label": "Card 2 link", "default": "Design your ring" },
+    { "type": "text", "id": "ring_cta", "label": "Button 2", "default": "Design an engagement ring" },
+
+    { "type": "header", "content": "Previous work slideshow" },
+    { "type": "text", "id": "work_eyebrow", "label": "Small title", "default": "Previous work" },
+    { "type": "text", "id": "work_heading", "label": "Heading", "default": "Pieces we made for our clients" },
 
     { "type": "header", "content": "1 · Custom design" },
     { "type": "text", "id": "custom_heading", "label": "Heading", "default": "Something entirely yours" },
@@ -934,6 +1015,16 @@
     { "type": "text", "id": "trust3", "label": "Note 3", "default": "Personal consultation in the studio or by video call" }
   ],
   "blocks": [
+    {
+      "type": "work",
+      "name": "Previous work slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "asset", "label": "Or theme asset file name", "info": "Used when no photo is chosen." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Bespoke piece" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell the story of this piece.</p>" }
+      ]
+    },
     {
       "type": "setting",
       "name": "Ring setting",

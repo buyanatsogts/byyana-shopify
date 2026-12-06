@@ -56,6 +56,70 @@
     "yana_bespoke": {
       "type": "yana-bespoke",
       "blocks": {
+        "work_bracelet": {
+          "type": "work",
+          "settings": {
+            "asset": "yana-work-bracelet.jpg",
+            "title": "Commissioned Bracelet",
+            "text": "<p>An <strong>18k gold</strong> bracelet shaped as a flowing wave, catching light from every angle. A polished gold crest <strong>with diamonds</strong> echoes sunlight on water. Smooth, tactile curves sit comfortably on the wrist; precisely set stones add subtle, lively brilliance.</p><p>The warm gold and cool diamonds suggest warmth and fresh sea air. Crafted to the client’s brief, the wave motif signifies continuity and resilience; the sparkle evokes joy and memory. Contemporary yet timeless, wearable daily or for special moments.</p>"
+          }
+        },
+        "work_jade_ring": {
+          "type": "work",
+          "settings": {
+            "asset": "yana-work-jade-ring.jpg",
+            "title": "Jade Engagement Ring",
+            "text": "<p>A one-of-a-kind symbol of love, tradition, and artistry.</p><p>This bespoke engagement ring features a rich <strong>jade centerpiece</strong>, paired with a delicately sculpted <strong>3D silver flower</strong> and intricate <strong>hand engraving</strong>. The design merges timeless symbolism with modern craftsmanship — creating a piece as unique as the love it represents.</p><p>A meaningful expression of connection, culture, and commitment.</p>"
+          }
+        },
+        "work_phi_ring": {
+          "type": "work",
+          "settings": {
+            "asset": "yana-work-phi-ring.jpg",
+            "title": "Gold Phi Ring",
+            "text": "<p>Crafted in <strong>14k recycled gold</strong>, this piece was custom-made by our client as a heartfelt gift for someone they love.</p><p>Sustainably made and deeply personal — a beautiful way to celebrate connection, intention, and lasting memories.</p><p><strong>Jewelry with purpose. Designed to be treasured.</strong></p>"
+          }
+        },
+        "work_aquamarine": {
+          "type": "work",
+          "settings": {
+            "asset": "yana-work-aquamarine.jpg",
+            "title": "Aquamarine Ring",
+            "text": "<p>This refined ring features a luminous <strong>aquamarine</strong>, set in <strong>18k white gold</strong> and framed by sparkling <strong>diamonds</strong>. The cool tones and clean lines offer a modern yet timeless feel — perfect for marking a meaningful moment or simply celebrating personal style.</p>"
+          }
+        },
+        "work_heirloom_emerald": {
+          "type": "work",
+          "settings": {
+            "asset": "yana-work-heirloom-emerald.jpg",
+            "title": "Heirloom Transformation",
+            "text": "<p>Our client’s grandmother’s cherished gold ring was lovingly reimagined into this stunning new piece — set in her original gold and adorned with a breathtaking <strong>5ct emerald</strong>.</p><p>This is what we love most: turning memories into wearable beauty.</p><p><strong>Heirlooms redesigned. Stories continued.</strong></p>"
+          }
+        },
+        "work_jade_earrings": {
+          "type": "work",
+          "settings": {
+            "asset": "yana-work-jade-earrings.jpg",
+            "title": "Jade Diamond Earrings",
+            "text": "<p>We transformed a <strong>studded jade earring</strong> into these elegant <strong>hanging earrings</strong>, set in <strong>18k yellow gold</strong> and accented with <strong>brilliant diamonds</strong>.</p><p>What was once tucked away is now reimagined into a timeless pair that moves with light and meaning.</p><p><strong>Jewelry with legacy. Reinvented for now.</strong></p>"
+          }
+        },
+        "work_emerald_ring": {
+          "type": "work",
+          "settings": {
+            "asset": "yana-work-emerald-ring.jpg",
+            "title": "Emerald Engagement Ring",
+            "text": "<p>A bold yet timeless expression of love.</p><p>This modern engagement ring features a striking <strong>Zambian emerald</strong>, set in <strong>14k recycled white gold</strong>. The minimalist bezel setting highlights the natural beauty and vivid green color of the emerald — a stone symbolizing renewal, love, and inner strength.</p>"
+          }
+        },
+        "work_pinky_pave": {
+          "type": "work",
+          "settings": {
+            "asset": "yana-work-pinky-pave.jpg",
+            "title": "The Pinky Pavé Ring",
+            "text": "<p>We transformed a beloved heirloom pendant into a bespoke <strong>pavé pinky ring</strong> — a piece that carries its history into a new chapter. Crafted in durable <strong>18k white gold</strong>, we fused vintage earth-mined diamonds from the original piece with <strong>100 lab-grown diamonds</strong> and a vibrant <strong>emerald</strong> for a meaningful, modern finish.</p>"
+          }
+        },
         "set_sol": {
           "type": "setting",
           "settings": {
@@ -112,6 +176,14 @@
         }
       },
       "block_order": [
+        "work_bracelet",
+        "work_jade_ring",
+        "work_phi_ring",
+        "work_aquamarine",
+        "work_heirloom_emerald",
+        "work_jade_earrings",
+        "work_emerald_ring",
+        "work_pinky_pave",
         "set_sol",
         "set_hha",
         "set_bez",
@@ -120,9 +192,7 @@
         "set_tem"
       ],
       "settings": {
-        "page_handle": "bespoke",
-        "custom_image": "shopify://shop_images/044_p_DLRmNRDI_Ak.jpg",
-        "ring_image": "shopify://shop_images/011_p_DTOwXxFiKH.jpg"
+        "page_handle": "bespoke"
       }
     }
   },
