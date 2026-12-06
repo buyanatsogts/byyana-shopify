@@ -176,6 +176,7 @@
         }
       },
       "block_order": [
+        "work_pinky_pave",
         "work_bracelet",
         "work_jade_ring",
         "work_phi_ring",
@@ -183,7 +184,6 @@
         "work_heirloom_emerald",
         "work_jade_earrings",
         "work_emerald_ring",
-        "work_pinky_pave",
         "set_sol",
         "set_hha",
         "set_bez",
