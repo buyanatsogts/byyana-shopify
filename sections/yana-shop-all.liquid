@@ -357,7 +357,7 @@
           <ul class="yshop__grid">
             {%- for product in collection.products -%}
               {%- assign ychap = false -%}
-              {%- if yed and paginate.current_page == 1 and forloop.index0 < 10 -%}{%- assign ychap = true -%}{%- endif -%}
+              {%- if yed and paginate.current_page == 1 and forloop.index0 < 5 -%}{%- assign ychap = true -%}{%- endif -%}
               {%- if ychap -%}
                 {%- liquid
                   assign pos = forloop.index0 | modulo: 5
@@ -379,13 +379,13 @@
                   assign cpics = product.media | where: 'media_type', 'image'
                 -%}
                 {%- if pos == 0 -%}
-                  <li class="yed-h"><h2>{{ ptitles[ia] | strip }}</h2><a href="{{ plinks[ia] | strip | default: collection.url }}">{{ section.settings.ed_shop_label | default: 'Shop now' }}</a></li>
+                  <li class="yed-h"><h2>{{ ptitles[ia] | strip }}</h2>{%- if section.settings.ed_show_shop -%}<a href="{{ plinks[ia] | strip | default: collection.url }}">{{ section.settings.ed_shop_label | default: 'Shop now' }}</a>{%- endif -%}</li>
                 {%- elsif pos == 2 -%}
                   <li class="yed-t yed-t--a"><p>{{ ptexts[ia] | strip }}</p></li>
                 {%- elsif pos == 3 -%}
                   <li class="yed-big yed-big--a"><a href="{{ product.url | within: collection }}" aria-label="{{ product.title | escape }}">{%- if cpics.size > 0 -%}{{ cpics.last | image_url: width: 1600 | image_tag: loading: 'lazy', alt: product.title, sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600' }}{%- endif -%}</a></li>
                 {%- elsif pos == 5 -%}
-                  <li class="yed-h"><h2>{{ ptitles[ib] | strip }}</h2><a href="{{ plinks[ib] | strip | default: collection.url }}">{{ section.settings.ed_shop_label | default: 'Shop now' }}</a></li>
+                  <li class="yed-h"><h2>{{ ptitles[ib] | strip }}</h2>{%- if section.settings.ed_show_shop -%}<a href="{{ plinks[ib] | strip | default: collection.url }}">{{ section.settings.ed_shop_label | default: 'Shop now' }}</a>{%- endif -%}</li>
                   <li class="yed-big yed-big--b"><a href="{{ product.url | within: collection }}" aria-label="{{ product.title | escape }}">{%- if cpics.size > 0 -%}{{ cpics.last | image_url: width: 1600 | image_tag: loading: 'lazy', alt: product.title, sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600' }}{%- endif -%}</a></li>
                   <li class="yed-t yed-t--b"><p>{{ ptexts[ib] | strip }}</p></li>
                 {%- endif -%}
@@ -689,6 +689,7 @@
     { "type": "textarea", "id": "ed_titles", "label": "Chapter titles", "info": "Separate with |", "default": "Made to be worn | Small things, held close | Made only for you" },
     { "type": "textarea", "id": "ed_texts", "label": "Chapter texts", "info": "Separate with |, same order as the titles", "default": "Discover fine jewellery shaped by hand, piece by piece. From sculptural flowers to quiet everyday hoops, every design is made to order in recycled gold and sterling silver, so nothing is made that isn't wanted. Pieces to wear daily, layer freely and keep for years. | Rings, earcuffs and pendants with a soft, organic line. Mix silver with gold, stack them, give them away. Designed in small runs with artists and friends of the studio, like our flower pieces with Jette Hichert. | Have something in mind that you can't find here? Our bespoke service turns your idea, your stones or an heirloom into a piece made only for you. Book a call and we start drawing together." },
     { "type": "textarea", "id": "ed_links", "label": "Chapter 'Shop now' links", "info": "Separate with |, same order", "default": "/collections/all | /collections/silver | /pages/bespoke" },
+    { "type": "checkbox", "id": "ed_show_shop", "label": "Show 'Shop now' links", "default": false },
     { "type": "text", "id": "ed_shop_label", "label": "Shop now label", "default": "Shop now" },
     { "type": "text", "id": "editorial_handles", "label": "Editorial grid on these collections", "info": "Comma-separated collection handles. These get the asymmetric 4-column layout without the sidebar.", "default": "all" },
     { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
