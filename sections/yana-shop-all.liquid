@@ -142,7 +142,7 @@
   .yshop--ed .ycard__info > :first-child { flex: 1 1 120px; min-width: 0; }
   .yshop--ed .ycard__price { margin-left: auto; }
   .yshop--ed .ycard__media { background: var(--yana-photo-bg, #F7F7F7); }
-  .yshop--ed .yshop__head h1, .yshop--ed .yshop__count { visibility: hidden; }
+  .yshop--ed .yshop__head { display: none; }
   .yed-hero { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 8px; }
   .yed-hero a { display: block; position: relative; overflow: hidden; background: var(--yana-photo-bg, #F7F7F7); }
   .yed-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -304,7 +304,7 @@
 
     <div class="yshop__main">
       {%- paginate collection.products by section.settings.per_page -%}
-        {%- if yed and paginate.current_page == 1 and collection.products.size > 1 -%}
+        {%- if yed and section.settings.ed_show_hero and paginate.current_page == 1 and collection.products.size > 1 -%}
           {%- liquid
             assign hp1 = collection.products[1]
             assign hp0 = collection.products[0]
@@ -679,6 +679,7 @@
     { "type": "header", "content": "Grid" },
     { "type": "checkbox", "id": "show_heading", "label": "Show collection title + count", "default": false },
     { "type": "header", "content": "Editorial layout" },
+    { "type": "checkbox", "id": "ed_show_hero", "label": "Show hero with wordmark", "default": false },
     { "type": "image_picker", "id": "ed_hero_image", "label": "Hero image (large)", "info": "Empty: uses the last photo of the second product." },
     { "type": "image_picker", "id": "ed_hero_image_2", "label": "Hero image (small)", "info": "Empty: uses the last photo of the first product." },
     { "type": "url", "id": "ed_hero_link", "label": "Hero link" },
