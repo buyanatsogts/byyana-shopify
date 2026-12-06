@@ -28,7 +28,12 @@
   .yhead a { color: inherit; text-decoration: none; }
   .yhead__bar { display: grid; grid-template-columns: var(--side) 1fr; align-items: center; column-gap: var(--gap); padding: 26px 0 22px; }
   .yhead__logo { margin: 0; line-height: 1; display: inline-flex; align-items: center; }
-  .yhead__logo img { display: block; height: auto; width: {{ section.settings.logo_width }}px; max-width: 100%; }
+  .yhead__logo img { display: block; height: auto; width: {{ section.settings.logo_width }}px; max-width: 100%; flex: none; }
+  .yhead__logo { gap: 14px; }
+  .yhead__brand { display: flex; flex-direction: column; gap: 3px; white-space: nowrap; }
+  .yhead__brandname { font-family: 'Gilda Display', Georgia, serif; font-size: 20px; line-height: 1; letter-spacing: -.005em; }
+  .yhead__brandline { font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+  @media (max-width: 1099px) { .yhead__brand { display: none; } }  /* not enough room next to the menu */
   .yhead__logo--gilda { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: 34px; letter-spacing: -.01em; }
   .yhead__logo--script { font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 40px; }
   .yhead__logo--serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 30px; }
@@ -80,6 +85,7 @@
   @media (max-width: 749px) {
     .yhead__bar { grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 0; }
     .yhead__logo { grid-column: 2; grid-row: 1; }
+    .yhead__brand { display: none; }
     .yhead__logo img { width: {{ section.settings.logo_width | times: 0.8 | round }}px; }
     .yhead__nav { display: none; }
     .yhead__menubtn { all: unset; grid-column: 1; grid-row: 1; justify-self: start; display: flex; cursor: pointer; padding: 6px 6px 6px 0; }
@@ -127,6 +133,9 @@
     <a href="{{ routes.root_url }}?intro=1" class="yhead__logo yhead__logo--{{ section.settings.logo_style }}" aria-label="{{ shop.name | escape }}">
       {%- if section.settings.logo_image != blank -%}
         {{ section.settings.logo_image | image_url: width: 600 | image_tag: alt: shop.name, loading: 'eager', widths: '200, 400, 600' }}
+        {%- if section.settings.brand_name != blank or section.settings.brand_tagline != blank -%}
+          <span class="yhead__brand"><span class="yhead__brandname">{{ section.settings.brand_name }}</span><span class="yhead__brandline">{{ section.settings.brand_tagline }}</span></span>
+        {%- endif -%}
       {%- else -%}
         {{ section.settings.logo_text | default: shop.name }}
       {%- endif -%}
@@ -417,6 +426,8 @@
       "options": [ { "value": "gilda", "label": "Gilda Display" }, { "value": "script", "label": "Script" }, { "value": "serif", "label": "Serif capitals" } ]
     },
     { "type": "image_picker", "id": "logo_image", "label": "Logo image (optional)", "info": "Replaces the logo text." },
+    { "type": "text", "id": "brand_name", "label": "Name next to the logo", "default": "by YANA" },
+    { "type": "text", "id": "brand_tagline", "label": "Line under the name", "default": "Fine Jewelry Studio" },
     { "type": "range", "id": "logo_width", "label": "Logo image width", "min": 40, "max": 260, "step": 10, "unit": "px", "default": 140 },
     { "type": "header", "content": "Menu" },
     { "type": "link_list", "id": "menu", "label": "Menu", "info": "A Home link is left out automatically: the logo already goes to the landing page.", "default": "main-menu" },
