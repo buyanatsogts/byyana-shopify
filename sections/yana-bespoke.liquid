@@ -688,7 +688,7 @@
     TV.ready().then(function () {
       btns.forEach(function (btn) {
         TV.update({ style: btn.getAttribute('data-ymodel'), metal: S.metal, shape: S.shape, carat: 1.25 });
-        TV.view('hero', 40);
+        TV.view('hero', 45);
         var im = btn.querySelector('[data-ysthumb]'); if (im) { im.src = TV.snapshot(); im.hidden = false; }
       });
       thumbBusy = false;
