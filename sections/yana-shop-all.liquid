@@ -8,7 +8,7 @@
 {%- # theme-check-disable RemoteAsset -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;700;600&display=swap" rel="stylesheet">
 {%- # theme-check-enable RemoteAsset -%}
 
 <style>
@@ -113,10 +113,10 @@
     .yshop__side { position: static; max-height: none; overflow: visible; padding: 0; margin: 0; }
     .yshop__side summary { display: none; }  /* the floating Filter & Sort button opens the panel */
     .yshop__side summary::-webkit-details-marker { display: none; }
-    .yshop__side summary::after { content: '\2192'; font-weight: 400; }
+    .yshop__side summary::after { content: '\2192'; font-weight: 600; }
     /* Full-page category panel that slides in from the right */
     .yshop__panelhead { position: fixed; top: 0; right: 0; left: 0; z-index: 1001; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 3.6vw, 52px); background: var(--bg); border-bottom: 1px solid rgba(0,0,0,.08); font-weight: 600; transform: translateX(100%); visibility: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s; }
-    .yshop__panelhead button { all: unset; cursor: pointer; font: inherit; font-weight: 400; letter-spacing: .07em; padding: 4px 0 4px 16px; }
+    .yshop__panelhead button { all: unset; cursor: pointer; font: inherit; font-weight: 600; letter-spacing: .07em; padding: 4px 0 4px 16px; }
     .yshop__side > ul { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; background: var(--bg); padding: 76px clamp(16px, 3.6vw, 52px) 48px; font-size: 14px; line-height: 1.7; transform: translateX(100%); visibility: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s; }
     .yshop__side.is-open > ul, .yshop__side.is-open .yshop__panelhead { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
     .yshop__side > ul .yshop__group { margin-bottom: 18px; }
