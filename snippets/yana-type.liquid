@@ -20,14 +20,14 @@
     --font-accent--weight: 300;
     --font-paragraph--family: var(--yana-text);
     --font-paragraph--weight: 300;
-    --font-paragraph--size: 12px;
+    --font-paragraph--size: 11px;
     --font-h1--family: var(--yana-serif); --font-h2--family: var(--yana-serif); --font-h3--family: var(--yana-serif);
     --font-h4--family: var(--yana-text); --font-h5--family: var(--yana-text); --font-h6--family: var(--yana-text);
     --font-h1--weight: 400; --font-h2--weight: 400; --font-h3--weight: 400; --font-h4--weight: 300; --font-h5--weight: 300; --font-h6--weight: 300;
-    --font-h1--size: 30px; --font-h2--size: 22px; --font-h3--size: 18px; --font-h4--size: 12px; --font-h5--size: 11px; --font-h6--size: 10.5px;
+    --font-h1--size: 24px; --font-h2--size: 18px; --font-h3--size: 15px; --font-h4--size: 10.5px; --font-h5--size: 10px; --font-h6--size: 9.5px;
     --font-h4--case: uppercase; --font-h5--case: uppercase; --font-h6--case: uppercase;
   }
-  body { font-family: var(--yana-text); font-weight: 300; font-size: 12px; letter-spacing: .01em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { font-family: var(--yana-text); font-weight: 300; font-size: 11px; letter-spacing: .01em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   input, select, textarea, button { font-family: inherit; letter-spacing: inherit; }
   p, .rte, .rte p { line-height: 1.5; }
 
@@ -38,38 +38,38 @@
   .yhead__brandname, .yhead__logo--gilda, .yi__eyebrow, .ybs__heroh, .ybs__h2, .ybw__h, .ybr__name, .ybr__dtitle { font-family: var(--yana-serif) !important; }
 
   /* Page titles (About, Editorial, Materials…) and footer headings: quiet serif */
-  .main-page-title, main h1:not(.yp__title):not(.yi__title):not(.ybs__heroh) { font-family: var(--yana-serif) !important; font-size: clamp(24px, 2.4vw, 32px) !important; line-height: 1.15; letter-spacing: 0; }
-  footer h2, .footer h2, [class*="footer"] h2, .email-signup h2, .newsletter h2 { font-family: var(--yana-serif) !important; font-size: 20px !important; letter-spacing: 0; }
-  footer, .footer, [class*="footer"] { font-size: 11px; }
+  .main-page-title, main h1:not(.yp__title):not(.yi__title):not(.ybs__heroh) { font-family: var(--yana-serif) !important; font-size: clamp(20px, 1.9vw, 25px) !important; line-height: 1.15; letter-spacing: 0; }
+  footer h2, .footer h2, [class*="footer"] h2, .email-signup h2, .newsletter h2 { font-family: var(--yana-serif) !important; font-size: 16px !important; letter-spacing: 0; }
+  footer, .footer, [class*="footer"] { font-size: 10px; }
 
   /* Header menu */
-  .yhead__nav, .yhead__panel { font-size: 10.5px !important; letter-spacing: .12em !important; }
+  .yhead__nav, .yhead__panel { font-size: 9.5px !important; letter-spacing: .12em !important; }
 
   /* Homepage intro: the big title becomes a small tracked line */
-  .yi__title { font-family: var(--yana-text) !important; font-size: clamp(11px, .95vw, 13px) !important; letter-spacing: .42em !important; text-transform: uppercase; line-height: 1.4 !important; }
-  .yi__sub { font-size: 10.5px !important; letter-spacing: .32em !important; }
-  .yi__eyebrow { font-size: clamp(30px, 3.2vw, 44px) !important; }
+  .yi__title { font-family: var(--yana-text) !important; font-size: clamp(10px, .8vw, 11px) !important; letter-spacing: .42em !important; text-transform: uppercase; line-height: 1.4 !important; }
+  .yi__sub { font-size: 9.5px !important; letter-spacing: .32em !important; }
+  .yi__eyebrow { font-size: clamp(26px, 2.7vw, 36px) !important; }
 
   /* Shop grid */
-  .yed-h { font-size: 11px !important; letter-spacing: .14em !important; }
-  .yed-t { font-size: 10.5px !important; line-height: 1.55 !important; letter-spacing: .04em !important; }
-  .ycard__info, .ycard__info * { font-size: 10.5px !important; letter-spacing: .06em !important; text-transform: uppercase; }
-  .yshop__side, .ychips, .yshop__tools { font-size: 10.5px !important; letter-spacing: .1em !important; }
+  .yed-h { font-size: 10px !important; letter-spacing: .14em !important; }
+  .yed-t { font-size: 9.5px !important; line-height: 1.55 !important; letter-spacing: .04em !important; }
+  .ycard__info, .ycard__info * { font-size: 9.5px !important; letter-spacing: .06em !important; text-transform: uppercase; }
+  .yshop__side, .ychips, .yshop__tools { font-size: 9.5px !important; letter-spacing: .1em !important; }
 
   /* Bespoke page */
-  .ybs__heroh { font-size: clamp(20px, 2.2vw, 28px) !important; letter-spacing: .16em !important; }
-  .ybs__h2 { font-size: clamp(20px, 2vw, 26px) !important; }
-  .ybw__h { font-size: clamp(18px, 1.8vw, 24px) !important; }
-  .ybr__name { font-size: clamp(18px, 1.6vw, 22px) !important; }
-  .ybr__dtitle { font-size: clamp(16px, 1.5vw, 20px) !important; letter-spacing: .1em !important; }
-  .ybs__herop, .ybs__lead, .ybs__cardtxt p, .ybs__steps li, .ybs__note, .ybs__ok, .ybw__p, .ybw__p p, .ybr__sdesc, .ybr__typeinfo { font-size: 12px !important; line-height: 1.5 !important; }
-  .ybs__q, .ybs__choice b { font-size: 12px !important; }
-  .ybs__choice small, .ybr__set .ybr__desc { font-size: 11px !important; line-height: 1.45 !important; }
-  .ybs__label, .ybw__t, .ybr__h3, .ybs__btn, .ybw__count { font-size: 10.5px !important; letter-spacing: .16em !important; }
-  .ybr__ptitle strong, .ybr__total strong { font-size: 14px !important; }
+  .ybs__heroh { font-size: clamp(17px, 1.8vw, 23px) !important; letter-spacing: .16em !important; }
+  .ybs__h2 { font-size: clamp(17px, 1.7vw, 22px) !important; }
+  .ybw__h { font-size: clamp(15px, 1.5vw, 20px) !important; }
+  .ybr__name { font-size: clamp(15px, 1.4vw, 18px) !important; }
+  .ybr__dtitle { font-size: clamp(14px, 1.3vw, 17px) !important; letter-spacing: .1em !important; }
+  .ybs__herop, .ybs__lead, .ybs__cardtxt p, .ybs__steps li, .ybs__note, .ybs__ok, .ybw__p, .ybw__p p, .ybr__sdesc, .ybr__typeinfo { font-size: 10.5px !important; line-height: 1.5 !important; }
+  .ybs__q, .ybs__choice b { font-size: 10.5px !important; }
+  .ybs__choice small, .ybr__set .ybr__desc { font-size: 9.5px !important; line-height: 1.45 !important; }
+  .ybs__label, .ybw__t, .ybr__h3, .ybs__btn, .ybw__count { font-size: 9.5px !important; letter-spacing: .16em !important; }
+  .ybr__ptitle strong, .ybr__total strong { font-size: 12px !important; }
 
   /* Horizon blocks elsewhere (cart, search, policy pages) */
-  .product-card__content, .cart-items, .cart__summary, .policy-list-trigger { font-size: 11px; }
+  .product-card__content, .cart-items, .cart__summary, .policy-list-trigger { font-size: 10px; }
 
   /* product photo backdrop: light neutral (photos with white backgrounds blend into it) */
   :root { --yana-photo-bg: #F7F7F7; }
