@@ -33,8 +33,14 @@
   endif
 -%}
 
+{%- # theme-check-disable RemoteAsset -%}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+{%- # theme-check-enable RemoteAsset -%}
 <style>
   #YanaProduct-{{ section.id }} {
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: .01em;
     --ink: {{ section.settings.ink }};
     --bg: {{ section.settings.bg }};
     --line: rgba(0,0,0,.14);
@@ -68,7 +74,8 @@
   /* Details, pinned to the bottom of the screen */
   .yp__info { position: sticky; top: var(--stick); max-height: calc(100svh - var(--stick) * 2); overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; justify-content: flex-start; padding: clamp(40px, 9vh, 110px) 0 8px; font-size: 12px; }
   .yp__info::-webkit-scrollbar { display: none; }
-  .yp, .yp * { font-weight: 400 !important; }
+  .yp, .yp * { font-weight: 300 !important; font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  .yp__title, .yp__price, .yp__meta, .yp__add, .yp__more summary, .yp__row, .yp__val, .yp__flag { letter-spacing: .03em !important; }
   .yp__flag { margin: 0 0 6px; font-size: 11px; letter-spacing: .03em; text-transform: uppercase; min-height: 1em; }
   .yp__flag:empty { display: none; }
   .yp__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
