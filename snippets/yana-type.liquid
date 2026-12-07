@@ -1,32 +1,77 @@
 {%- comment -%}
-  by YANA — text font: Inter Tight semibold with tight spacing (editorial, Panconesi-style).
-  Serif headlines (Gilda Display), the logo and script accents keep their own fonts.
+  by YANA — editorial type system (lookbook / magazine).
+  Text: Inter Light, small, tracked capitals for labels. Headlines: Gilda Display at modest sizes.
+  Nothing bold. The logo and script accents keep their own fonts.
 {%- endcomment -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --yana-text: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    --yana-text: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --yana-serif: 'Gilda Display', Georgia, serif;
     --font-body--family: var(--yana-text);
-    --font-body--weight: 700;
+    --font-body--weight: 300;
     --font-subheading--family: var(--yana-text);
-    --font-subheading--weight: 700;
-    --font-heading--family: var(--yana-text);
-    --font-heading--weight: 700;
+    --font-subheading--weight: 300;
+    --font-heading--family: var(--yana-serif);
+    --font-heading--weight: 400;
     --font-accent--family: var(--yana-text);
-    --font-accent--weight: 700;
+    --font-accent--weight: 300;
     --font-paragraph--family: var(--yana-text);
-    --font-paragraph--weight: 700;
-    --font-h1--family: var(--yana-text); --font-h2--family: var(--yana-text); --font-h3--family: var(--yana-text);
+    --font-paragraph--weight: 300;
+    --font-paragraph--size: 12px;
+    --font-h1--family: var(--yana-serif); --font-h2--family: var(--yana-serif); --font-h3--family: var(--yana-serif);
     --font-h4--family: var(--yana-text); --font-h5--family: var(--yana-text); --font-h6--family: var(--yana-text);
-    --font-h1--weight: 700; --font-h2--weight: 700; --font-h3--weight: 700; --font-h4--weight: 700; --font-h5--weight: 700; --font-h6--weight: 700;
+    --font-h1--weight: 400; --font-h2--weight: 400; --font-h3--weight: 400; --font-h4--weight: 300; --font-h5--weight: 300; --font-h6--weight: 300;
+    --font-h1--size: 30px; --font-h2--size: 22px; --font-h3--size: 18px; --font-h4--size: 12px; --font-h5--size: 11px; --font-h6--size: 10.5px;
+    --font-h4--case: uppercase; --font-h5--case: uppercase; --font-h6--case: uppercase;
   }
-  body { font-family: var(--yana-text); font-weight: 700; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { font-family: var(--yana-text); font-weight: 300; font-size: 12px; letter-spacing: .01em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   input, select, textarea, button { font-family: inherit; letter-spacing: inherit; }
-  /* editorial text block: bold, tight leading, soft dark grey (Panconesi-style) */
-  p, .rte, .rte p { line-height: 1.2; }
-  /* product photo backdrop: cool blue-grey (photos with white backgrounds blend into it) */
+  p, .rte, .rte p { line-height: 1.5; }
+
+  /* Nothing bold anywhere (serif headlines and the logo keep their own single weight) */
+  body *:not(svg):not(path) { font-weight: 300 !important; }
+  .yhead__logo, .yhead__brandname, .yi__eyebrow, .ybs__heroh, .ybs__h2, .ybw__h, .ybr__name, html body :is(h1, h2, h3):not(.yp__title):not(.yi__title) { font-weight: 400 !important; }
+
+  .yhead__brandname, .yhead__logo--gilda, .yi__eyebrow, .ybs__heroh, .ybs__h2, .ybw__h, .ybr__name, .ybr__dtitle { font-family: var(--yana-serif) !important; }
+
+  /* Page titles (About, Editorial, Materials…) and footer headings: quiet serif */
+  .main-page-title, main h1:not(.yp__title):not(.yi__title):not(.ybs__heroh) { font-family: var(--yana-serif) !important; font-size: clamp(24px, 2.4vw, 32px) !important; line-height: 1.15; letter-spacing: 0; }
+  footer h2, .footer h2, [class*="footer"] h2, .email-signup h2, .newsletter h2 { font-family: var(--yana-serif) !important; font-size: 20px !important; letter-spacing: 0; }
+  footer, .footer, [class*="footer"] { font-size: 11px; }
+
+  /* Header menu */
+  .yhead__nav, .yhead__panel { font-size: 10.5px !important; letter-spacing: .12em !important; }
+
+  /* Homepage intro: the big title becomes a small tracked line */
+  .yi__title { font-family: var(--yana-text) !important; font-size: clamp(11px, .95vw, 13px) !important; letter-spacing: .42em !important; text-transform: uppercase; line-height: 1.4 !important; }
+  .yi__sub { font-size: 10.5px !important; letter-spacing: .32em !important; }
+  .yi__eyebrow { font-size: clamp(30px, 3.2vw, 44px) !important; }
+
+  /* Shop grid */
+  .yed-h { font-size: 11px !important; letter-spacing: .14em !important; }
+  .yed-t { font-size: 10.5px !important; line-height: 1.55 !important; letter-spacing: .04em !important; }
+  .ycard__info, .ycard__info * { font-size: 10.5px !important; letter-spacing: .06em !important; text-transform: uppercase; }
+  .yshop__side, .ychips, .yshop__tools { font-size: 10.5px !important; letter-spacing: .1em !important; }
+
+  /* Bespoke page */
+  .ybs__heroh { font-size: clamp(20px, 2.2vw, 28px) !important; letter-spacing: .16em !important; }
+  .ybs__h2 { font-size: clamp(20px, 2vw, 26px) !important; }
+  .ybw__h { font-size: clamp(18px, 1.8vw, 24px) !important; }
+  .ybr__name { font-size: clamp(18px, 1.6vw, 22px) !important; }
+  .ybr__dtitle { font-size: clamp(16px, 1.5vw, 20px) !important; letter-spacing: .1em !important; }
+  .ybs__herop, .ybs__lead, .ybs__cardtxt p, .ybs__steps li, .ybs__note, .ybs__ok, .ybw__p, .ybw__p p, .ybr__sdesc, .ybr__typeinfo { font-size: 12px !important; line-height: 1.5 !important; }
+  .ybs__q, .ybs__choice b { font-size: 12px !important; }
+  .ybs__choice small, .ybr__set .ybr__desc { font-size: 11px !important; line-height: 1.45 !important; }
+  .ybs__label, .ybw__t, .ybr__h3, .ybs__btn, .ybw__count { font-size: 10.5px !important; letter-spacing: .16em !important; }
+  .ybr__ptitle strong, .ybr__total strong { font-size: 14px !important; }
+
+  /* Horizon blocks elsewhere (cart, search, policy pages) */
+  .product-card__content, .cart-items, .cart__summary, .policy-list-trigger { font-size: 11px; }
+
+  /* product photo backdrop: light neutral (photos with white backgrounds blend into it) */
   :root { --yana-photo-bg: #F7F7F7; }
   .ycard__media, .product-media-container, .product-media, slideshow-container:has(.product-media),
   .product-card__image, .card-gallery, .resource-card__image { background: var(--yana-photo-bg) !important; }

@@ -7,7 +7,7 @@
 {%- # theme-check-disable RemoteAsset -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;700&family=Gilda+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Gilda+Display&display=swap" rel="stylesheet">
 {%- # theme-check-enable RemoteAsset -%}
 
 {%- if section.settings.hide_theme_header -%}
@@ -19,7 +19,7 @@
     --accent: {{ section.settings.accent }};
     --bg: {{ section.settings.bg }};
     background: var(--bg); color: var(--accent);
-    font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
     min-height: 100svh; box-sizing: border-box;
     padding: 18px clamp(16px, 2vw, 32px) clamp(16px, 2vw, 28px);
     display: flex; flex-direction: column; overflow: hidden;

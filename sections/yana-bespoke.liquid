@@ -18,14 +18,14 @@
 -%}
 
 {%- # theme-check-disable RemoteAsset -%}
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;700;600&family=Gilda+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Gilda+Display&display=swap" rel="stylesheet">
 {%- # theme-check-enable RemoteAsset -%}
 
 <style>
   /* The page's own title + text are replaced by this section */
   main [id$="__main"] { display: none; }
   #YanaBespoke-{{ section.id }} { --ink: #1c1c1c; --bg: #fff; --line: rgba(0,0,0,.12); --soft: #f5f3f0; --pad: clamp(16px, 3.6vw, 52px);
-    font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); background: var(--bg); letter-spacing: -0.005em;}
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); background: var(--bg); letter-spacing: -0.005em;}
   #YanaBespoke-{{ section.id }} * { box-sizing: border-box; }
   .ybs a { color: inherit; }
   .ybs__label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; margin: 0 0 14px; }

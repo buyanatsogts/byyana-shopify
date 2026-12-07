@@ -7,7 +7,7 @@
 {%- # theme-check-disable RemoteAsset -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Gilda+Display&family=Pinyon+Script&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Gilda+Display&family=Pinyon+Script&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 {%- # theme-check-enable RemoteAsset -%}
 
 <style>
@@ -17,7 +17,7 @@
     --side: clamp(220px, 22vw, 320px);
     --gap: clamp(12px, 1.4vw, 20px);
     background: var(--bg); color: var(--ink);
-    font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
     font-weight: 400;
     padding: 0 clamp(16px, 3.6vw, 52px);
     {%- if section.settings.border %} border-bottom: 1px solid rgba(0,0,0,.08);{% endif %}
@@ -34,7 +34,7 @@
   .yhead__logo { gap: 14px; }
   .yhead__brand { display: flex; flex-direction: column; gap: 3px; white-space: nowrap; }
   .yhead__brandname { font-family: 'Gilda Display', Georgia, serif; font-size: 20px; line-height: 1; letter-spacing: -.005em; }
-  .yhead__brandline { font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+  .yhead__brandline { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
   @media (max-width: 1099px) { .yhead__brand { display: none; } }  /* not enough room next to the menu */
   .yhead__logo--gilda { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: 34px; letter-spacing: -.01em; }
   .yhead__logo--script { font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 40px; }
