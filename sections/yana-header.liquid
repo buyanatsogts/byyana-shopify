@@ -157,6 +157,7 @@
         {%- if link.url == routes.root_url or link.type == 'frontpage_link' -%}{%- continue -%}{%- endif -%}
         {%- liquid
           assign tag = ''
+          assign img_asset = ''
           if link.url contains '/collections/silver'
             assign tag = 'silver'
             assign silver_url = link.url
@@ -173,6 +174,7 @@
               assign img = images['011_p_DTOwXxFiKH.jpg']
             endif
             assign cap = section.settings.gold_caption
+            assign img_asset = 'yana-gold-menu.jpg'
           elsif link.handle == 'collections'
             assign img = section.settings.collections_image
             if img == blank
@@ -242,7 +244,7 @@
               <div><ul>{{ panel_links }}</ul></div>
               <div>{%- if panel_discover != blank -%}<h3>{{ section.settings.discover_label }}</h3><ul>{{ panel_discover }}</ul>{%- endif -%}</div>
               {%- if img != blank -%}
-                <a class="yhead__pimg-wrap" href="{{ link.url }}"><span class="yhead__pimg">{{ img | image_url: width: 600 | image_tag: loading: 'lazy', alt: link.title, widths: '300, 450, 600' }}</span>{%- if cap != blank -%}<span class="yhead__pcap">{{ cap }}</span>{%- endif -%}</a>
+                <a class="yhead__pimg-wrap" href="{{ link.url }}"><span class="yhead__pimg">{%- if img_asset != '' -%}<img src="{{ img_asset | asset_img_url: '600x' }}" srcset="{{ img_asset | asset_img_url: '300x' }} 300w, {{ img_asset | asset_img_url: '600x' }} 600w" sizes="240px" alt="{{ link.title | escape }}" loading="lazy">{%- else -%}{{ img | image_url: width: 600 | image_tag: loading: 'lazy', alt: link.title, widths: '300, 450, 600' }}{%- endif -%}</span>{%- if cap != blank -%}<span class="yhead__pcap">{{ cap }}</span>{%- endif -%}</a>
               {%- endif -%}
             </div>
             {%- capture d -%}<li><button type="button" data-sub="{{ forloop.index }}">{{ link.title }}</button></li>{%- endcapture -%}
