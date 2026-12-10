@@ -102,6 +102,11 @@
   .yp__buynow[hidden] { display: none; }
   .yp__add { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 12px; border: 1px solid var(--ink); text-align: center; font-size: 9.5px; letter-spacing: .02em; text-transform: uppercase; transition: background .2s, color .2s; }
   .yp__add:hover:not([disabled]) { background: var(--ink); color: var(--bg); }
+  /* brand: plum buttons */
+  .yp__add { border-color: #351E28; color: #351E28; }
+  .yp__add:not(.yp__buynow) { background: #351E28; color: #EDE6DD; }
+  .yp__add:hover:not([disabled]) { background: #5E2A38; border-color: #5E2A38; color: #EDE6DD; }
+  .yp__wallet .shopify-payment-button__button--unbranded { color: #351E28; border-color: #351E28; }
   .yp__add[disabled] { cursor: default; opacity: .45; }
   .yp__wallet { min-width: 0; --shopify-accelerated-checkout-button-block-size: 38px; --shopify-accelerated-checkout-button-border-radius: 0px; --shopify-accelerated-checkout-button-box-shadow: none; }
   .yp__wallet .shopify-payment-button__more-options { display: none !important; }
