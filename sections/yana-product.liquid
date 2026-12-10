@@ -59,7 +59,7 @@
 
   /* Photos */
   .yp__gallery { display: flex; flex-direction: column; gap: 0; }
-  .yp__shot { position: relative; height: calc(100svh - var(--top)); min-height: 520px; background: var(--yana-photo-bg, #F7F7F7); overflow: hidden; scroll-margin-top: var(--stick); }
+  .yp__shot { position: relative; height: calc(100svh - var(--top)); min-height: 520px; background: var(--yana-photo-bg, #F7F7F5); overflow: hidden; scroll-margin-top: var(--stick); }
   .yp__shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{ section.settings.image_fit }}; mix-blend-mode: multiply; }
   .yp__shot + .yp__shot { margin-top: 4px; }
 
@@ -67,7 +67,7 @@
   .yp__rail { position: relative; width: 1px; height: calc(100svh - var(--stick) * 2); background: transparent; }
   .yp__rail span { position: absolute; left: 0; width: 2px; top: 0; height: 20%; background: var(--ink); transition: top .08s linear; }
   .yp__thumbs { position: relative; display: flex; flex-direction: column; gap: 22px; margin: 0; padding: 0; list-style: none; }
-  .yp__thumbs button { all: unset; cursor: pointer; display: block; width: 54px; aspect-ratio: 3 / 4; background: var(--yana-photo-bg, #F7F7F7); opacity: .45; transition: opacity .2s; }
+  .yp__thumbs button { all: unset; cursor: pointer; display: block; width: 54px; aspect-ratio: 3 / 4; background: var(--yana-photo-bg, #F7F7F5); opacity: .45; transition: opacity .2s; }
   .yp__thumbs button.is-on, .yp__thumbs button:hover { opacity: 1; }
   .yp__thumbs img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; display: block; }
 
@@ -369,8 +369,8 @@
   "tag": "section",
   "class": "yana-product-section",
   "settings": [
-    { "type": "color", "id": "ink", "label": "Text", "default": "#1a1a1a" },
-    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "ink", "label": "Text", "default": "#1C1B1F" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#F7F7F5" },
     { "type": "range", "id": "top_offset", "label": "Space for the header", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
     { "type": "select", "id": "image_fit", "label": "Photos", "default": "cover", "options": [ { "value": "contain", "label": "Show whole photo" }, { "value": "cover", "label": "Fill the frame" } ] },
     { "type": "textarea", "id": "worn_first", "label": "Start with the worn photo", "info": "handle:photo number, comma-separated", "default": "blue-heart-summer-necklace:3, pink-heart-summer-necklace:3, orange-heart-summer-necklace:3, stone-flower-summer-necklace:3, wild-coral-summer-necklace:3, liquid-design-ring:4, flora-earcuff:3, norbu-gold-earrings:2, mirage-tide-earrings:2, mirage-shell-earrings:3, mirage-curl-earrings:2, cloud-earcuff-moka-capsule-collection:3, heart-earcuff-moka-cloud-capsule-collection:3, cloud-bracelet-moka-capsule-collection:2, moka-cloud-ring:3, moka-ring-moka-capsule-collection:3, ezra-earcuffs-blue-topaz:4, snake-armor-ring:2, flower-earrings-by-jette-hichert:3, flower-pendant-by-jette-hichert:2" },

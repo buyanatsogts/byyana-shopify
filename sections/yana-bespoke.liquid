@@ -24,7 +24,7 @@
 <style>
   /* The page's own title + text are replaced by this section */
   main [id$="__main"] { display: none; }
-  #YanaBespoke-{{ section.id }} { --ink: #1c1c1c; --bg: #fff; --line: rgba(0,0,0,.12); --soft: #f5f3f0; --pad: clamp(16px, 3.6vw, 52px);
+  #YanaBespoke-{{ section.id }} { --ink: #1C1B1F; --bg: #F7F7F5; --line: rgba(0,0,0,.12); --soft: #DCE6EF; --pad: clamp(16px, 3.6vw, 52px);
     font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); background: var(--bg); letter-spacing: -0.005em;}
   #YanaBespoke-{{ section.id }} * { box-sizing: border-box; }
   .ybs a { color: inherit; }
@@ -61,7 +61,7 @@
   .ybw__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; outline: none; }
   .ybw__track::-webkit-scrollbar { display: none; }
   .ybw__slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 72px); align-items: end; padding: 0 var(--pad); box-sizing: border-box; }
-  .ybw__img { order: 2; aspect-ratio: 1 / 1; max-height: 74vh; background: #F7F7F7; overflow: hidden; justify-self: center; width: 100%; }
+  .ybw__img { order: 2; aspect-ratio: 1 / 1; max-height: 74vh; background: #F7F7F5; overflow: hidden; justify-self: center; width: 100%; }
   .ybw__img img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
   .ybw__txt { order: 1; padding-bottom: 8px; }
   .ybw__t { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 18px; }
@@ -121,7 +121,7 @@
   .ybs__only-remake { display: none; }
   .ybs__form.is-remake .ybs__only-remake { display: block; }
   .ybs__ok { padding: 18px 20px; background: var(--bg); border-left: 2px solid var(--ink); font-size: 14px; line-height: 1.2; }
-  .ybs__err { color: #a12a2a; font-size: 13px; margin: 0 0 14px; }
+  .ybs__err { color: #A3241C; font-size: 13px; margin: 0 0 14px; }
 
   /* 2 — Ring builder (VRAI-style: 1. Setting → 2. Diamond → 3. Review) */
   .ybr__head { text-align: center; margin-bottom: 8px; }
@@ -139,7 +139,7 @@
 
   /* 3D stage: ring viewer left, choices right (steps 1 + 3) */
   .ybr__body.is-stage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
-  .ybr__viewer { position: sticky; top: 16px; background: #F7F7F7; height: min(calc(100vh - 32px), 640px); min-height: 420px; overflow: hidden; }
+  .ybr__viewer { position: sticky; top: 16px; background: #F7F7F5; height: min(calc(100vh - 32px), 640px); min-height: 420px; overflow: hidden; }
   .ybr__viewer[hidden] { display: none; }
   .ybr__canvas { position: absolute; inset: 0; }
   .ybr__canvas canvas { opacity: 0; transition: opacity .5s; }
@@ -158,9 +158,9 @@
   .ybr__olabel b { font-weight: 700; opacity: .6; margin-left: 4px; }
   .ybr__ogroup { margin-bottom: 26px; }
   .ybr__shapes--big { gap: 8px; }
-  .ybr__shapes--big .ybr__shapebtn { width: 52px; height: 52px; border-radius: 0; border: 1px solid var(--line); background: #f6f6f4; }
+  .ybr__shapes--big .ybr__shapebtn { width: 52px; height: 52px; border-radius: 0; border: 1px solid var(--line); background: #DCE6EF; }
   .ybr__shapes--big .ybr__shapebtn img { width: 40px; height: 40px; object-fit: contain; }
-  .ybr__shapes--big .ybr__shapebtn[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ink); border-color: var(--ink); background: #f6f6f4; }
+  .ybr__shapes--big .ybr__shapebtn[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ink); border-color: var(--ink); background: #DCE6EF; }
   .ybr__swatches { display: flex; gap: 14px; flex-wrap: wrap; padding: 5px; }
   .ybr__sw { all: unset; cursor: pointer; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.18); position: relative; }
   .ybr__sw::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid transparent; }
@@ -170,7 +170,7 @@
   .ybr__sw--rose { background: linear-gradient(135deg, #efc3ad, #c98a6c); }
   .ybr__styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .ybr__styles .ybr__set { padding: 0 0 11px; text-align: center; font-size: 13px; overflow: hidden; }
-  .ybr__simg { display: block; aspect-ratio: 4 / 3; background: #F7F7F7; margin-bottom: 9px; }
+  .ybr__simg { display: block; aspect-ratio: 4 / 3; background: #F7F7F5; margin-bottom: 9px; }
   .ybr__simg img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .ybr__simg img[hidden] { display: none; }
   .ybr__styles .ybr__set small { display: block; font-size: 11.5px; opacity: .55; margin-top: 3px; }
@@ -216,7 +216,7 @@
   .ybr__stones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
   .ybr__stone { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; transition: border-color .2s; }
   .ybr__stone:hover { border-color: rgba(0,0,0,.35); }
-  .ybr__stone .ybr__img { display: block; aspect-ratio: 1; background: #F7F7F7; overflow: hidden; }
+  .ybr__stone .ybr__img { display: block; aspect-ratio: 1; background: #F7F7F5; overflow: hidden; }
   .ybr__stone .ybr__img img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
   .ybr__stone:hover .ybr__img img { transform: scale(1.05); }
   .ybr__stone .ybr__st { padding: 14px 14px 12px; border-bottom: 1px solid var(--line); }
@@ -236,7 +236,7 @@
   .ybr__gallery .ybr__img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--soft); }
   .ybr__gallery .ybr__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ybr__gallery .ybr__img--main { grid-column: 1 / -1; }
-  .ybr__gallery .ybr__img--stone { background: #F7F7F7; }
+  .ybr__gallery .ybr__img--stone { background: #F7F7F5; }
   .ybr__gallery .ybr__img--stone img { object-fit: contain; }
   .ybr__gallery .ybr__note { grid-column: 1 / -1; font-size: 11.5px; opacity: .55; margin: 2px 0 0; }
   .ybr__name { font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); margin: 0 0 14px; line-height: 1.1; }

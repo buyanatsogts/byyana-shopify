@@ -60,7 +60,7 @@
   /* moving between menu items swaps panels instantly, without fading */
   .yhead.has-open .yhead__panel { transition: none; }
   .yhead__pimg-wrap { justify-self: end; width: min(100%, 240px); }
-  .yhead__pimg { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #eee; }
+  .yhead__pimg { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #D6D8DC; }
   .yhead__pimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .yhead__pcap { display: block; margin-top: 8px; opacity: .8; }
   .yhead__burger, .yhead__drawer { display: none; }
@@ -74,7 +74,7 @@
   .yfav .yhead__x svg { width: 22px; height: 22px; }
   .yfav__list { list-style: none; margin: 0; padding: 0; }
   .yfav__item { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid rgba(0,0,0,.08); }
-  .yfav__img { display: block; aspect-ratio: 3 / 4; background: #eee; overflow: hidden; }
+  .yfav__img { display: block; aspect-ratio: 3 / 4; background: #D6D8DC; overflow: hidden; }
   .yfav__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .yfav__name { display: block; margin-bottom: 4px; }
   .yfav__price { opacity: .65; }
@@ -115,7 +115,7 @@
     .yhead__dcols h3 { margin: 0 0 12px; font: inherit; }
     .yhead__dcols ul { list-style: none; margin: 0; padding: 0; }
     .yhead__dcols a { display: block; padding: 7px 0; color: rgba(0,0,0,.55); }
-    .yhead__dfoot { background: #f6f6f6; padding: 22px 22px 40px; display: flex; flex-direction: column; gap: 4px; }
+    .yhead__dfoot { background: #DCE6EF; padding: 22px 22px 40px; display: flex; flex-direction: column; gap: 4px; }
     .yhead__dfoot a { padding: 7px 0; color: rgba(0,0,0,.55); }
     .yhead__sub { display: block; position: fixed; inset: 0; z-index: 1003; background: var(--bg); overflow-y: auto; padding: 0 22px 40px; transform: translateX(100%); visibility: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s; }
     .yhead__sub.is-open { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
@@ -469,8 +469,8 @@
     { "type": "header", "content": "Style" },
     { "type": "checkbox", "id": "sticky", "label": "Stay at the top when scrolling", "default": false },
     { "type": "checkbox", "id": "border", "label": "Thin line under the header", "default": false },
-    { "type": "color", "id": "ink", "label": "Text", "default": "#1c1c1c" },
-    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" }
+    { "type": "color", "id": "ink", "label": "Text", "default": "#1C1B1F" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#F7F7F5" }
   ],
   "presets": [ { "name": "by YANA · Header" } ],
   "enabled_on": { "groups": ["header"] }

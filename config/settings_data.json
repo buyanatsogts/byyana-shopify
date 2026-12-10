@@ -103,10 +103,10 @@
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
     "color_palette": {
-      "background": "#ffffff",
-      "foreground": "#000000",
-      "color1": "#333333",
-      "color2": "#DFDFDF"
+      "background": "#F7F7F5",
+      "foreground": "#1C1B1F",
+      "color1": "#3E4A5C",
+      "color2": "#DCE6EF"
     }
   },
   "presets": {
