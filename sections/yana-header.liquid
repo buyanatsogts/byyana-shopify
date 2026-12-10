@@ -50,6 +50,8 @@
   .yhead__item { position: static; }
   .yhead__item > a { display: inline-block; padding: 4px 0; }
   .yhead__panel { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; background: var(--bg); border-top: 1px solid rgba(0,0,0,.08); border-bottom: 1px solid rgba(0,0,0,.08); padding: 28px clamp(16px, 3.6vw, 52px) 36px; display: grid; grid-template-columns: var(--side) 1fr 1fr minmax(180px, 22vw); column-gap: var(--gap); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .2s, transform .2s, visibility 0s linear .2s; text-transform: uppercase; letter-spacing: .08em; font-size: {{ section.settings.menu_size }}px; }
+  /* drop-down menus stay on paper white; only the bar is glacier */
+  #YanaHeader-{{ section.id }} .yhead__panel { background: #F7F7F5; }
   .yhead__item:focus-within > .yhead__panel, .yhead__item.is-open > .yhead__panel { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
   .yhead__panel h3 { margin: 0 0 12px; font: inherit; font-weight: 400; opacity: .55; }
   .yhead__panel ul { list-style: none; margin: 0; padding: 0; }
