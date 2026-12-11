@@ -54,14 +54,14 @@
     "badge_sold_out_background_color": "#eef1ea",
     "badge_sold_out_text_color": "{{ settings.color_palette.foreground }}",
     "badge_text_transform": "none",
-    "palette_primary_button_background": "#351E28",
-    "palette_primary_button_text": "#EDE6DD",
-    "palette_primary_button_border": "#351E28",
+    "palette_primary_button_background": "#97B2D4",
+    "palette_primary_button_text": "#1C1B1F",
+    "palette_primary_button_border": "#97B2D4",
     "primary_button_border_width": 0,
     "button_border_radius_primary": 14,
     "palette_secondary_button_background": "rgba(0,0,0,0)",
-    "palette_secondary_button_text": "#351E28",
-    "palette_secondary_button_border": "#351E28",
+    "palette_secondary_button_text": "#1C1B1F",
+    "palette_secondary_button_border": "#1C1B1F",
     "secondary_button_border_width": 1,
     "button_border_radius_secondary": 14,
     "cart_type": "drawer",
@@ -106,7 +106,7 @@
       "background": "#F7F7F5",
       "foreground": "#1C1B1F",
       "color1": "#3E4A5C",
-      "color2": "#DCE6EF"
+      "color2": "#D6E1EF"
     }
   },
   "presets": {
