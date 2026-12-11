@@ -237,7 +237,10 @@
       sctx.strokeRect(x + w * .05, y + w * .05, w - w * .1, h - w * .1);
       sctx.setLineDash([]);
       sctx.fillStyle = '#351E28'; sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
-      sctx.font = Math.round(w * .16) + 'px "Pinyon Script", cursive';
+      var fs = Math.min(w, h) * .2;
+      sctx.font = Math.round(fs) + 'px "Pinyon Script", cursive';
+      var tw = sctx.measureText(SCRIPT).width;
+      if (tw > w * .72) { fs = fs * w * .72 / tw; sctx.font = Math.round(fs) + 'px "Pinyon Script", cursive'; }
       sctx.fillText(SCRIPT, x + w / 2, y + h / 2);
     }
     sctx.restore();
