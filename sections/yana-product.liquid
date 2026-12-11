@@ -121,6 +121,21 @@
   .yp__desc > :last-child { margin-bottom: 0; }
   .yp__note a { text-decoration: underline !important; text-underline-offset: 3px; }
   .yp__more { margin-top: 28px; display: flex; flex-direction: column; }
+  .yp__crumb { margin: 0 0 14px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: #5E616A; }
+  .yp__crumb a { color: inherit; text-decoration: none; }
+  .yp__crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .yp__more summary, .yp__row { border-bottom: 1px solid #D6D8DC; padding: 12px 0 !important; }
+  .yp__more summary::after, .yp__row::after { content: '\2192'; }
+  .yp__more details[open] summary::after { content: '\2014'; }
+  .yp__more details .yp__body { padding: 10px 0 14px; font-size: 10px; line-height: 1.5; }
+  .yp__more > :first-child summary, .yp__more > a.yp__row:first-child { border-top: 1px solid #D6D8DC; }
+  .yp__consult { margin-top: 22px; display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #DCE6EF; color: #1C1B1F; text-decoration: none; }
+  .yp__consult:hover .yp__consult-l { text-decoration: underline; text-underline-offset: 3px; }
+  .yp__seal { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #5E2A38; display: flex; align-items: center; justify-content: center; }
+  .yp__seal img { width: 28px; height: auto; display: block; }
+  .yp__consult-t { display: flex; flex-direction: column; gap: 4px; }
+  .yp__consult-l { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; }
+  .yp__consult-s { font-size: 10px; line-height: 1.45; color: #3E4A5C; }
   .yp__more summary, .yp__row { list-style: none; cursor: pointer; display: flex; justify-content: space-between; padding: 4px 0; font-size: 9.5px; letter-spacing: .02em; text-transform: uppercase; }
   .yp__more summary::-webkit-details-marker { display: none; }
   .yp__more summary:hover, .yp__row:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -192,6 +207,18 @@
           assign flag = section.settings.few_left_label
         endif
       -%}
+      {%- liquid
+        assign crumb_col = blank
+        for c in product.collections
+          unless c.handle == 'all' or c.handle == 'frontpage'
+            assign crumb_col = c
+            break
+          endunless
+        endfor
+      -%}
+      {%- if section.settings.show_crumb -%}
+        <p class="yp__crumb"><a href="/collections/all">{{ section.settings.crumb_shop }}</a>{%- if product.type != blank %} / <span>{{ product.type }}</span>{%- endif -%}{%- if crumb_col != blank %} / <a href="{{ crumb_col.url }}">{{ crumb_col.title }}</a>{%- endif -%}</p>
+      {%- endif -%}
       <p class="yp__flag" data-yp-flag>{{ flag }}</p>
       <div class="yp__head">
         <h1 class="yp__title">{{ product.title }}</h1>
@@ -207,6 +234,7 @@
         {%- if mat != '' -%}<span>{{ mat }}</span>{%- endif -%}
         {%- if mat != '' and section.settings.show_sku and current.sku != blank %} | {% endif -%}
         {%- if section.settings.show_sku -%}<span data-yp-sku>{{ current.sku }}</span>{%- endif -%}
+        {%- if ptags contains 'made-to-order' or ptags contains 'made to order' -%}{%- if mat != '' or section.settings.show_sku %} | {% endif -%}<span>{{ section.settings.made_to_order_label }}</span>{%- endif -%}
       </p>
 
       {%- if opts_real -%}
@@ -243,8 +271,12 @@
         {%- if section.settings.care_text != blank -%}
           <details><summary>{{ section.settings.care_title }}</summary><div class="yp__body">{{ section.settings.care_text }}</div></details>
         {%- endif -%}
-        {%- if section.settings.size_guide_url != blank -%}<a class="yp__row" href="{{ section.settings.size_guide_url }}">{{ section.settings.size_guide_label }}</a>{%- endif -%}
-        {%- if section.settings.link1_label != blank -%}<a class="yp__row" href="{{ section.settings.link1_url | default: '/pages/bespoke' }}">{{ section.settings.link1_label }}</a>{%- endif -%}
+        {%- assign ptype = product.type | downcase -%}
+        {%- if section.settings.size_guide_url != blank -%}<a class="yp__row" href="{{ section.settings.size_guide_url }}">{{ section.settings.size_guide_label }}</a>
+        {%- elsif section.settings.size_guide_text != blank and ptype contains 'ring' or section.settings.size_guide_text != blank and ptags contains 'ring' -%}
+          <details><summary>{{ section.settings.size_guide_label }}</summary><div class="yp__body">{{ section.settings.size_guide_text }}</div></details>
+        {%- endif -%}
+        
         <details>
           <summary>{{ section.settings.delivery_title }}</summary>
           <div class="yp__body">
@@ -257,6 +289,13 @@
           </div>
         </details>
       </div>
+      {%- if section.settings.link1_label != blank -%}
+        {%- assign seal = images['byYANA-logo-transparent.png'] -%}
+        <a class="yp__consult" href="{{ section.settings.link1_url | default: '/pages/bespoke' }}">
+          <span class="yp__seal" aria-hidden="true">{%- if seal -%}<img src="{{ seal | image_url: width: 120 }}" alt="" width="28" loading="lazy">{%- endif -%}</span>
+          <span class="yp__consult-t"><span class="yp__consult-l">{{ section.settings.link1_label }} &rarr;</span>{%- if section.settings.link1_text != blank -%}<span class="yp__consult-s">{{ section.settings.link1_text }}</span>{%- endif -%}</span>
+        </a>
+      {%- endif -%}
     </div>
   </div>
 
@@ -398,6 +437,11 @@
     { "type": "text", "id": "size_guide_label", "label": "Size guide label", "default": "Size guide" },
     { "type": "text", "id": "link1_label", "label": "Extra link", "default": "Book a consultation" },
     { "type": "url", "id": "link1_url", "label": "Extra link URL" },
+    { "type": "text", "id": "link1_text", "label": "Consultation box text", "default": "Design something entirely yours, from an idea, a stone or an heirloom." },
+    { "type": "checkbox", "id": "show_crumb", "label": "Show breadcrumb", "default": true },
+    { "type": "text", "id": "crumb_shop", "label": "Breadcrumb first word", "default": "Shop" },
+    { "type": "text", "id": "made_to_order_label", "label": "Made to order label", "info": "Shown for products tagged made-to-order.", "default": "Made to order" },
+    { "type": "richtext", "id": "size_guide_text", "label": "Ring size guide", "info": "Shown on rings when no size guide link is set.", "default": "<p>Ring sizes are the inside circumference in millimetres. Wrap a strip of paper around your finger, mark where it meets and measure the length. Between two sizes, choose the larger. Not sure? Write to us and we will help.</p>" },
     { "type": "text", "id": "care_title", "label": "Materials & care title", "default": "Materials & care" },
     { "type": "richtext", "id": "care_text", "label": "Materials & care text", "info": "Leave empty to hide." },
     { "type": "text", "id": "delivery_title", "label": "Delivery title", "default": "Delivery, exchanges and returns" },
