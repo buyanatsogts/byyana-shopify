@@ -31,6 +31,8 @@
   .yhead__bar { display: grid; grid-template-columns: var(--side) 1fr; align-items: center; column-gap: var(--gap); padding: 6px 0; }
   .yhead__logo { margin: 0; line-height: 1; display: inline-flex; align-items: center; }
   .yhead__logo img { display: block; height: auto; width: {{ section.settings.logo_width }}px; max-width: 100%; flex: none; }
+  .yhead__logo img.yhead__lockup { width: auto; height: 34px; }
+  @media (max-width: 749px) { .yhead__logo img.yhead__lockup { width: auto; height: 26px; } }
   .yhead__logo { gap: 10px; }
   .yhead__brand { display: flex; flex-direction: column; gap: 3px; white-space: nowrap; }
   .yhead__brandname { font-family: 'Gilda Display', Georgia, serif; font-size: 16px; line-height: 1; letter-spacing: -.005em; }
@@ -134,12 +136,9 @@
 <header class="yhead" id="YanaHeader-{{ section.id }}">
   <div class="yhead__bar">
     {%- comment -%} ?intro=1 always plays the landing animation {%- endcomment -%}
-    <a href="{{ routes.root_url }}?intro=1" class="yhead__logo yhead__logo--{{ section.settings.logo_style }}" aria-label="{{ shop.name | escape }}">
+    <a href="{{ routes.root_url }}" class="yhead__logo yhead__logo--{{ section.settings.logo_style }}" aria-label="{{ shop.name | escape }}">
       {%- if section.settings.logo_image != blank -%}
-        {{ section.settings.logo_image | image_url: width: 600 | image_tag: alt: shop.name, loading: 'eager', widths: '200, 400, 600' }}
-        {%- if section.settings.brand_name != blank or section.settings.brand_tagline != blank -%}
-          <span class="yhead__brand"><span class="yhead__brandname">{{ section.settings.brand_name }}</span><span class="yhead__brandline">{{ section.settings.brand_tagline }}</span></span>
-        {%- endif -%}
+        <img class="yhead__lockup" src="{{ 'byyana-logo-horizontal.png' | asset_url }}" alt="{{ shop.name | escape }}, fine jewelry studio" width="813" height="164" loading="eager">
       {%- else -%}
         {{ section.settings.logo_text | default: shop.name }}
       {%- endif -%}

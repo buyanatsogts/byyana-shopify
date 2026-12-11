@@ -417,10 +417,16 @@
         "title": "Fine Jewelry Studio",
         "enter_label": "Enter",
         "logo": "shopify://shop_images/byYANA-logo-transparent.png"
-      }
+      },
+      "disabled": true
+    },
+    "yana_home": {
+      "type": "yana-home",
+      "settings": {}
     }
   },
   "order": [
+    "yana_home",
     "yana_intro",
     "hero_jVaWmY",
     "product_list_fa6P9H"

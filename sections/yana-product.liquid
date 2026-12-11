@@ -292,7 +292,7 @@
       {%- if section.settings.link1_label != blank -%}
         {%- assign seal = images['byYANA-logo-transparent.png'] -%}
         <a class="yp__consult" href="{{ section.settings.link1_url | default: '/pages/bespoke' }}">
-          <span class="yp__seal" aria-hidden="true">{%- if seal -%}<img src="{{ seal | image_url: width: 120 }}" alt="" width="28" loading="lazy">{%- endif -%}</span>
+          <span class="yp__seal" aria-hidden="true"><img src="{{ 'byyana-mark.png' | asset_url }}" alt="" width="28" loading="lazy"></span>
           <span class="yp__consult-t"><span class="yp__consult-l">{{ section.settings.link1_label }} &rarr;</span>{%- if section.settings.link1_text != blank -%}<span class="yp__consult-s">{{ section.settings.link1_text }}</span>{%- endif -%}</span>
         </a>
       {%- endif -%}

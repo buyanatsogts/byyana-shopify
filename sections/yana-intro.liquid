@@ -34,7 +34,7 @@
     assign show_logo_ph = true
   endif
   if section.settings.logo != blank
-    assign logo_h = section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round
+    assign logo_h = section.settings.logo_width | divided_by: 1.067 | round
   else
     assign logo_h = section.settings.logo_width | divided_by: 1.9 | round
   endif
@@ -146,7 +146,7 @@
 >
   <canvas class="yi__canvas" aria-hidden="true"></canvas>
   {%- if section.settings.logo != blank -%}
-    {{ section.settings.logo | image_url: width: 600 | image_tag: class: 'yi__logo', alt: shop.name, loading: 'eager', widths: '200, 400, 600' }}
+    <img class="yi__logo" src="{{ 'byyana-logo-stacked.png' | asset_url }}" alt="{{ shop.name | escape }}, fine jewelry studio" width="539" height="505" loading="eager">
   {%- elsif show_logo_ph -%}
     <div class="yi__logo yi__logo--ph" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>
