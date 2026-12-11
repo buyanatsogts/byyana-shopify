@@ -208,7 +208,7 @@
     im.src = src;
     return im;
   });
-  var PH = [['#D6E1EF', '#97B2D4'], ['#C9CDD2', '#F4F5F7'], ['#97B2D4', '#D6E1EF'], ['#9EA4AC', '#EEF0F2'], ['#748AA9', '#97B2D4'], ['#E6E8EB', '#B4B9C0']];
+  var PH = [['#DCE6EF', '#B8CAD8'], ['#C9CDD2', '#F4F5F7'], ['#B8CAD8', '#DCE6EF'], ['#9EA4AC', '#EEF0F2'], ['#8FA6BC', '#B8CAD8'], ['#E6E8EB', '#B4B9C0']];
   // Brand tiles mixed into the wall: chrome and blue with the logo, a pale label with a script line, red only now and then.
   var brandLogo = null;
   (function () {
@@ -227,7 +227,7 @@
       g.addColorStop(0, '#F4F5F7'); g.addColorStop(.38, '#B4B9C0'); g.addColorStop(.58, '#EEF0F2'); g.addColorStop(1, '#9EA4AC');
       sctx.fillStyle = g;
     } else {
-      sctx.fillStyle = kind === 2 ? '#97B2D4' : kind === 3 ? '#A3241C' : '#EDEEF0';
+      sctx.fillStyle = kind === 2 ? '#B8CAD8' : kind === 3 ? '#A3241C' : '#EDEEF0';
     }
     sctx.fillRect(x, y, w, h);
     if (kind) {
@@ -580,7 +580,7 @@
     { "type": "text", "id": "enter_label", "label": "Enter button", "default": "Enter" },
     { "type": "collection", "id": "collection", "label": "Use product photos from collection" },
     { "type": "checkbox", "id": "grayscale", "label": "Black & white images", "default": false },
-    { "type": "color", "id": "bg", "label": "Background", "default": "#97B2D4" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#B8CAD8" },
     { "type": "text", "id": "brand_script", "label": "Script line on brand tiles", "default": "made for you" },
     { "type": "range", "id": "strength", "label": "Lens strength", "min": 0, "max": 130, "step": 5, "unit": "%", "default": 100 },
     { "type": "range", "id": "speed", "label": "Drift speed", "min": 0, "max": 100, "step": 5, "default": 40 },
