@@ -11,7 +11,6 @@
 {%- # theme-check-enable RemoteAsset -%}
 
 <style>
-  .shopify-section-group-footer-group { display: none; }
   .yhome { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; color: #1C1A1B; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: -.005em; overflow-x: clip; }
   .yhome * { box-sizing: border-box; }
   .yhome a { color: inherit; text-decoration: none; }
@@ -80,41 +79,18 @@
   .yh-copy p { margin: 0; font-weight: 500; max-width: 260px; }
 
   /* Made to order */
-  .yh-mto { background: #B8CAD8; padding: 96px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; font-size: 13px; line-height: 18px; }
-  .yh-mto__big { margin: 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif !important; font-style: italic !important; font-weight: 400 !important; text-transform: none !important; font-size: clamp(56px, 8vw, 128px) !important; line-height: .95 !important; letter-spacing: -.02em !important; white-space: nowrap; }
-  .yh-mto p { margin: 0; max-width: 360px; font-weight: 500; }
+  .yh-mto { background: #B8CAD8; padding: 160px 32px; min-height: 80vh; justify-content: center; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; font-size: 13px; line-height: 18px; }
+  .yh-mto__big { margin: 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif !important; font-style: italic !important; font-weight: 400 !important; text-transform: none !important; font-size: clamp(64px, 12vw, 200px) !important; max-width: none !important; width: 100%; text-align: center; line-height: .95 !important; letter-spacing: -.02em !important; white-space: nowrap; }
+  .yh-mto p:not(.yh-mto__big) { margin: 0; max-width: 360px; font-weight: 500; }
   .yh-mto a { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 
   /* Footer */
-  .yh-foot { background: #351E28; color: #EEE8E0; padding-top: 72px; font-size: 11px; line-height: 15px; }
-  .yh-foot__grid { display: grid; grid-template-columns: 8% 8% 1fr minmax(240px, 20%); align-items: start; }
-  .yh-foot__fig { display: flex; flex-direction: column; gap: 8px; color: #B9A9B0; }
-  .yh-foot__fig div { height: 210px; overflow: hidden; background: #2A1720; }
-  .yh-foot__fig img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.05) contrast(.85); opacity: .8; }
-  .yh-foot__fig span { padding-left: 12px; }
-  .yh-foot__cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 24px 24px 72px; gap: 16px; }
-  .yh-foot__cols nav { display: flex; flex-direction: column; }
-  .yh-foot__cols span { margin-bottom: 12px; }
-  .yh-foot__side { display: flex; flex-direction: column; margin-top: -72px; }
-  .yh-foot__side > div { height: 170px; width: 70%; margin-left: auto; overflow: hidden; background: #2A1720; }
-  .yh-foot__side img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.3) contrast(.6) sepia(.35) hue-rotate(170deg) saturate(1.8); }
-  .yh-foot form { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 10px 12px; }
-  .yh-foot form p { margin: 0; }
-  .yh-foot__field { display: flex; }
-  .yh-foot__field input { font: inherit; padding: 0 12px; height: 36px; flex: 1; min-width: 0; border: 1px solid #B9A9B0; border-right: 0; background: transparent; color: #EEE8E0; border-radius: 0; }
-  .yh-foot__field input::placeholder { color: #B9A9B0; }
-  .yh-foot__field button { font: inherit; background: #EEE8E0; color: #351E28; border: 1px solid #EEE8E0; padding: 0 16px; height: 36px; cursor: pointer; border-radius: 0; flex: none; }
-  .yh-foot__bottom { display: flex; justify-content: space-between; padding: 0 24px 20px; font-size: 11px; color: #B9A9B0; }
 
   @media (max-width: 899px) {
     .yh-new__grid, .yh-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .yh-copy { padding: 24px 16px; }
     .yh-row .yh-card { width: calc((100vw - 12px) / 2.5); }
     .yh-track__head { padding: 0 16px 20px; }
-    .yh-foot__grid { grid-template-columns: 1fr 1fr; }
-    .yh-foot__cols { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 24px 16px 32px; row-gap: 28px; }
-    .yh-foot__side { grid-column: 1 / -1; margin-top: 0; }
-    .yh-foot__side > div { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .yh-row, .yh-still { animation: none; } .yh-still:first-child { opacity: 1; } }
 </style>
@@ -215,33 +191,7 @@
     <a href="{{ routes.all_products_collection_url }}">Shop all pieces</a>
   </section>
 
-  <footer class="yh-foot">
-    <div class="yh-foot__grid">
-      <a class="yh-foot__fig" href="{{ routes.all_products_collection_url }}"><div><img src="{{ 'yana-home-claw-hands.jpg' | asset_url }}" alt="Silver claw rings" loading="lazy" width="1080" height="1400"></div><span>Moka capsule</span></a>
-      <a class="yh-foot__fig" href="/pages/bespoke"><div><img src="{{ 'yana-home-blue-figure.jpg' | asset_url }}" alt="Silver rings and cuff in blue light" loading="lazy" width="1050" height="1400"></div><span>Bespoke</span></a>
-      <div class="yh-foot__cols">
-        <nav aria-label="Shop"><a href="#new">New</a><a href="/collections/silver">Silver</a><a href="/collections/fine-gold">Fine Gold</a><a href="/pages/bespoke">Bespoke</a></nav>
-        <nav aria-label="Collections"><span>Collections</span><a href="/collections/silver">Silver</a><a href="/collections/fine-gold">Fine Gold</a><a href="{{ routes.all_products_collection_url }}">Shop all</a></nav>
-        <nav aria-label="Material"><span>Material</span><a href="/pages/our-materials">Recycled silver</a><a href="/pages/our-materials">Recycled gold</a><a href="/pages/bespoke#ring-builder">Lab-grown diamonds</a></nav>
-        <nav aria-label="Studio"><span>Studio</span><a href="/pages/bespoke#ring-builder">Ring builder</a><a href="/pages/bespoke#custom-design">Book a free call</a><a href="/pages/contact">Contact</a></nav>
-        <nav aria-label="Help"><span>Help</span>{%- for link in linklists.footer.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}{%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title }}</a>{%- endfor -%}</nav>
-      </div>
-      <div class="yh-foot__side">
-        <div><img src="{{ 'yana-home-blue-crouch.jpg' | asset_url }}" alt="" loading="lazy" width="1050" height="1400"></div>
-        {%- form 'customer', id: 'YanaHomeNewsletter' -%}
-          <input type="hidden" name="contact[tags]" value="newsletter">
-          <label for="YanaHomeEmail">Newsletter</label>
-          {%- if form.posted_successfully? -%}
-            <p>Thank you. You're on the list.</p>
-          {%- else -%}
-            <p>Sign up to be the first to know about new pieces and letters from the studio.</p>
-            <div class="yh-foot__field"><input id="YanaHomeEmail" type="email" name="contact[email]" placeholder="Your email" autocomplete="email" required><button type="submit">Submit</button></div>
-          {%- endif -%}
-        {%- endform -%}
-      </div>
-    </div>
-    <div class="yh-foot__bottom"><span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span></div>
-  </footer>
+
 
 </div>
 
