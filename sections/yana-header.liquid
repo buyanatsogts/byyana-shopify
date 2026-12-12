@@ -102,6 +102,14 @@
     #YanaHeader-{{ section.id }} .yhead__nav a:hover, #YanaHeader-{{ section.id }} .yhead__util a:hover { opacity: .6; }
   }
   .yhead__menubtn, .yhead__sub { display: none; }
+  {%- if template.name == 'index' -%}
+  /* Home page: header sits over the hero, see-through, white text (like the mockup) */
+  .shopify-section-group-header-group:has(#YanaHeader-{{ section.id }}) { position: absolute !important; top: 0; left: 0; right: 0; z-index: 50; }
+  #YanaHeader-{{ section.id }} { background: transparent !important; color: #FFFFFF; border-bottom: 0 !important; }
+  #YanaHeader-{{ section.id }} .yhead__panel, #YanaHeader-{{ section.id }} .yhead__drawer, #YanaHeader-{{ section.id }} .yhead__sub, #YanaHeader-{{ section.id }} .yfav { color: #1C1A1B; }
+  #YanaHeader-{{ section.id }} .yhead__drawer, #YanaHeader-{{ section.id }} .yhead__sub, #YanaHeader-{{ section.id }} .yfav, #YanaHeader-{{ section.id }} .yfav__top { background: #FFFFFF; }
+  #YanaHeader-{{ section.id }} .yhead__badge { background: #FFFFFF; color: #1C1A1B; }
+  {%- endif -%}
   @media (max-width: 749px) {
     .yhead__bar { grid-template-columns: 1fr auto 1fr; align-items: center; padding: 9px 0; }
     .yhead__logo { grid-column: 2; grid-row: 1; }
@@ -170,6 +178,8 @@
     <nav class="yhead__nav" aria-label="Main">
       {%- for link in section.settings.menu.links -%}
         {%- if link.url == routes.root_url or link.type == 'frontpage_link' -%}{%- continue -%}{%- endif -%}
+        {%- comment -%} Only the three menus from the homepage mockup {%- endcomment -%}
+        {%- unless link.url contains '/collections/silver' or link.url contains '/collections/fine-gold' or link.url contains '/pages/bespoke' -%}{%- continue -%}{%- endunless -%}
         {%- liquid
           assign tag = ''
           assign img_asset = ''
