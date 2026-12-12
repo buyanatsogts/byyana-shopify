@@ -22,6 +22,9 @@
   .yhome .yz:hover img { transform: scale(1.05); }
   .yhome .mute { color: #8C8789; }
 
+  /* The theme scrolls inside .page-wrapper; anchor the see-through header to it so it scrolls away with the page */
+  .page-wrapper:has(.yhome) { position: relative; }
+
   /* Hero: Objects for keeping. The ring grows and turns, the words slide apart as you scroll */
   .yh-hero { position: relative; height: 260vh; background: #B8CAD8; --hp: 0; }
   .yh-hero__stage { position: sticky; top: 0; height: 100vh; min-height: 620px; overflow: hidden; background: radial-gradient(ellipse 70% 80% at 50% 45%, #F4F7F9 0%, #D3DEE6 45%, #8EA6B9 100%); color: #1C1A1B; }
@@ -32,8 +35,8 @@
   .yh-hero__obj { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 3; mix-blend-mode: multiply; animation: yhBob 6s ease-in-out infinite; }
   .yh-hero__obj img { max-width: none !important; position: absolute; left: 0; top: 0; width: min(400px, 46vh); height: auto; transform: translate(-50%, -50%) scale(calc(1 + var(--hp) * .85)) rotate(calc(-8deg + var(--hp) * 26deg)); will-change: transform; }
   /* The theme forces its sans font on every element with a strong rule; these win over it */
-  .yhome :is(.yh-hero__word, .yh-track__title, .yh-track__title em, .yh-mto__big):not(#yh-x) { font-family: 'Cormorant Garamond', 'Times New Roman', serif !important; font-weight: 400 !important; }
-  .yhome :is(.yh-hero__word--r, .yh-mto__big, .yh-track__title em):not(#yh-x) { font-style: italic !important; }
+  .yhome :is(.yh-hero__word, .yh-mto__big):not(#yh-x) { font-family: 'Cormorant Garamond', 'Times New Roman', serif !important; font-weight: 400 !important; }
+  .yhome :is(.yh-hero__word--r, .yh-mto__big):not(#yh-x) { font-style: italic !important; }
   @keyframes yhBob { 0%, 100% { transform: translateY(-10px); } 50% { transform: translateY(10px); } }
   .yh-hero__text { position: absolute; left: 32px; bottom: 32px; z-index: 4; margin: 0; max-width: 300px; font-size: 13px; line-height: 18px; font-weight: 600; }
   .yh-hero__text h1 { margin: 0 0 4px; font: inherit; }
@@ -58,15 +61,14 @@
   .yh-card__meta { display: flex; justify-content: space-between; gap: 8px; padding: 0 12px; }
 
   /* Slider */
-  .yh-track { background: #EDF1F4; padding: 96px 0; overflow: hidden; }
+  .yh-track { background: #EDF1F4; padding: 64px 0; overflow: hidden; }
   .yh-track__head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 32px 24px; gap: 16px; }
-  .yh-track__title { margin: 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif !important; font-size: 44px; line-height: 1; font-weight: 400; }
-  .yh-track__title em { font-style: italic; font-family: inherit !important; }
-  .yh-row { display: flex; width: max-content; animation: yhSlide 90s linear infinite; }
+  .yh-track__title { margin: 0; letter-spacing: .02em; }  /* same small type as New pieces */
+  .yh-row { display: flex; width: max-content; animation: yhSlide 60s linear infinite; }
   .yh-row:hover { animation-play-state: paused; }
   @keyframes yhSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .yh-row .yh-card { width: 380px; margin-right: 8px; flex: none; font-size: 12px; }
-  .yh-row .yh-card__img { aspect-ratio: auto; height: 460px; background: linear-gradient(180deg, #F6F8FA 0%, #CDD8E0 100%); }
+  .yh-row .yh-card { width: calc((100vw - 24px) / 5); margin-right: 6px; flex: none; font-size: 11px; }  /* five cards across */
+  .yh-row .yh-card__img { aspect-ratio: 4 / 5; height: auto; background: linear-gradient(180deg, #F6F8FA 0%, #CDD8E0 100%); }
   .yh-row .yh-card__meta { padding: 0; }
 
   /* Bespoke */
@@ -107,8 +109,8 @@
   @media (max-width: 899px) {
     .yh-new__grid, .yh-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .yh-copy { padding: 24px 16px; }
-    .yh-row .yh-card { width: 260px; } .yh-row .yh-card__img { height: 320px; }
-    .yh-track__head { padding: 0 16px 20px; } .yh-track__title { font-size: 34px; }
+    .yh-row .yh-card { width: calc((100vw - 12px) / 2.5); }
+    .yh-track__head { padding: 0 16px 20px; }
     .yh-foot__grid { grid-template-columns: 1fr 1fr; }
     .yh-foot__cols { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 24px 16px 32px; row-gap: 28px; }
     .yh-foot__side { grid-column: 1 / -1; margin-top: 0; }
@@ -171,7 +173,7 @@
 
   <section class="yh-track" id="silver" aria-label="The pieces">
     <div class="yh-track__head">
-      <p class="yh-track__title">The <em>pieces</em></p>
+      <p class="yh-track__title">The pieces</p>
       <a href="{{ routes.all_products_collection_url }}" style="font-size: 12px; text-decoration: underline; text-underline-offset: 3px">Shop all</a>
     </div>
     <div class="yh-row">
@@ -209,7 +211,7 @@
 
   <section class="yh-mto" aria-label="Made to order">
     <p class="yh-mto__big">Made to order</p>
-    <p>{{ section.settings.mto_text | escape }}</p>
+    {%- if section.settings.mto_text != blank -%}<p>{{ section.settings.mto_text | escape }}</p>{%- endif -%}
     <a href="{{ routes.all_products_collection_url }}">Shop all pieces</a>
   </section>
 
@@ -254,7 +256,7 @@
     { "type": "url", "id": "hero_link", "label": "Hero link" },
     { "type": "collection", "id": "new_collection", "label": "New pieces collection", "info": "First four products show. Leave empty to use all products." },
     { "type": "collection", "id": "pieces_collection", "label": "Sliding pieces collection", "info": "Up to nine products. Leave empty to use all products." },
-    { "type": "text", "id": "mto_text", "label": "Made to order text", "default": "Nothing sits in stock. Each piece is made for you in 3 to 4 weeks, in recycled silver or gold." }
+    { "type": "text", "id": "mto_text", "label": "Made to order text", "info": "Optional line under the heading. Leave empty to show none." }
   ],
   "presets": [{ "name": "by YANA home" }]
 }
