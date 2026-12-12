@@ -7,7 +7,7 @@
 {%- endcomment -%}
 
 {%- # theme-check-disable RemoteAsset -%}
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 {%- # theme-check-enable RemoteAsset -%}
 
 <style>
@@ -46,8 +46,8 @@
   /* Slider */
   .yh-track { background: #EDF1F4; padding: 96px 0; overflow: hidden; }
   .yh-track__head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 32px 24px; gap: 16px; }
-  .yh-track__title { margin: 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-size: 44px; line-height: 1; font-weight: 400; }
-  .yh-track__title em { font-style: italic; }
+  .yh-track__title { margin: 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif !important; font-size: 44px; line-height: 1; font-weight: 400; }
+  .yh-track__title em { font-style: italic; font-family: inherit !important; }
   .yh-row { display: flex; width: max-content; animation: yhSlide 90s linear infinite; }
   .yh-row:hover { animation-play-state: paused; }
   @keyframes yhSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -64,14 +64,14 @@
   .yh-copy p { margin: 0; font-weight: 500; max-width: 260px; }
 
   /* Made to order */
-  .yh-mto { background: #B8CAD8; padding: 120px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; font-size: 13px; line-height: 18px; }
-  .yh-mto__big { margin: 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: clamp(84px, 16vw, 260px); line-height: .82; letter-spacing: -.03em; }
+  .yh-mto { background: #B8CAD8; padding: 96px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; font-size: 13px; line-height: 18px; }
+  .yh-mto__big { margin: 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif !important; font-style: italic !important; font-weight: 400 !important; text-transform: none !important; font-size: clamp(56px, 8vw, 128px) !important; line-height: .95 !important; letter-spacing: -.02em !important; white-space: nowrap; }
   .yh-mto p { margin: 0; max-width: 360px; font-weight: 500; }
   .yh-mto a { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 
   /* Footer */
-  .yh-foot { background: #351E28; color: #EEE8E0; padding-top: 72px; font-size: 13px; }
-  .yh-foot__grid { display: grid; grid-template-columns: 8% 8% 1fr 12%; align-items: start; }
+  .yh-foot { background: #351E28; color: #EEE8E0; padding-top: 72px; font-size: 11px; line-height: 15px; }
+  .yh-foot__grid { display: grid; grid-template-columns: 8% 8% 1fr minmax(240px, 20%); align-items: start; }
   .yh-foot__fig { display: flex; flex-direction: column; gap: 8px; color: #B9A9B0; }
   .yh-foot__fig div { height: 210px; overflow: hidden; background: #2A1720; }
   .yh-foot__fig img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.05) contrast(.85); opacity: .8; }
@@ -82,12 +82,12 @@
   .yh-foot__side { display: flex; flex-direction: column; margin-top: -72px; }
   .yh-foot__side > div { height: 170px; width: 70%; margin-left: auto; overflow: hidden; background: #2A1720; }
   .yh-foot__side img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.3) contrast(.6) sepia(.35) hue-rotate(170deg) saturate(1.8); }
-  .yh-foot form { display: flex; flex-direction: column; gap: 18px; padding: 16px 10px 10px 12px; }
+  .yh-foot form { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 10px 12px; }
   .yh-foot form p { margin: 0; }
   .yh-foot__field { display: flex; }
-  .yh-foot__field input { font: inherit; padding: 0 14px; height: 38px; flex: 1; min-width: 0; border: 0; background: #4A3340; color: #EEE8E0; }
+  .yh-foot__field input { font: inherit; padding: 0 12px; height: 36px; flex: 1; min-width: 0; border: 1px solid #B9A9B0; border-right: 0; background: transparent; color: #EEE8E0; border-radius: 0; }
   .yh-foot__field input::placeholder { color: #B9A9B0; }
-  .yh-foot__field button { font: inherit; background: #EEE8E0; color: #351E28; border: 0; padding: 0 18px; height: 38px; cursor: pointer; }
+  .yh-foot__field button { font: inherit; background: #EEE8E0; color: #351E28; border: 1px solid #EEE8E0; padding: 0 16px; height: 36px; cursor: pointer; border-radius: 0; flex: none; }
   .yh-foot__bottom { display: flex; justify-content: space-between; padding: 0 24px 20px; font-size: 11px; color: #B9A9B0; }
 
   @media (max-width: 899px) {
@@ -180,7 +180,7 @@
   </section>
 
   <section class="yh-mto" aria-label="Made to order">
-    <p class="yh-mto__big">Made<br>to order</p>
+    <p class="yh-mto__big">Made to order</p>
     <p>{{ section.settings.mto_text | escape }}</p>
     <a href="{{ routes.all_products_collection_url }}">Shop all pieces</a>
   </section>
